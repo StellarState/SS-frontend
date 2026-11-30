@@ -86,7 +86,11 @@ export function FundingPaceChart({ invoiceId }: FundingPaceChartProps) {
               Current Rate
             </div>
             <div className="text-2xl font-bold">
-              <Money amount={data.recentRate} decimals={2} /> /day
+              <Money
+                xlm={data.recentRate}
+                xlmText={`${data.recentRate.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} XLM`}
+              />{" "}
+              /day
             </div>
           </div>
           <div>
@@ -94,7 +98,10 @@ export function FundingPaceChart({ invoiceId }: FundingPaceChartProps) {
               Target
             </div>
             <div className="text-2xl font-bold">
-              <Money amount={data.targetAmount} decimals={0} />
+              <Money
+                xlm={data.targetAmount}
+                xlmText={`${data.targetAmount.toLocaleString("en-US", { maximumFractionDigits: 0 })} XLM`}
+              />
             </div>
           </div>
         </div>

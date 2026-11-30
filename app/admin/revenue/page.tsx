@@ -89,6 +89,16 @@ function RevenueDashboard() {
     );
   }
 
+  if (!data) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center text-muted-foreground">
+          No data available for the selected period
+        </div>
+      </div>
+    );
+  }
+
   return (
     <main className="container mx-auto px-4 py-8">
       <div className="mb-8">
@@ -137,7 +147,10 @@ function RevenueDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              <Money amount={data.totalRevenue} decimals={0} />
+              <Money
+                xlm={data.totalRevenue}
+                xlmText={`${data.totalRevenue.toLocaleString("en-US", { maximumFractionDigits: 0 })} XLM`}
+              />
             </div>
             <p className="text-xs text-muted-foreground mt-1">
               {data.changePercentage >= 0 ? "+" : ""}
@@ -165,7 +178,10 @@ function RevenueDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              <Money amount={data.avgInvoiceFee} decimals={2} />
+              <Money
+                xlm={data.avgInvoiceFee}
+                xlmText={`${data.avgInvoiceFee.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} XLM`}
+              />
             </div>
           </CardContent>
         </Card>
@@ -198,7 +214,10 @@ function RevenueDashboard() {
                     </div>
                   </div>
                   <div className="font-semibold">
-                    <Money amount={fee.amount} decimals={0} />
+                    <Money
+                      xlm={fee.amount}
+                      xlmText={`${fee.amount.toLocaleString("en-US", { maximumFractionDigits: 0 })} XLM`}
+                    />
                   </div>
                 </div>
               ))}
@@ -207,7 +226,10 @@ function RevenueDashboard() {
               <div className="flex items-center justify-between font-semibold">
                 <div>Total</div>
                 <div>
-                  <Money amount={data.totalRevenue} decimals={0} />
+                  <Money
+                    xlm={data.totalRevenue}
+                    xlmText={`${data.totalRevenue.toLocaleString("en-US", { maximumFractionDigits: 0 })} XLM`}
+                  />
                 </div>
               </div>
             </div>
@@ -246,7 +268,10 @@ function RevenueDashboard() {
                   <tr key={issuer.name} className="border-b hover:bg-muted/50">
                     <td className="py-2 px-4">{issuer.name}</td>
                     <td className="text-right py-2 px-4">
-                      <Money amount={issuer.fees} decimals={0} />
+                      <Money
+                        xlm={issuer.fees}
+                        xlmText={`${issuer.fees.toLocaleString("en-US", { maximumFractionDigits: 0 })} XLM`}
+                      />
                     </td>
                   </tr>
                 ))}
@@ -274,7 +299,10 @@ function RevenueDashboard() {
                   <tr key={investor.name} className="border-b hover:bg-muted/50">
                     <td className="py-2 px-4">{investor.name}</td>
                     <td className="text-right py-2 px-4">
-                      <Money amount={investor.fees} decimals={0} />
+                      <Money
+                        xlm={investor.fees}
+                        xlmText={`${investor.fees.toLocaleString("en-US", { maximumFractionDigits: 0 })} XLM`}
+                      />
                     </td>
                   </tr>
                 ))}

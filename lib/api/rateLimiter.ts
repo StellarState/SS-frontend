@@ -1,7 +1,5 @@
 "use client";
 
-import { toast } from "sonner";
-
 interface RateLimitState {
   resetTime: number;
   retryAfter: number;
@@ -58,8 +56,11 @@ export async function fetchWithRateLimit(
     });
 
     // Report analytics
-    if (typeof window !== "undefined" && window.fetch) {
-      navigator?.sendBeacon?.(`/api/analytics/rate-limit`, JSON.stringify({ endpoint }));
+    if (
+      typeof window !== "undefined" &&
+      typeof window.navigator.sendBeacon === "function"
+    ) {
+      window.navigator.sendBeacon(`/api/analytics/rate-limit`, JSON.stringify({ endpoint }));
     }
   }
 
