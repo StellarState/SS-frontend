@@ -61,6 +61,8 @@ export async function fetchWithRateLimit(
       typeof window.navigator.sendBeacon === "function"
     ) {
       window.navigator.sendBeacon(`/api/analytics/rate-limit`, JSON.stringify({ endpoint }));
+    if (typeof window !== "undefined" && typeof window.fetch === "function") {
+      navigator?.sendBeacon?.(`/api/analytics/rate-limit`, JSON.stringify({ endpoint }));
     }
   }
 

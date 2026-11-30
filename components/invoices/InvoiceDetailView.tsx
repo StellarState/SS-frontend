@@ -33,6 +33,7 @@ import { AttestationList } from "@/components/attestations/AttestationList";
 import { DebtorStatusBadge } from "@/components/debtor/DebtorStatusBadge";
 import { WatchWarning } from "@/components/debtor/WatchWarning";
 import { ReturnsCalculator } from "@/components/invoices/ReturnsCalculator";
+import { ReturnSimulator } from "@/components/invoices/ReturnSimulator";
 import { InvestmentModal } from "@/components/invoices/InvestmentModal";
 import { OverdueBanner } from "@/components/invoices/OverdueBanner";
 import { ExposureMeter } from "@/components/invoices/ExposureMeter";
@@ -79,6 +80,8 @@ import { DebtorAckPanel, useDebtorAckBlocked } from "@/components/invoices/Debto
 import { VelocityMeter } from "@/components/investor/VelocityMeter";
 import { AssignmentBanner } from "@/components/invoices/AssignmentBanner";
 import { RestructureProposalCard } from "@/components/invoices/RestructureProposalCard";
+import { SettleNowButton } from "@/components/invoices/SettleNowButton";
+import { RecoursePanel } from "@/components/invoices/RecoursePanel";
 
 function InvoiceDetailSkeleton() {
   return (
@@ -150,6 +153,9 @@ function InvestCallToAction({
   maturityDate,
   fractionPrice,
   trancheStatus,
+  guaranteePercentage,
+  coverPercentage,
+  collateralAmount,
   debtorId,
 }: {
   invoiceId: string;
@@ -160,6 +166,9 @@ function InvestCallToAction({
   maturityDate: string;
   fractionPrice?: number;
   trancheStatus?: NonNullable<import("@/lib/api").Invoice["tranche_status"]>;
+  guaranteePercentage?: number | null;
+  coverPercentage?: number | null;
+  collateralAmount?: number | null;
   debtorId?: string | null;
 }) {
   const [selectedTranche, setSelectedTranche] = useState<1 | 2>(1);
@@ -210,6 +219,7 @@ function InvestCallToAction({
             invoiceFaceValue={fundingCap}
             trancheType={trancheStatus ? selectedTranche : undefined}
             debtorId={debtorId}
+            enforceAgreement={true}
           />
         )}
         <ReturnsCalculator
@@ -217,6 +227,15 @@ function InvestCallToAction({
           yieldPercentage={yieldPercentage}
           maturityDate={maturityDate}
           fractionPrice={fractionPrice}
+        />
+        <ReturnSimulator
+          faceValue={fundingCap}
+          yieldPercentage={yieldPercentage}
+          maturityDate={maturityDate}
+          fractionPrice={fractionPrice}
+          guaranteePercentage={guaranteePercentage}
+          coverPercentage={coverPercentage}
+          collateralAmount={collateralAmount}
         />
       </>
     );
@@ -370,6 +389,12 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
         maturityDate={invoice.due_date}
         minInvestment={minInvestment}
       />
+
+      <RecoursePanel invoiceId={invoice.id} investorPosition={investorClaim} />
+
+      <div className="flex flex-wrap items-center justify-end">
+        <SettleNowButton invoiceId={invoice.id} invoiceTitle={invoice.title} />
+      </div>
       {invoice.status === "settled" && <ImpactReport report={invoice.impact_report} />}
 
       {/* Repayment ledger (#478): interim instalments and the final settlement,
@@ -520,6 +545,9 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
           maturityDate={invoice.maturity_date ?? invoice.due_date}
           fractionPrice={invoice.fraction_price}
           trancheStatus={invoice.tranche_status ?? undefined}
+          guaranteePercentage={invoice.guarantee_percentage}
+          coverPercentage={invoice.cover_percentage}
+          collateralAmount={invoice.collateral_amount}
           debtorId={invoice.debtor_id ?? invoice.debtor_hash}
         />
       ) : (
