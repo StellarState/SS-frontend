@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GuardedButton } from "@/components/network/GuardedButton";
@@ -42,6 +43,7 @@ export default function CreditLinePage() {
           You do not have an open credit line yet. Issuers with a repeated settlement
           history are eligible for one.
         </p>
+        <Link href="/issuer/covenant-breaches" className="mt-3 inline-block text-sm underline underline-offset-4">Covenant breach proposals</Link>
       </div>
     );
   }
@@ -54,6 +56,7 @@ export default function CreditLinePage() {
           <p className="text-sm text-muted-foreground">
             Limit {formatCreditAmount(line.limit, line.currency)}
           </p>
+          <Link href="/issuer/covenant-breaches" className="mt-2 inline-block text-sm underline underline-offset-4">Covenant breach proposals</Link>
         </div>
         <div className="flex gap-2">
           <GuardedButton

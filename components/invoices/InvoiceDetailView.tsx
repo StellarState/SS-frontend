@@ -25,6 +25,8 @@ import { DefaultResolutionView } from "@/components/invoices/DefaultResolutionVi
 import { InvoiceBackButton } from "@/components/invoices/InvoiceBackButton";
 import { InvoiceDocumentsTab } from "@/components/invoices/InvoiceDocumentsTab";
 import { InvoiceFinancials } from "@/components/invoices/InvoiceFinancials";
+import { CollateralHealthCard } from "@/components/invoices/CollateralHealthCard";
+import { InsuranceCoveragePanel } from "@/components/invoices/InsuranceCoveragePanel";
 import { InvoiceMaturitySection } from "@/components/invoices/InvoiceMaturitySection";
 import { InvoiceMetaTags } from "@/components/invoices/InvoiceMetaTags";
 import { InvestorSocialProof } from "@/components/invoices/InvestorSocialProof";
@@ -389,6 +391,11 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
         maturityDate={invoice.due_date}
         minInvestment={minInvestment}
       />
+
+      {(invoice.status === "funded" || invoice.status === "settled") && (
+        <CollateralHealthCard invoiceId={invoice.id} />
+      )}
+      <InsuranceCoveragePanel invoiceId={invoice.id} />
 
       <RecoursePanel invoiceId={invoice.id} investorPosition={investorClaim} />
 

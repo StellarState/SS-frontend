@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { NettingPage } from "@/components/issuers/NettingPage";
 import { useStellarWallet } from "@/hooks/useStellarWallet";
@@ -22,7 +23,10 @@ export default function IssuerNettingPage() {
 
   return (
     <main className="container mx-auto max-w-5xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-bold">Issuer netting</h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">Issuer netting</h1>
+        <Link href="/issuer/partial-settlements" className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">Partial settlement allocations</Link>
+      </div>
       <NettingPage />
     </main>
   );

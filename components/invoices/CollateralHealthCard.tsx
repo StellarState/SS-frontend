@@ -13,6 +13,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ShieldCheck, ShieldAlert, ShieldOff } from "lucide-react";
 import { useCollateralHealth } from "@/hooks/useCollateralHealth";
 import { TopUpCollateralModal } from "@/components/invoices/TopUpCollateralModal";
+import { CollateralWithdrawalModal } from "@/components/invoices/CollateralWithdrawalModal";
+import { canWithdrawCollateral, collateralBandFromThresholds, collateralRatio } from "@/lib/collateralHealth";
 
 const BAND_STYLES = {
   safe: {
@@ -42,6 +44,7 @@ interface CollateralHealthCardProps {
 export function CollateralHealthCard({ invoiceId }: CollateralHealthCardProps) {
   const { data: health, isLoading, isError } = useCollateralHealth(invoiceId);
   const [topUpOpen, setTopUpOpen] = useState(false);
+  const [withdrawOpen, setWithdrawOpen] = useState(false);
 
   if (isLoading) {
     return (
@@ -59,9 +62,12 @@ export function CollateralHealthCard({ invoiceId }: CollateralHealthCardProps) {
 
   if (isError || !health) return null;
 
-  const style = BAND_STYLES[health.band];
+  const ratio = collateralRatio(health) ?? health.ratio;
+  const band = collateralBandFromThresholds(ratio, health) ?? health.band;
+  const style = BAND_STYLES[band];
   const Icon = style.icon;
-  const ratioPct = Math.min(100, Math.round(health.ratio * 50));
+  const ratioPct = Math.min(100, Math.round(ratio * 50));
+  const withdrawalBlocked = !canWithdrawCollateral(health, 0.0000001);
 
   return (
     <>
@@ -78,7 +84,7 @@ export function CollateralHealthCard({ invoiceId }: CollateralHealthCardProps) {
             <div className="flex justify-between text-sm text-muted-foreground">
               <span>Ratio</span>
               <span className="font-medium text-foreground">
-                {(health.ratio * 100).toFixed(0)}%
+                {(ratio * 100).toFixed(0)}%
               </span>
             </div>
             <Progress
@@ -101,11 +107,35 @@ export function CollateralHealthCard({ invoiceId }: CollateralHealthCardProps) {
                 {health.posted.toLocaleString()} XLM
               </span>
             </span>
+            <span>
+              Buffer: <span className="font-medium text-foreground">{(health.posted - health.required).toLocaleString()} XLM</span>
+            </span>
           </div>
 
-          <Button size="sm" variant="outline" onClick={() => setTopUpOpen(true)}>
-            Top Up
-          </Button>
+          <div className="grid gap-2 text-xs text-muted-foreground sm:grid-cols-2">
+            <p>Warning threshold: {health.warning_ratio == null ? "Not supplied" : `${(health.warning_ratio * 100).toFixed(0)}%`}</p>
+            <p>Liquidation threshold: {health.liquidation_ratio == null ? "Not supplied" : `${(health.liquidation_ratio * 100).toFixed(0)}%`}</p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" onClick={() => setTopUpOpen(true)}>
+              Top Up
+            </Button>
+            <Button
+              size="sm"
+              variant="destructive"
+              onClick={() => setWithdrawOpen(true)}
+              disabled={withdrawalBlocked}
+              title={withdrawalBlocked
+                ? health.minimum_withdrawal_ratio == null
+                  ? "Withdrawal disabled because the minimum ratio is unavailable"
+                  : "No withdrawal amount can preserve the minimum collateral ratio"
+                : undefined}
+              data-testid="open-collateral-withdrawal"
+            >
+              Withdraw collateral
+            </Button>
+          </div>
         </CardContent>
       </Card>
 
@@ -114,6 +144,12 @@ export function CollateralHealthCard({ invoiceId }: CollateralHealthCardProps) {
         health={health}
         open={topUpOpen}
         onOpenChange={setTopUpOpen}
+      />
+      <CollateralWithdrawalModal
+        invoiceId={invoiceId}
+        health={health}
+        open={withdrawOpen}
+        onOpenChange={setWithdrawOpen}
       />
     </>
   );

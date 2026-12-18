@@ -160,3 +160,45 @@ interface SavingsGoal {
 Every new hook surfaces `isError`, and each view renders an explicit
 unavailable message. There is no mock fallback, so a missing backend route is
 visible in review rather than hidden behind invented numbers.
+
+## #686 Invoice insurance and claims
+
+`GET /invoices/:id/insurance` returns provider, policy, premium, limit,
+deductible, status, claim history and any post-resolution protection terms.
+`POST /invoices/:id/insurance/claims` accepts multipart incident date,
+description, signed evidence and the user's signed-evidence attestation. The
+service must verify policy eligibility and evidence signatures; the checkbox
+is not proof of authenticity. Open claims are refreshed until resolved, after
+which the returned protection terms are shown.
+
+## #683 Collateral health and top-up
+
+`GET /invoices/:id/collateral` includes required/posted value, warning,
+liquidation and minimum-withdrawal ratios, current band, and supported
+top-up-source IDs with available balances. Top-ups use
+`POST /invoices/:id/collateral/topup` with `{ amount, source }`; withdrawals
+use `POST /invoices/:id/collateral/withdraw` with `{ amount }`. The client
+blocks withdrawals if the minimum ratio is missing or the preview would breach
+it. The contract must re-read health and enforce the same threshold atomically.
+
+## #681 Partial settlement allocations
+
+`GET /issuer/partial-settlements` returns payment obligations, outstanding
+principal/fees/reserve, investor principal positions, proposals and final
+receipts. `POST /issuer/partial-settlements/preview` accepts the payment and
+principal/fee/reserve split and returns per-investor distribution rows.
+Proposals use `POST /issuer/partial-settlements/proposals`; a distinct
+authorized issuer approves through
+`POST /issuer/partial-settlements/proposals/:id/approve`. The service must
+enforce exact totals, distribution rounding, approval authority and prevent
+self-approval before emitting an immutable settlement receipt.
+
+## #684 Covenant breach cure and voting
+
+`GET /issuer/covenant-breaches` returns evidence, proposals and the covenant
+timeline. `POST /issuer/covenant-breaches/:id/proposals` accepts a waiver,
+extension or restructuring with proposed terms and evidence. Investors vote
+through `POST /issuer/covenant-proposals/:id/votes`. The API owns position
+principal weights, eligible principal, quorum policy, expiry and final outcome;
+the client only visualizes returned weighted totals and disables expired
+actions. The service records outcomes and timeline events atomically.

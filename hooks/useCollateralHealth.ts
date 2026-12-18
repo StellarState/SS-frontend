@@ -16,6 +16,14 @@ export interface CollateralHealth {
   posted: number;
   ratio: number;
   band: "safe" | "warning" | "critical";
+  warning_ratio?: number | null;
+  liquidation_ratio?: number | null;
+  minimum_withdrawal_ratio?: number | null;
+  top_up_sources?: Array<{
+    id: string;
+    label: string;
+    available_amount?: number | null;
+  }>;
 }
 
 async function fetchCollateralHealth(invoiceId: string): Promise<CollateralHealth> {

@@ -23,11 +23,11 @@ import { COLLATERAL_QUERY_KEY, type CollateralHealth } from "@/hooks/useCollater
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
-async function postTopUp(invoiceId: string, amount: number): Promise<void> {
+async function postTopUp(invoiceId: string, amount: number, source: string): Promise<void> {
   const res = await fetch(`${API_BASE}/invoices/${invoiceId}/collateral/topup`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ amount }),
+    body: JSON.stringify({ amount, source }),
   });
   if (!res.ok) throw new Error("Top-up failed");
 }
@@ -52,6 +52,10 @@ export function TopUpCollateralModal({
   onOpenChange,
 }: TopUpCollateralModalProps) {
   const [amount, setAmount] = useState("");
+  const sources = health.top_up_sources?.length
+    ? health.top_up_sources
+    : [{ id: "wallet", label: "Connected wallet" }];
+  const [source, setSource] = useState(sources[0].id);
   const queryClient = useQueryClient();
 
   const topUpAmount = Number(amount) || 0;
@@ -59,9 +63,11 @@ export function TopUpCollateralModal({
   const previewRatio =
     health.required > 0 ? previewPosted / health.required : health.ratio;
   const previewPct = Math.min(100, Math.round(previewRatio * 50));
+  const selectedSource = sources.find((item) => item.id === source) ?? sources[0];
+  const exceedsSourceBalance = selectedSource.available_amount != null && topUpAmount > selectedSource.available_amount;
 
   const mutation = useMutation({
-    mutationFn: () => postTopUp(invoiceId, topUpAmount),
+    mutationFn: () => postTopUp(invoiceId, topUpAmount, source),
     onSuccess: () => {
       toast.success("Collateral topped up successfully");
       queryClient.invalidateQueries({ queryKey: COLLATERAL_QUERY_KEY(invoiceId) });
@@ -96,14 +102,33 @@ export function TopUpCollateralModal({
           </div>
 
           <div className="space-y-2">
+            <Label htmlFor="topup-source">Source</Label>
+            <select
+              id="topup-source"
+              value={source}
+              onChange={(event) => setSource(event.target.value)}
+              className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+              data-testid="topup-source"
+            >
+              {sources.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}{item.available_amount != null ? ` · ${item.available_amount.toLocaleString()} XLM available` : ""}
+                </option>
+              ))}
+            </select>
             <Label htmlFor="topup-amount">Amount to top up (XLM)</Label>
             <Input
               id="topup-amount"
+              type="number"
+              min="0.0000001"
+              step="0.0000001"
               inputMode="decimal"
               placeholder="0"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
+              aria-invalid={exceedsSourceBalance}
             />
+            {exceedsSourceBalance && <p className="text-xs text-destructive">Amount exceeds this source&apos;s available balance.</p>}
           </div>
 
           {topUpAmount > 0 && (
@@ -128,7 +153,7 @@ export function TopUpCollateralModal({
             </Button>
             <Button
               onClick={() => mutation.mutate()}
-              disabled={topUpAmount <= 0 || mutation.isPending}
+              disabled={!Number.isFinite(topUpAmount) || topUpAmount <= 0 || exceedsSourceBalance || mutation.isPending}
             >
               {mutation.isPending ? "Confirming…" : "Confirm top-up"}
             </Button>
