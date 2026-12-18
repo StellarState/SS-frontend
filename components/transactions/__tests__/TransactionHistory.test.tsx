@@ -67,8 +67,7 @@ const secondPage: api.PlatformTransactionsResponse = {
 };
 
 function rowIds() {
-  return within(screen.getByTestId("tx-history-list"))
-    .getAllByRole("listitem")
+  return Array.from(screen.getByTestId("tx-history-list").children)
     .map((li) => li.getAttribute("data-testid"));
 }
 

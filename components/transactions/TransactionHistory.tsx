@@ -20,6 +20,7 @@ import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { TransactionAuditTimeline } from "./TransactionAuditTimeline";
 import { TxHash } from "@/components/ui/tx-hash";
 import { useAuth } from "@/hooks/useAuth";
 import { useActiveNetwork } from "@/hooks/useActiveNetwork";
@@ -213,6 +214,7 @@ export function TransactionHistory({ address }: TransactionHistoryProps) {
                         <span className="text-xs text-muted-foreground">Not yet on-chain</span>
                       )}
                     </div>
+                    <TransactionAuditTimeline transaction={tx} network={network} />
                   </CardContent>
                 </Card>
               </li>

@@ -2049,6 +2049,18 @@ export type PlatformTransactionType =
 
 export type PlatformTransactionStatus = "success" | "pending" | "failed";
 
+export const TRANSACTION_AUDIT_STAGES = [
+  "initiated", "signed", "submitted", "confirmed", "settled",
+] as const;
+
+export type TransactionAuditStage = (typeof TRANSACTION_AUDIT_STAGES)[number];
+
+export interface TransactionAuditEvent {
+  timestamp: string;
+  hash?: string;
+  eventName?: string;
+}
+
 export interface PlatformTransaction {
   id: string;
   type: PlatformTransactionType;
@@ -2060,6 +2072,8 @@ export interface PlatformTransaction {
   txHash: string | null;
   invoiceId?: string;
   invoiceTitle?: string;
+  audit?: Partial<Record<TransactionAuditStage, TransactionAuditEvent>>;
+  diagnosticId?: string;
 }
 
 export interface PlatformTransactionsResponse {
@@ -2091,6 +2105,25 @@ function normalizeTransactionStatus(raw: unknown): PlatformTransactionStatus {
   return "success";
 }
 
+function normalizeTransactionAudit(raw: unknown): PlatformTransaction["audit"] {
+  if (!raw || typeof raw !== "object") return undefined;
+  const audit: NonNullable<PlatformTransaction["audit"]> = {};
+  for (const stage of TRANSACTION_AUDIT_STAGES) {
+    const event = (raw as Record<string, unknown>)[stage];
+    if (!event || typeof event !== "object") continue;
+    const { timestamp, hash, event_name: eventName } = event as Record<string, unknown>;
+    if (typeof timestamp !== "string" || !/(Z|[+-]\d{2}:\d{2})$/i.test(timestamp)
+      || !Number.isFinite(Date.parse(timestamp))) continue;
+    audit[stage] = {
+      timestamp,
+      hash: typeof hash === "string" && /^[a-f0-9]{64}$/i.test(hash) ? hash : undefined,
+      eventName: typeof eventName === "string" && /^[a-z0-9_]{1,64}$/i.test(eventName)
+        ? eventName : undefined,
+    };
+  }
+  return Object.keys(audit).length ? audit : undefined;
+}
+
 function normalizePlatformTransaction(raw: any): PlatformTransaction | null {
   const rawType = String(raw?.type ?? raw?.tx_type ?? raw?.event_type ?? "")
     .toLowerCase()
@@ -2107,6 +2140,9 @@ function normalizePlatformTransaction(raw: any): PlatformTransaction | null {
     txHash: raw.tx_hash ?? raw.txHash ?? raw.hash ?? null,
     invoiceId: raw.invoice_id ?? raw.invoiceId ?? undefined,
     invoiceTitle: raw.invoice_title ?? raw.invoiceTitle ?? undefined,
+    audit: normalizeTransactionAudit(raw.audit),
+    diagnosticId: typeof raw.diagnostic_id === "string"
+      && /^diag_[a-z0-9_-]{1,64}$/i.test(raw.diagnostic_id) ? raw.diagnostic_id : undefined,
   };
 }
 
