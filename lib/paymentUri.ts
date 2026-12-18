@@ -24,7 +24,10 @@ export function buildPaymentUri(
 ): string {
   const params = new URLSearchParams();
   params.set("amount", formatUriAmount(amount));
-  if (memo) params.set("memo", memo);
+  if (memo) {
+    params.set("memo", memo);
+    params.set("memo_type", "MEMO_TEXT");
+  }
   return `web+stellar:pay?destination=${encodeURIComponent(destination)}&${params.toString()}`;
 }
 

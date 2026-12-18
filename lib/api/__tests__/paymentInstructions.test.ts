@@ -12,7 +12,7 @@ function respond(status: number, body: unknown) {
 const VALID = {
   amount_due: 100,
   late_interest: 2.5,
-  destination: "GDESTINATION",
+  destination: "GCALNQQBXAPZ2WIRSDDBMSTAKCUH5SG6U76YBFLQLIXJTF7FE5AX7AOO",
   memo: "INV-1042",
   due_at: "2026-11-20T00:00:00Z",
   stages: { received: true, matched: false, settled: false },
@@ -31,11 +31,32 @@ describe("fetchPaymentInstructions (#608)", () => {
     expect(result.instructions).toEqual({
       amountDue: 100,
       lateInterest: 2.5,
-      destination: "GDESTINATION",
+      destination: "GCALNQQBXAPZ2WIRSDDBMSTAKCUH5SG6U76YBFLQLIXJTF7FE5AX7AOO",
       memo: "INV-1042",
       dueAt: "2026-11-20T00:00:00Z",
       stages: { received: true, matched: false, settled: false },
     });
+  });
+
+  it("uses the public remainder and drops private fields", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(respond(200, {
+      ...VALID, remaining_amount: "17.2500000", investor_balance: 50,
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await fetchPaymentInstructions("tok/abc");
+    expect(result).toMatchObject({ ok: true, instructions: { remainingAmount: 17.25 } });
+    expect(result.ok && result.instructions).not.toHaveProperty("investor_balance");
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("/tok%2Fabc"), {
+      cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
+    });
+  });
+
+  it.each([
+    { destination: "https://example.com" },
+    { memo: "é".repeat(15) },
+  ])("rejects unsafe payment details %j", async (override) => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(respond(200, { ...VALID, ...override })));
+    expect(await fetchPaymentInstructions("tok_abc")).toEqual({ ok: false, failure: "invalid" });
   });
 
   it("reports expired and invalid tokens", async () => {

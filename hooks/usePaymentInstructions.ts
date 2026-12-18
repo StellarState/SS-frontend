@@ -10,5 +10,9 @@ export function usePaymentInstructions(token: string) {
     queryFn: () => fetchPaymentInstructions(token),
     enabled: Boolean(token),
     staleTime: 30_000,
+    refetchInterval: (query) => {
+      const data = query.state.data;
+      return data?.ok && !data.instructions.stages.settled ? 30_000 : false;
+    },
   });
 }

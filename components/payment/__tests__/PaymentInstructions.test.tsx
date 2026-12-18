@@ -61,9 +61,11 @@ describe("PaymentInstructions page (#608)", () => {
     });
 
     render(<PaymentInstructions token="tok_abc" />);
+    await user.click(screen.getByTestId("copy-amount"));
     await user.click(screen.getByTestId("copy-destination"));
     await user.click(screen.getByTestId("copy-memo"));
 
+    expect(writeText).toHaveBeenCalledWith("100.0000000");
     expect(writeText).toHaveBeenCalledWith("GDESTINATION");
     expect(writeText).toHaveBeenCalledWith("INV-1042");
   });
@@ -82,6 +84,36 @@ describe("PaymentInstructions page (#608)", () => {
     expect(screen.getByTestId("payment-overdue-interest")).toHaveTextContent(
       "2.5000000 XLM of overdue interest"
     );
+  });
+
+  it("shows the confirmed remainder in the amount and QR after partial payment", () => {
+    mockUsePaymentInstructions.mockReturnValue({
+      data: { ok: true, instructions: { ...VALID, remainingAmount: 25 } },
+      isLoading: false,
+    });
+
+    render(<PaymentInstructions token="tok_abc" />);
+    expect(screen.getByRole("status")).toHaveTextContent("Partial payment confirmed");
+    expect(screen.getByTestId("payment-amount")).toHaveTextContent("25.0000000 XLM");
+    const uri = new URL(screen.getByTestId("qr-value").textContent!);
+    expect(uri.searchParams.get("amount")).toBe("25.0000000");
+    expect(uri.searchParams.get("memo_type")).toBe("MEMO_TEXT");
+  });
+
+  it("shows final confirmation and removes payment controls when settled", () => {
+    mockUsePaymentInstructions.mockReturnValue({
+      data: { ok: true, instructions: {
+        ...VALID, stages: { received: true, matched: true, settled: true },
+      } },
+      isLoading: false,
+    });
+
+    render(<PaymentInstructions token="tok_abc" />);
+    expect(screen.getByRole("status")).toHaveTextContent("Payment settled");
+    expect(screen.getByTestId("payment-amount")).toHaveTextContent("0.0000000 XLM");
+    expect(screen.queryByTestId("payment-qr")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("copy-amount")).not.toBeInTheDocument();
+    expect(screen.queryByText("tok_abc")).not.toBeInTheDocument();
   });
 
   it("shows a clear message for an expired token", () => {

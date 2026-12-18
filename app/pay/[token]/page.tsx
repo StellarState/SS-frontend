@@ -14,7 +14,7 @@ export default function PaymentInstructionsPage() {
       <div>
         <h1 className="text-2xl font-bold">Pay your invoice</h1>
         <p className="text-sm text-muted-foreground">
-          Send the exact amount with the memo below so the payment can be matched.
+          Review your payment instructions and settlement progress.
         </p>
       </div>
       <PaymentInstructions token={token ?? ""} />

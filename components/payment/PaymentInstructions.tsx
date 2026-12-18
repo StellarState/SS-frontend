@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import type { PaymentInstructions as PaymentData } from "@/lib/api/paymentInstructions";
 import QRCode from "react-qr-code";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -41,65 +41,57 @@ export function PaymentInstructions({ token }: { token: string }) {
   }
 
   const { instructions } = data;
-  return <PaymentDetails token={token} instructions={instructions} />;
+  return <PaymentDetails instructions={instructions} />;
 }
 
-function PaymentDetails({
-  token,
-  instructions,
-}: {
-  token: string;
-  instructions: {
-    amountDue: number;
-    lateInterest: number;
-    destination: string;
-    memo: string;
-    dueAt: string;
-    stages: { received: boolean; matched: boolean; settled: boolean };
-  };
-}) {
-  const due = totalDue(instructions.amountDue, instructions.lateInterest);
-  const paymentUri = useMemo(
-    () => buildPaymentUri(instructions.destination, due, instructions.memo),
-    [instructions.destination, instructions.memo, due]
-  );
+function PaymentDetails({ instructions }: { instructions: PaymentData }) {
+  const total = totalDue(instructions.amountDue, instructions.lateInterest);
+  const settled = instructions.stages.settled;
+  const due = settled ? 0 : instructions.remainingAmount ?? total;
+  const partial = due > 0 && due < total;
+  const dueDate = new Date(instructions.dueAt);
   const overdue = instructions.lateInterest > 0;
 
   return (
     <div className="grid gap-6 md:grid-cols-2" data-testid="payment-instructions">
       <Card>
         <CardHeader>
-          <CardTitle>Amount due</CardTitle>
+          <CardTitle>Remaining amount</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-3xl font-bold tabular-nums" data-testid="payment-amount">
             {formatPaymentAmount(due)} XLM
           </p>
-          {overdue && (
+          {due > 0 && <CopyButton value={due.toFixed(7)} label="amount" />}
+          {settled && <p role="status">Payment settled.</p>}
+          {partial && <p role="status">Partial payment confirmed.</p>}
+          {!settled && due === 0 && <p role="status">Awaiting settlement confirmation.</p>}
+          {due > 0 && overdue && !partial && (
             <p className="rounded-md border border-amber-500/50 bg-amber-500/10 p-2 text-sm text-amber-700" role="alert" data-testid="payment-overdue-interest">
               Include {formatPaymentAmount(instructions.lateInterest)} XLM of overdue interest.
             </p>
           )}
           <div>
-            <p className="text-xs text-muted-foreground">Due in</p>
-            <PaymentCountdown dueAt={instructions.dueAt} />
+            <p className="text-xs text-muted-foreground">Due date</p>
+            <p>{Number.isNaN(dueDate.getTime()) ? "Unavailable" : dueDate.toUTCString()}</p>
+            {due > 0 && <PaymentCountdown dueAt={instructions.dueAt} />}
           </div>
-          <div className="rounded-md border bg-muted/40 p-3 text-sm" data-testid="payment-memo-warning">
+          {due > 0 && <div className="rounded-md border bg-muted/40 p-3 text-sm" data-testid="payment-memo-warning">
             <p className="font-medium">The memo is required</p>
             <p className="text-muted-foreground">
               Payments without this memo cannot be matched to your invoice and may be returned.
             </p>
-          </div>
+          </div>}
         </CardContent>
       </Card>
 
-      <Card>
+      {due > 0 && <Card>
         <CardHeader>
           <CardTitle>Send payment</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex justify-center rounded-md bg-white p-4" data-testid="payment-qr">
-            <QRCode value={paymentUri} size={160} />
+            <QRCode value={buildPaymentUri(instructions.destination, due, instructions.memo)} size={160} />
           </div>
           <div className="space-y-1">
             <p className="text-xs text-muted-foreground">Destination</p>
@@ -115,9 +107,8 @@ function PaymentDetails({
               <CopyButton value={instructions.memo} label="memo" />
             </div>
           </div>
-          <p className="text-xs text-muted-foreground" data-testid="payment-token">{token}</p>
         </CardContent>
-      </Card>
+      </Card>}
 
       <Card className="md:col-span-2">
         <CardHeader>
