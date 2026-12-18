@@ -15,14 +15,18 @@ export default function AdminPage() {
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
-      <div className="mb-4 flex justify-end">
+      <div className="mb-4 flex flex-wrap justify-end gap-x-4 gap-y-2">
         {/* #440 — platform fee configuration */}
         <Link href="/admin/fee-config" className="text-sm text-muted-foreground hover:text-foreground hover:underline">
           Fee configuration →
         </Link>
-        <Link href="/admin/contracts" className="ml-4 text-sm text-muted-foreground hover:text-foreground hover:underline">
+        <Link href="/admin/contracts" className="text-sm text-muted-foreground hover:text-foreground hover:underline">
           Contract registry →
         </Link>
+        <Link href="/admin/risk-weights" className="text-sm text-muted-foreground hover:text-foreground hover:underline">Risk weights →</Link>
+        <Link href="/admin/discount-rates" className="text-sm text-muted-foreground hover:text-foreground hover:underline">Discount rates →</Link>
+        <Link href="/admin/payouts" className="text-sm text-muted-foreground hover:text-foreground hover:underline">Payout reconciliation →</Link>
+        <Link href="/admin/suspicious" className="text-sm text-muted-foreground hover:text-foreground hover:underline">Suspicious invoices →</Link>
       </div>
       <div className="mb-6 flex gap-4 border-b">
         <button

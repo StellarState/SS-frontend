@@ -160,3 +160,43 @@ interface SavingsGoal {
 Every new hook surfaces `isError`, and each view renders an explicit
 unavailable message. There is no mock fallback, so a missing backend route is
 visible in review rather than hidden behind invented numbers.
+
+## #767 Risk scoring weights
+
+The admin editor expects `GET /admin/risk-weights` to return the current
+version, required weight total, factor descriptions and version history.
+`POST /admin/risk-weights/preview` accepts draft weights and returns score-band
+counts plus sample invoice scores. Publishing uses
+`POST /admin/risk-weights/publish` with weights and a required change note;
+restoring uses `POST /admin/risk-weights/versions/:version/restore` and also
+requires a note. The API must enforce the weight total and admin authorization.
+
+## #768 Discount rate schedule
+
+`GET /admin/discount-rates` returns current tier/tenor rates, scheduled changes
+and immutable history. `PUT /admin/discount-rates` accepts a complete rate
+grid, UTC effective date and required note. `POST
+/admin/discount-rates/quote-preview` accepts the sample invoice inputs and draft
+grid and returns old/new discounts and payouts. Quote math stays server-owned;
+the client validates rate bounds, complete tier/tenor coverage and increasing
+rates by risk tier before enabling a schedule.
+
+## #771 Payout reconciliation
+
+`GET /admin/payout-attempts?status=failed|pending&cursor=…` returns cursor pages
+and status totals including the oldest open timestamp. Unmatched payments use
+`GET /admin/payout-attempts/unmatched?cursor=…` and
+`POST /admin/payout-attempts/unmatched/:id/match` with an invoice ID. Retry
+preview and execution use `POST /admin/payout-attempts/:id/retry-preview` and
+`POST /admin/payout-attempts/:id/retry`. The service must calculate fees,
+return attempt limits/escalation state, and enforce limits when retry executes.
+
+## #770 Suspicious invoice review
+
+`GET /admin/suspicious-invoices?signal_type=…&status=…&cursor=…` returns
+signals, comparison details, cursor state and a global `pending_review_count`.
+Hold, release and reject use their corresponding
+`POST /admin/suspicious-invoices/:id/{hold|release|reject}` route with a
+required note and `notify_issuer: true`. The service must authorize the action,
+persist the review note and notify the issuer; the UI reports the returned
+notification result rather than claiming delivery itself.
