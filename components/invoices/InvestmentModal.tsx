@@ -20,7 +20,12 @@ import {
   type LeveragedPositionItem,
 } from "@/lib/analytics/exposureLimits";
 import { AgreementModal } from "@/components/invoices/AgreementModal";
-import { useAgreement } from "@/hooks/useAgreement";
+import {
+  CURRENT_TERMS_VERSION,
+  getTermsContent,
+  recordInvestmentTermsAcceptance,
+  useAgreement,
+} from "@/hooks/useAgreement";
 import { AlertCircle } from "lucide-react";
 import { useInvestMutation } from "@/hooks/useInvestments";
 import { useInvestorLoyalty } from "@/hooks/useInvestorLoyalty";
@@ -62,6 +67,8 @@ interface InvestmentModalProps {
   debtorId?: string | null;
   /** Enforces terms agreement acceptance (issue #760). */
   enforceAgreement?: boolean;
+  /** Governing agreement version reported for this invoice. */
+  termsVersion?: string;
 }
 
 export function InvestmentModal({
@@ -75,6 +82,7 @@ export function InvestmentModal({
   currentPositions = [],
   debtorId,
   enforceAgreement = false,
+  termsVersion = CURRENT_TERMS_VERSION,
 }: InvestmentModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [validAmount, setValidAmount] = useState<number | null>(null);
@@ -133,8 +141,12 @@ export function InvestmentModal({
     Boolean(exposureEvaluation?.requiresWarning && !softWarningDismissed);
 
   const exposure = useExposureLimit(debtorId, validAmount, maxInvestment);
-  const { hasAcceptedCurrentVersion, isInvestingBlocked, investingBlockReason, currentVersion } = useAgreement();
-  const isAgreementBlocked = enforceAgreement && isInvestingBlocked;
+  const { hasAcceptedCurrentVersion, isInvestingBlocked, investingBlockReason, currentVersion, reload } = useAgreement(termsVersion);
+  const termsAvailable = Boolean(getTermsContent(currentVersion));
+  const isAgreementBlocked = enforceAgreement && (isInvestingBlocked || !termsAvailable);
+  const agreementBlockReason = termsAvailable
+    ? investingBlockReason
+    : `Governing terms (v${currentVersion}) are not available for review yet.`;
   const [agreementModalOpen, setAgreementModalOpen] = useState(false);
 
   // A null balance means the balance is still unknown, which is not the same as
@@ -185,12 +197,20 @@ export function InvestmentModal({
       }
     }
 
-    await investMutation.mutateAsync({
+    const result = await investMutation.mutateAsync({
       invoiceId,
       amount: validAmount,
       ...(trancheType ? { trancheType } : {}),
       ...(isBaseCurrency ? {} : { currency }),
     });
+    if (result.tx_hash && hasAcceptedCurrentVersion) {
+      recordInvestmentTermsAcceptance({
+        invoiceId,
+        version: currentVersion,
+        transactionHash: result.tx_hash,
+      });
+      reload();
+    }
     setIsOpen(false);
     setValidAmount(null);
     setAmountError(null);
@@ -238,6 +258,18 @@ export function InvestmentModal({
                 Enter the amount you&apos;d like to invest
               </p>
               <OnboardingBonusChip />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-3 text-sm" data-testid="investment-terms-summary">
+              <div>
+                <p className="font-medium">Governing terms · v{currentVersion}</p>
+                <p className="text-xs text-muted-foreground">
+                  {hasAcceptedCurrentVersion && termsAvailable ? "Accepted for this version" : "Acceptance required before funding"}
+                </p>
+              </div>
+              <Button type="button" size="sm" variant="outline" onClick={() => setAgreementModalOpen(true)}>
+                Review terms
+              </Button>
             </div>
 
             <div className="flex items-center justify-between text-sm" data-testid="investment-modal-min-investment">
@@ -348,7 +380,7 @@ export function InvestmentModal({
                   <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                   <span>Terms Acceptance Required</span>
                 </div>
-                <p className="text-muted-foreground">{investingBlockReason}</p>
+                <p className="text-muted-foreground">{agreementBlockReason}</p>
                 <Button
                   type="button"
                   size="sm"
@@ -400,7 +432,11 @@ export function InvestmentModal({
       <AgreementModal
         open={agreementModalOpen}
         onOpenChange={setAgreementModalOpen}
-        onAccepted={() => setAgreementModalOpen(false)}
+        version={currentVersion}
+        onAccepted={() => {
+          reload();
+          setAgreementModalOpen(false);
+        }}
       />
     </Dialog>
   );

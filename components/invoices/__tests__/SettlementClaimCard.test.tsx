@@ -74,6 +74,22 @@ describe("ClaimableSettlementCard", () => {
     expect(button).toBeDisabled();
     expect(button).toHaveTextContent("Claiming...");
   });
+
+  it("blocks delegated claims when the queue has no investor target", () => {
+    render(
+      <ClaimableSettlementCard
+        settlement={makeClaimable()}
+        onClaim={vi.fn()}
+        isClaiming={false}
+        operatorClaim
+        onSelect={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText("Missing investor identity")).toBeInTheDocument();
+    expect(screen.getByTestId("claim-btn")).toBeDisabled();
+    expect(screen.getByRole("checkbox", { name: /Select Acme receivable/ })).toBeDisabled();
+  });
 });
 
 describe("ClaimedHistoryCard", () => {
@@ -103,5 +119,21 @@ describe("ClaimedHistoryCard", () => {
     render(<ClaimedHistoryCard entry={makeHistory({ tx_hash: "" })} />);
 
     expect(screen.queryByTestId("tx-hash-explorer-link")).not.toBeInTheDocument();
+  });
+
+  it("shows operator and result from claim audit history", () => {
+    render(
+      <ClaimedHistoryCard
+        entry={makeHistory({
+          claimed_by: "GOPERATOR",
+          claim_result: "success",
+          investor_address: "GINVESTOR",
+        })}
+      />,
+    );
+
+    expect(screen.getByTestId("claim-audit-inv-1")).toHaveTextContent("GOPERATOR");
+    expect(screen.getByTestId("claim-audit-inv-1")).toHaveTextContent("success");
+    expect(screen.getByText(/GINVESTOR/)).toBeInTheDocument();
   });
 });

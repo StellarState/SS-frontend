@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 
 export const CURRENT_TERMS_VERSION = "2.1.0";
 export const STORAGE_KEY_AGREEMENTS = "ss_accepted_agreements";
+export const STORAGE_KEY_INVESTMENT_TERMS = "ss_investment_terms_acceptances";
 
 export interface AcceptedAgreementRecord {
   version: string;
@@ -11,6 +12,52 @@ export interface AcceptedAgreementRecord {
   termsTitle: string;
   confirmationId: string;
   downloadUrl?: string;
+}
+
+export interface InvestmentTermsAcceptanceRecord {
+  invoiceId: string;
+  version: string;
+  confirmationId: string;
+  transactionHash: string;
+  recordedAt: string;
+}
+
+export function hasAcceptedTermsVersion(
+  records: AcceptedAgreementRecord[],
+  requiredVersion: string,
+): boolean {
+  return records.some((record) => record.version === requiredVersion);
+}
+
+export function recordInvestmentTermsAcceptance(
+  input: Omit<InvestmentTermsAcceptanceRecord, "recordedAt" | "confirmationId">,
+): InvestmentTermsAcceptanceRecord | null {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const acceptedRaw = localStorage.getItem(STORAGE_KEY_AGREEMENTS);
+    const accepted: AcceptedAgreementRecord[] = acceptedRaw ? JSON.parse(acceptedRaw) : [];
+    if (!Array.isArray(accepted)) return null;
+    const agreement = accepted.find((record) => record.version === input.version);
+    if (!agreement) return null;
+
+    const historyRaw = localStorage.getItem(STORAGE_KEY_INVESTMENT_TERMS);
+    const history: InvestmentTermsAcceptanceRecord[] = historyRaw ? JSON.parse(historyRaw) : [];
+    if (!Array.isArray(history)) return null;
+
+    const record = {
+      ...input,
+      confirmationId: agreement.confirmationId,
+      recordedAt: new Date().toISOString(),
+    };
+    if (history.some((entry) => entry.transactionHash === record.transactionHash)) {
+      return history.find((entry) => entry.transactionHash === record.transactionHash) ?? null;
+    }
+    localStorage.setItem(STORAGE_KEY_INVESTMENT_TERMS, JSON.stringify([...history, record]));
+    return record;
+  } catch {
+    return null;
+  }
 }
 
 export interface TermsContent {
@@ -58,8 +105,17 @@ CURRENT_TERMS_CONTENT.fullText = CURRENT_TERMS_CONTENT.sections
   .map((s) => `${s.heading}\n${s.body}`)
   .join("\n\n");
 
+const TERMS_CONTENT_BY_VERSION: Record<string, TermsContent> = {
+  [CURRENT_TERMS_VERSION]: CURRENT_TERMS_CONTENT,
+};
+
+export function getTermsContent(version: string): TermsContent | null {
+  return TERMS_CONTENT_BY_VERSION[version] ?? null;
+}
+
 export function useAgreement(activeVersion: string = CURRENT_TERMS_VERSION) {
   const [acceptedAgreements, setAcceptedAgreements] = useState<AcceptedAgreementRecord[]>([]);
+  const [investmentTermsHistory, setInvestmentTermsHistory] = useState<InvestmentTermsAcceptanceRecord[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
   const loadAgreements = useCallback(() => {
@@ -74,8 +130,12 @@ export function useAgreement(activeVersion: string = CURRENT_TERMS_VERSION) {
       } else {
         setAcceptedAgreements([]);
       }
+      const investmentHistory = localStorage.getItem(STORAGE_KEY_INVESTMENT_TERMS);
+      const parsedHistory = investmentHistory ? JSON.parse(investmentHistory) : [];
+      setInvestmentTermsHistory(Array.isArray(parsedHistory) ? parsedHistory : []);
     } catch {
       setAcceptedAgreements([]);
+      setInvestmentTermsHistory([]);
     } finally {
       setIsLoaded(true);
     }
@@ -85,8 +145,7 @@ export function useAgreement(activeVersion: string = CURRENT_TERMS_VERSION) {
     loadAgreements();
   }, [loadAgreements]);
 
-  const acceptedCurrent = acceptedAgreements.find((a) => a.version === activeVersion);
-  const hasAcceptedCurrentVersion = Boolean(acceptedCurrent);
+  const hasAcceptedCurrentVersion = hasAcceptedTermsVersion(acceptedAgreements, activeVersion);
   const latestAcceptedVersion = acceptedAgreements.length > 0 ? acceptedAgreements[0].version : null;
 
   const acceptAgreement = useCallback(
@@ -102,8 +161,7 @@ export function useAgreement(activeVersion: string = CURRENT_TERMS_VERSION) {
       };
 
       setAcceptedAgreements((prev) => {
-        const filtered = prev.filter((item) => item.version !== versionToAccept);
-        const updated = [newRecord, ...filtered];
+        const updated = [newRecord, ...prev];
         if (typeof window !== "undefined") {
           localStorage.setItem(STORAGE_KEY_AGREEMENTS, JSON.stringify(updated));
         }
@@ -117,8 +175,10 @@ export function useAgreement(activeVersion: string = CURRENT_TERMS_VERSION) {
 
   const downloadAgreement = useCallback((record: AcceptedAgreementRecord | string) => {
     const version = typeof record === "string" ? record : record.version;
+    const terms = getTermsContent(version);
+    if (!terms) return;
     const content = `STELLARSTATE INVESTOR PARTICIPATION AGREEMENT\nVersion: ${version}\nDownloaded: ${new Date().toISOString()}\n\n` +
-      CURRENT_TERMS_CONTENT.fullText;
+      terms.fullText;
 
     const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -141,6 +201,7 @@ export function useAgreement(activeVersion: string = CURRENT_TERMS_VERSION) {
     currentVersion: activeVersion,
     currentTerms: CURRENT_TERMS_CONTENT,
     acceptedAgreements,
+    investmentTermsHistory,
     hasAcceptedCurrentVersion,
     latestAcceptedVersion,
     acceptAgreement,

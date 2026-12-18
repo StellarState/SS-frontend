@@ -15,6 +15,9 @@ vi.mock("@/hooks/useSettlements", () => ({
   useSettlements: () => mockUseSettlements(),
   useClaimSettlement: () => ({ mutate: mockClaimMutate, isPending: false }),
   useBatchClaimSettlement: () => ({ mutate: mockBatchClaimMutate, isPending: false }),
+  useDelegatedSettlements: () => ({ data: undefined, isLoading: false, isError: false }),
+  useDelegatedClaimSettlement: () => ({ mutate: vi.fn(), isPending: false }),
+  useBatchDelegatedClaimSettlement: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
 describe("SettlementsTab", () => {

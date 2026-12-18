@@ -25,6 +25,7 @@ import { DefaultResolutionView } from "@/components/invoices/DefaultResolutionVi
 import { InvoiceBackButton } from "@/components/invoices/InvoiceBackButton";
 import { InvoiceDocumentsTab } from "@/components/invoices/InvoiceDocumentsTab";
 import { InvoiceFinancials } from "@/components/invoices/InvoiceFinancials";
+import { InvoiceTermsPanel } from "@/components/invoices/InvoiceTermsPanel";
 import { InvoiceMaturitySection } from "@/components/invoices/InvoiceMaturitySection";
 import { InvoiceMetaTags } from "@/components/invoices/InvoiceMetaTags";
 import { InvestorSocialProof } from "@/components/invoices/InvestorSocialProof";
@@ -157,6 +158,7 @@ function InvestCallToAction({
   coverPercentage,
   collateralAmount,
   debtorId,
+  termsVersion,
 }: {
   invoiceId: string;
   minInvestment: number;
@@ -170,6 +172,7 @@ function InvestCallToAction({
   coverPercentage?: number | null;
   collateralAmount?: number | null;
   debtorId?: string | null;
+  termsVersion?: string;
 }) {
   const [selectedTranche, setSelectedTranche] = useState<1 | 2>(1);
   const { isConnected } = useWallet();
@@ -220,6 +223,7 @@ function InvestCallToAction({
             trancheType={trancheStatus ? selectedTranche : undefined}
             debtorId={debtorId}
             enforceAgreement={true}
+            termsVersion={termsVersion}
           />
         )}
         <ReturnsCalculator
@@ -370,6 +374,7 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
         </Card>
       )}
 
+      <InvoiceTermsPanel invoiceTerms={invoice.terms} version={invoice.terms_version} />
       <InvoiceRiskAlert invoiceId={invoice.id} />
       <InvoiceUnderReviewBanner invoiceId={invoice.id} />
       <InvoiceGreylistStatus greylist={invoice.greylist} />
@@ -549,6 +554,7 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
           coverPercentage={invoice.cover_percentage}
           collateralAmount={invoice.collateral_amount}
           debtorId={invoice.debtor_id ?? invoice.debtor_hash}
+          termsVersion={invoice.terms_version}
         />
       ) : (
         <Card data-testid="invest-cta">

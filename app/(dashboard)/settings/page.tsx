@@ -45,6 +45,15 @@ export default function SettingsPage() {
           Manage payout operators →
         </Link>
       </section>
+      <section id="wallet-recovery" className="space-y-3">
+        <h2 className="text-lg font-semibold">Wallet recovery</h2>
+        <Link
+          href="/settings/recovery"
+          className="inline-block text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          Review recovery readiness →
+        </Link>
+      </section>
       <section id="payout" className="space-y-3">
         <h2 className="text-lg font-semibold">Payouts</h2>
         <Link

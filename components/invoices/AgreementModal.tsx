@@ -4,7 +4,7 @@ import { useState } from "react";
 import {
   useAgreement,
   CURRENT_TERMS_VERSION,
-  CURRENT_TERMS_CONTENT,
+  getTermsContent,
 } from "@/hooks/useAgreement";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,6 +31,7 @@ export function AgreementReviewContent({
   isEmbedded = false,
 }: AgreementReviewContentProps) {
   const { acceptAgreement, downloadAgreement } = useAgreement(version);
+  const terms = getTermsContent(version);
   const [scrolledToEnd, setScrolledToEnd] = useState(false);
   const [agreedCheckbox, setAgreedCheckbox] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,7 +56,11 @@ export function AgreementReviewContent({
 
   return (
     <div className="space-y-4 text-sm" data-testid="agreement-content">
-      <div className="space-y-1">
+      {!terms ? (
+        <div role="alert" className="rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive" data-testid="terms-version-unavailable">
+          The governing terms for version {version} are not available for review. Acceptance is disabled until the exact version is published.
+        </div>
+      ) : <div className="space-y-1">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary">
             Terms Version {version}
@@ -72,13 +77,11 @@ export function AgreementReviewContent({
             Download Copy
           </Button>
         </div>
-        <h3 className="text-base font-semibold text-foreground">
-          {CURRENT_TERMS_CONTENT.title}
-        </h3>
+        <h3 className="text-base font-semibold text-foreground">{terms.title}</h3>
         <p className="text-xs text-muted-foreground">
-          Effective date: {CURRENT_TERMS_CONTENT.effectiveDate}. Please review the entire agreement before proceeding.
+          Effective date: {terms.effectiveDate}. Please review the entire agreement before proceeding.
         </p>
-      </div>
+      </div>}
 
       {error && (
         <div
@@ -91,7 +94,7 @@ export function AgreementReviewContent({
       )}
 
       {/* Scrollable Terms Container */}
-      <div
+      {terms && <div
         data-testid="agreement-scroll-container"
         onScroll={handleScroll}
         className="max-h-64 overflow-y-auto rounded-md border border-border bg-muted/30 p-4 space-y-4 text-xs text-muted-foreground leading-relaxed"
@@ -101,7 +104,7 @@ export function AgreementReviewContent({
         <p className="font-semibold text-foreground">
           IMPORTANT NOTICE: INVESTING IN RECEIVABLES AND INVOICE-BACKED TOKENS INVOLVES RISK OF LOSS.
         </p>
-        {CURRENT_TERMS_CONTENT.sections.map((sec, idx) => (
+        {terms.sections.map((sec, idx) => (
           <div key={idx} className="space-y-1.5">
             <h4 className="font-medium text-foreground">{sec.heading}</h4>
             <p>{sec.body}</p>
@@ -110,10 +113,10 @@ export function AgreementReviewContent({
         <div className="pt-2 border-t border-border/60 text-foreground font-medium text-center">
           — End of Agreement (v{version}) —
         </div>
-      </div>
+      </div>}
 
       {/* Scroll indicator banner */}
-      <div className="flex items-center gap-2 text-xs">
+      {terms && <div className="flex items-center gap-2 text-xs">
         {scrolledToEnd ? (
           <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium" data-testid="scroll-status-complete">
             <CheckCircle2 className="h-4 w-4" />
@@ -125,9 +128,9 @@ export function AgreementReviewContent({
             <span>Please scroll to the bottom of the terms container to enable acceptance.</span>
           </div>
         )}
-      </div>
+      </div>}
 
-      <div className="pt-1">
+      {terms && <div className="pt-1">
         <label className="flex items-start gap-2.5 cursor-pointer">
           <input
             type="checkbox"
@@ -141,7 +144,7 @@ export function AgreementReviewContent({
             I confirm that I have read, understood, and agree to be bound by the StellarState Master Investor & Invoice Participation Agreement (v{version}).
           </span>
         </label>
-      </div>
+      </div>}
 
       <div className="flex justify-between items-center pt-2">
         {onCancel && (
@@ -153,7 +156,7 @@ export function AgreementReviewContent({
           type="button"
           size="sm"
           className="ml-auto"
-          disabled={!scrolledToEnd || !agreedCheckbox}
+          disabled={!terms || !scrolledToEnd || !agreedCheckbox}
           onClick={handleAccept}
           data-testid="accept-agreement-btn"
         >

@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { PORTFOLIO_QUERY_KEY } from "./usePortfolio";
-import { useCurrency } from "./useCurrency";
+import { useOptionalAuth } from "@/context/AuthContext";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
@@ -21,6 +21,9 @@ export interface ClaimableSettlement {
   fees_deducted?: number;
   net_return?: number;
   invoice_type?: string;
+  investor_address?: string;
+  claim_eligible?: boolean;
+  ineligibility_reason?: string | null;
 }
 
 export interface ClaimedHistory {
@@ -37,6 +40,10 @@ export interface ClaimedHistory {
   fees_deducted?: number;
   net_return?: number;
   invoice_type?: string;
+  investor_address?: string;
+  claimed_by?: string | null;
+  claim_result?: "success" | "failed";
+  operator_address?: string | null;
 }
 
 export interface SettlementResponse {
@@ -75,6 +82,90 @@ export function useSettlements() {
     queryKey: ["settlements"],
     queryFn: fetchSettlements,
     staleTime: 30_000,
+  });
+}
+
+/**
+ * Operator queue contract: the backend returns only claims delegated to the
+ * authenticated operator and revalidates delegation when each claim is sent.
+ */
+export function useDelegatedSettlements(enabled: boolean) {
+  const auth = useOptionalAuth();
+  const address = auth?.address ?? null;
+  const token = auth?.jwt ?? null;
+
+  return useQuery({
+    queryKey: ["operator-settlements", address],
+    enabled: enabled && Boolean(address && token),
+    queryFn: async (): Promise<SettlementResponse> => {
+      const res = await fetch(
+        `${API_BASE}/operators/${encodeURIComponent(address!)}/settlements`,
+        { headers: token ? { Authorization: `Bearer ${token}` } : {} },
+      );
+      if (!res.ok) throw new Error("Failed to fetch delegated settlements");
+      return res.json();
+    },
+    staleTime: 15_000,
+  });
+}
+
+export function useDelegatedClaimSettlement() {
+  const queryClient = useQueryClient();
+  const auth = useOptionalAuth();
+
+  return useMutation({
+    mutationFn: async ({ invoiceId, investorAddress }: { invoiceId: string; investorAddress: string }) => {
+      if (!auth?.address || !auth.jwt) throw new Error("Authenticate as an approved operator first");
+      const res = await fetch(
+        `${API_BASE}/operators/${encodeURIComponent(auth.address)}/settlements/${encodeURIComponent(invoiceId)}/claim`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${auth.jwt}`,
+          },
+          body: JSON.stringify({ investor_address: investorAddress }),
+        },
+      );
+      if (!res.ok) throw new Error("Delegated claim was rejected by the settlement service");
+      return res.json();
+    },
+    onSuccess: () => {
+      toast.success("Delegated settlement claimed");
+      queryClient.invalidateQueries({ queryKey: ["operator-settlements", auth?.address ?? null] });
+      queryClient.invalidateQueries({ queryKey: ["settlements"] });
+    },
+    onError: (error: Error) => toast.error(error.message || "Failed to claim delegated settlement"),
+  });
+}
+
+export function useBatchDelegatedClaimSettlement() {
+  const queryClient = useQueryClient();
+  const auth = useOptionalAuth();
+
+  return useMutation({
+    mutationFn: async (claims: Array<{ invoice_id: string; investor_address: string }>) => {
+      if (!auth?.address || !auth.jwt) throw new Error("Authenticate as an approved operator first");
+      const res = await fetch(
+        `${API_BASE}/operators/${encodeURIComponent(auth.address)}/settlements/batch-claim`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${auth.jwt}`,
+          },
+          body: JSON.stringify({ claims }),
+        },
+      );
+      if (!res.ok) throw new Error("Delegated batch claim was rejected by the settlement service");
+      return res.json();
+    },
+    onSuccess: () => {
+      toast.success("Delegated settlements claimed");
+      queryClient.invalidateQueries({ queryKey: ["operator-settlements", auth?.address ?? null] });
+      queryClient.invalidateQueries({ queryKey: ["settlements"] });
+    },
+    onError: (error: Error) => toast.error(error.message || "Failed to batch claim delegated settlements"),
   });
 }
 

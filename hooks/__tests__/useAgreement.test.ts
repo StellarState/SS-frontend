@@ -4,6 +4,10 @@ import {
   useAgreement,
   CURRENT_TERMS_VERSION,
   STORAGE_KEY_AGREEMENTS,
+  STORAGE_KEY_INVESTMENT_TERMS,
+  hasAcceptedTermsVersion,
+  getTermsContent,
+  recordInvestmentTermsAcceptance,
 } from "@/hooks/useAgreement";
 
 describe("useAgreement Hook (Issue #760)", () => {
@@ -88,5 +92,47 @@ describe("useAgreement Hook (Issue #760)", () => {
 
     expect(createObjectURL).toHaveBeenCalledTimes(1);
     expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-url");
+  });
+
+  it("requires the exact invoice governing terms version", () => {
+    expect(hasAcceptedTermsVersion([
+      {
+        version: "2.1.0",
+        acceptedAt: "2026-11-15T10:30:00.000Z",
+        termsTitle: "Master Agreement",
+        confirmationId: "AGR-1",
+      },
+    ], "2.2.0")).toBe(false);
+    expect(getTermsContent("2.2.0")).toBeNull();
+    expect(getTermsContent(CURRENT_TERMS_VERSION)?.version).toBe(CURRENT_TERMS_VERSION);
+  });
+
+  it("keeps accepted versions and links an investment transaction to its acceptance", () => {
+    const { result } = renderHook(() => useAgreement());
+    let accepted: ReturnType<typeof result.current.acceptAgreement>;
+    act(() => {
+      accepted = result.current.acceptAgreement();
+      result.current.acceptAgreement("2.0.0");
+    });
+
+    const record = recordInvestmentTermsAcceptance({
+      invoiceId: "inv-terms-1",
+      version: CURRENT_TERMS_VERSION,
+      transactionHash: "tx-terms-1",
+    });
+    expect(record?.confirmationId).toBe(accepted!.confirmationId);
+
+    act(() => result.current.reload());
+    expect(result.current.acceptedAgreements.map((item) => item.version)).toEqual([
+      "2.0.0",
+      CURRENT_TERMS_VERSION,
+    ]);
+    expect(result.current.investmentTermsHistory[0]).toMatchObject({
+      invoiceId: "inv-terms-1",
+      version: CURRENT_TERMS_VERSION,
+      transactionHash: "tx-terms-1",
+      confirmationId: accepted!.confirmationId,
+    });
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY_INVESTMENT_TERMS) || "[]")).toHaveLength(1);
   });
 });

@@ -160,3 +160,52 @@ interface SavingsGoal {
 Every new hook surfaces `isError`, and each view renders an explicit
 unavailable message. There is no mock fallback, so a missing backend route is
 visible in review rather than hidden behind invented numbers.
+
+## #682 Settlement claims and delegated operators
+
+Investor claims use the existing `/investor/settlements` and claim routes.
+The delegated queue expects an authenticated operator-scoped contract:
+
+- `GET /operators/:operator/settlements` returns `SettlementResponse`; each
+  claimable row includes `investor_address`, `claim_eligible` and an optional
+  `ineligibility_reason`.
+- `POST /operators/:operator/settlements/:invoiceId/claim` accepts
+  `{ investor_address }`.
+- `POST /operators/:operator/settlements/batch-claim` accepts
+  `{ claims: [{ invoice_id, investor_address }] }`.
+- Claimed history returns `claimed_by` or `operator_address`,
+  `investor_address`, `claim_result` and the transaction hash.
+
+The service must match the operator path to the authenticated wallet, check
+the investor's active delegation at execution time, and persist the audit
+result. Client-side eligibility checks only control display and selection.
+Settlement fee and net payout values are estimates until confirmed by the
+service; absent fee data is shown as a pending quote rather than zero.
+
+## #679 Versioned investment terms
+
+Invoice detail may return `terms_version`. The frontend registry currently
+contains only the current published version; an unknown version cannot be
+accepted or downloaded and blocks investment. The current acceptance and
+transaction linkage are stored in browser `localStorage` as a draft record.
+Production acceptance needs an immutable backend record keyed to investor,
+invoice, exact terms version, confirmation ID and transaction hash, plus a
+versioned terms-content endpoint or registry containing the exact legal text.
+
+## #678 Covenant monitoring
+
+`/issuer/covenants` currently renders clearly marked sample readings so the
+warning, breach, headroom, cure-window and evidence layouts can be reviewed.
+Live monitoring requires an issuer-scoped covenant endpoint with threshold,
+direction, current value, test date, cure deadline and verified evidence, plus
+a backend alert delivery contract. Sample records are not issuer data and no
+alerts are sent by this draft.
+
+## #673 Wallet recovery readiness
+
+`/settings/recovery` stores public wallet addresses and a 48-hour cooldown
+draft in browser `localStorage`. It never collects signing material. This is
+not an enforceable recovery control: production readiness requires
+wallet/contract-backed secondary control detection, server-owned cooldown
+timestamps and an authorized recovery-address update operation. The displayed
+score is advisory until those sources are integrated.

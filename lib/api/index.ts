@@ -179,6 +179,8 @@ export function resolveInvoiceCategory(
 export interface InvoiceDetail extends Invoice {
   description: string;
   terms?: string;
+  /** Governing legal terms version for the invoice, when supplied by the API. */
+  terms_version?: string;
   investors: { address: string; amount: number; timestamp: string }[];
   document_url: string;
   guarantee_percentage?: number | null;

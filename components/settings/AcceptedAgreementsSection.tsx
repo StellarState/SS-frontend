@@ -1,6 +1,6 @@
 "use client";
 
-import { useAgreement, CURRENT_TERMS_VERSION } from "@/hooks/useAgreement";
+import { useAgreement, CURRENT_TERMS_VERSION, getTermsContent } from "@/hooks/useAgreement";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { AgreementModal } from "@/components/invoices/AgreementModal";
@@ -10,6 +10,7 @@ import { useState } from "react";
 export function AcceptedAgreementsSection() {
   const {
     acceptedAgreements,
+    investmentTermsHistory,
     currentVersion,
     hasAcceptedCurrentVersion,
     downloadAgreement,
@@ -85,7 +86,7 @@ export function AcceptedAgreementsSection() {
           <div className="divide-y divide-border border rounded-lg overflow-hidden" data-testid="agreements-list">
             {acceptedAgreements.map((agreement) => (
               <div
-                key={agreement.version}
+                key={agreement.confirmationId}
                 className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs bg-background hover:bg-muted/30 transition-colors"
                 data-testid={`agreement-row-${agreement.version}`}
               >
@@ -110,16 +111,38 @@ export function AcceptedAgreementsSection() {
                 <Button
                   variant="outline"
                   size="sm"
+                  disabled={!getTermsContent(agreement.version)}
                   onClick={() => downloadAgreement(agreement)}
                   className="gap-1.5 text-xs h-8 shrink-0"
                   data-testid={`download-agreement-${agreement.version}`}
                 >
                   <Download className="h-3.5 w-3.5" />
-                  Download Legal Copy
+                  {getTermsContent(agreement.version) ? "Download Legal Copy" : "Archived copy unavailable"}
                 </Button>
               </div>
             ))}
           </div>
+        )}
+
+        {investmentTermsHistory.length > 0 && (
+          <section className="space-y-2" data-testid="investment-terms-history">
+            <h3 className="text-sm font-semibold">Investment transaction history</h3>
+            <div className="divide-y rounded-md border">
+              {investmentTermsHistory.map((record) => (
+                <div key={record.transactionHash} className="space-y-1 p-3 text-xs">
+                  <p className="font-medium">
+                    Invoice {record.invoiceId} · Terms v{record.version}
+                  </p>
+                  <p className="break-all font-mono text-muted-foreground">
+                    Transaction: {record.transactionHash}
+                  </p>
+                  <p className="text-muted-foreground">
+                    Acceptance {record.confirmationId} · Recorded {new Date(record.recordedAt).toLocaleString()}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
         )}
 
         <AgreementModal
