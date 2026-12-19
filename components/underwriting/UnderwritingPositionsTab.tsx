@@ -53,7 +53,15 @@ export function UnderwritingPositionsTab() {
   }
 
   return (
-    <div className="overflow-x-auto rounded-md border bg-card" data-testid="underwriting-list">
+    <div className="space-y-3" data-testid="underwriting-list">
+      {address && (
+        <div className="flex justify-end">
+          <Link href={`/underwriters/${encodeURIComponent(address)}`} className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground" data-testid="underwriting-profile-link">
+            View your public underwriter profile
+          </Link>
+        </div>
+      )}
+      <div className="overflow-x-auto rounded-md border bg-card">
       <table className="w-full text-left text-sm">
         <thead className="border-b bg-muted/50 text-muted-foreground">
           <tr>
@@ -88,6 +96,7 @@ export function UnderwritingPositionsTab() {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

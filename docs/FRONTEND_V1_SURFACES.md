@@ -160,3 +160,46 @@ interface SavingsGoal {
 Every new hook surfaces `isError`, and each view renders an explicit
 unavailable message. There is no mock fallback, so a missing backend route is
 visible in review rather than hidden behind invented numbers.
+
+## #765 AML screening review
+
+`GET /admin/screening?status=POTENTIAL_MATCH|CLEARED|CONFIRMED&cursor=…`
+returns cursor pages containing masked subject references, provider, check and
+queue timestamps, match strength, matched fields, KYC summary and existing
+reviewer/note. Clear or confirm uses
+`POST /admin/screening/:id/decision` with `{ decision, note }`. The service
+must enforce admin access, persist reviewer identity and note, and retain the
+match/audit history. Queue age warnings use `queued_at` (falling back to
+`checked_at` only for older responses).
+
+## #766 Admin dispute resolution
+
+`GET /admin/disputes?status=…&age=under_sla|over_sla&invoice_id=…&cursor=…`
+returns case pages with claimant/respondent, invoice summary, evidence,
+timeline, SLA target and a server-generated on-chain resolution preview.
+Actions use `POST /admin/disputes/:id/actions` with `action` and required
+`rationale`. The API assigns the authenticated reviewer, checks current state,
+records the rationale and creates timeline entries; it must re-evaluate the
+proposed on-chain action before execution.
+
+## #687 Secondary offer negotiation
+
+`GET /marketplace/offers/quote?invoice_id=…` returns fair value and available
+quantity; `GET /marketplace/offers?direction=incoming|outgoing&status=…`
+returns active offers and cancelled/rejected/expired history. Offer creation
+uses `POST /marketplace/offers/intent`, then the wallet signs `unsigned_xdr`
+and the client sends it to `POST /marketplace/offers/:id/submit`. Accept uses
+the corresponding `/accept/intent` and `/accept` pair. Reject and cancel use
+`POST /marketplace/offers/:id/{reject|cancel}`. The service must verify the
+signer, network, counterparty, available quantity and expiry; client rules only
+prevent obviously invalid submissions.
+
+## #685 Underwriter public profiles
+
+`GET /underwriters/:address/profile?viewer=…` returns aggregate capacity,
+active cover, settled/defaulted outcome counts, losses absorbed, stake history
+and slashing history, plus viewer-specific follow preferences. Reputation is
+settled outcomes divided by resolved outcomes; it is unavailable before the
+first resolution. Follow and status alerts use
+`PUT /investor/underwriters/:address/follow` with `{ followed,
+alerts_enabled }`. Aggregates and alert delivery remain server-owned.

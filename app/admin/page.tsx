@@ -23,6 +23,12 @@ export default function AdminPage() {
         <Link href="/admin/contracts" className="ml-4 text-sm text-muted-foreground hover:text-foreground hover:underline">
           Contract registry →
         </Link>
+        <Link href="/admin/screening" className="ml-4 text-sm text-muted-foreground hover:text-foreground hover:underline">
+          AML screening →
+        </Link>
+        <Link href="/admin/disputes" className="ml-4 text-sm text-muted-foreground hover:text-foreground hover:underline">
+          Disputes →
+        </Link>
       </div>
       <div className="mb-6 flex gap-4 border-b">
         <button

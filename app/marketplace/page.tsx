@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useCallback, useMemo, useRef, useState, useEffect } from "react";
+import Link from "next/link";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchInvoices, resolveInvoiceCategory, type Invoice, type InvoiceCategory } from "@/lib/api";
@@ -776,7 +777,10 @@ function MarketplacePageContent() {
           <MarketplaceViewTabs active="invoices" />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h1 className="text-2xl font-bold">Invoice Marketplace</h1>
-            <CurrencyToggle showRate={false} />
+            <div className="flex items-center gap-3">
+              <Link href="/marketplace/offers" className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">Offer negotiation</Link>
+              <CurrencyToggle showRate={false} />
+            </div>
           </div>
           <SectorChips
             selected={taxonomyFilters.categories}
