@@ -1,6 +1,6 @@
 /** Active fee-promotion campaigns (#600). */
 
-import { API_BASE, asRecord, numberFrom, readJson, stringFrom } from "./shared";
+import { apiClient, asRecord, isCancelledError, numberFrom, stringFrom } from "./shared";
 import type { Campaign } from "@/lib/promotions";
 
 function normalizeCampaign(payload: unknown): Campaign | null {
@@ -23,11 +23,9 @@ function normalizeCampaign(payload: unknown): Campaign | null {
 }
 
 /** Returns an empty list on failure so the marketplace never invents an offer. */
-export async function fetchActiveCampaigns(): Promise<Campaign[]> {
+export async function fetchActiveCampaigns(signal?: AbortSignal): Promise<Campaign[]> {
   try {
-    const res = await fetch(`${API_BASE}/campaigns/active`);
-    if (!res.ok) return [];
-    const payload = await readJson(res);
+    const payload = await apiClient.get<unknown>("/campaigns/active", { signal });
     const root = asRecord(payload);
     const rows = Array.isArray(root.campaigns)
       ? root.campaigns
@@ -35,7 +33,8 @@ export async function fetchActiveCampaigns(): Promise<Campaign[]> {
         ? payload
         : [];
     return rows.map(normalizeCampaign).filter((campaign): campaign is Campaign => campaign !== null);
-  } catch {
+  } catch (error) {
+    if (isCancelledError(error)) throw error;
     return [];
   }
 }

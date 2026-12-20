@@ -8,7 +8,8 @@ import { queryKeys } from "@/lib/queryKeys";
 export function useInvestorPayouts() {
   return useInfiniteQuery({
     queryKey: queryKeys.investorPayouts,
-    queryFn: ({ pageParam }) => fetchInvestorPayouts(pageParam as string | undefined),
+    queryFn: ({ pageParam, signal }) =>
+      fetchInvestorPayouts(pageParam as string | undefined, signal),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) =>
       last.has_more ? (last.next_cursor ?? undefined) : undefined,

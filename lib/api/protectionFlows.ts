@@ -1,22 +1,13 @@
-import { API_BASE, ApiError, authHeaders } from "@/lib/api/shared";
+import { apiClient, isNotFound } from "@/lib/api/shared";
 
 async function request<T>(path: string, token?: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: { ...authHeaders(token), ...(init?.headers ?? {}) },
+  return apiClient.request<T>(path, {
+    method: (init?.method as "GET" | "POST" | "PUT" | "PATCH" | "DELETE") ?? "GET",
+    token,
+    headers: init?.headers,
+    body: init?.body,
+    signal: init?.signal ?? undefined,
   });
-  if (!response.ok) {
-    let message = `Request failed (${response.status})`;
-    try {
-      const payload = await response.json();
-      if (typeof payload?.message === "string") message = payload.message;
-      else if (typeof payload?.error === "string") message = payload.error;
-    } catch {
-      // Preserve the status-based fallback when the response has no JSON body.
-    }
-    throw new ApiError(response.status, message);
-  }
-  return response.json() as Promise<T>;
 }
 
 export type InsurancePolicyStatus = "active" | "pending" | "expired" | "not_covered";
@@ -50,11 +41,20 @@ export interface InvoiceInsuranceCoverage {
   } | null;
 }
 
-export async function fetchInvoiceInsurance(invoiceId: string, token?: string): Promise<InvoiceInsuranceCoverage | null> {
-  const response = await fetch(`${API_BASE}/invoices/${encodeURIComponent(invoiceId)}/insurance`, { headers: authHeaders(token) });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new ApiError(response.status, "Could not load invoice insurance coverage");
-  return response.json();
+export async function fetchInvoiceInsurance(
+  invoiceId: string,
+  token?: string,
+  signal?: AbortSignal,
+): Promise<InvoiceInsuranceCoverage | null> {
+  try {
+    return await apiClient.get<InvoiceInsuranceCoverage>(
+      `/invoices/${encodeURIComponent(invoiceId)}/insurance`,
+      { token, signal },
+    );
+  } catch (error) {
+    if (isNotFound(error)) return null;
+    throw error;
+  }
 }
 
 export function submitInsuranceClaim(
@@ -134,7 +134,7 @@ export interface PartialSettlementsResponse {
   proposals: PartialSettlementProposal[];
 }
 
-export async function fetchPartialSettlements(token: string): Promise<PartialSettlementsResponse> {
+export async function fetchPartialSettlements(token: string, signal?: AbortSignal): Promise<PartialSettlementsResponse> {
   return request("/issuer/partial-settlements", token);
 }
 
@@ -197,7 +197,7 @@ export interface CovenantBreach {
   timeline: CovenantTimelineEntry[];
 }
 
-export async function fetchCovenantBreaches(token: string): Promise<CovenantBreach[]> {
+export async function fetchCovenantBreaches(token: string, signal?: AbortSignal): Promise<CovenantBreach[]> {
   return request("/issuer/covenant-breaches", token);
 }
 

@@ -1,6 +1,7 @@
 /** Public payment instructions for a confirmation token (#608). */
 
-import { SOMA_API_BASE, readSomaJson, somaRecord, somaString } from "./somaShared";
+import { apiClient, ApiError, isCancelledError } from "./shared";
+import { somaRecord, somaString } from "./somaShared";
 import { StrKey } from "stellar-sdk";
 import { classifyTokenFailure, type TokenFailure } from "@/lib/paymentUri";
 
@@ -21,20 +22,18 @@ export type PaymentInstructionsResult =
   | { ok: false; failure: TokenFailure };
 
 export async function fetchPaymentInstructions(
-  token: string
+  token: string,
+  signal?: AbortSignal,
 ): Promise<PaymentInstructionsResult> {
   if (!token) return { ok: false, failure: "invalid" };
 
   try {
-    const res = await fetch(
-      `${SOMA_API_BASE}/payment-instructions/${encodeURIComponent(token)}`,
-      { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" }
+    const payload = await apiClient.get<unknown>(
+      `/payment-instructions/${encodeURIComponent(token)}`,
+      { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal },
     );
-    if (!res.ok) {
-      return { ok: false, failure: classifyTokenFailure(res.status, await readSomaJson(res)) };
-    }
 
-    const root = somaRecord(await readSomaJson(res));
+    const root = somaRecord(payload);
     const destination = somaString(root.destination ?? root.destination_account);
     const memo = somaString(root.memo ?? root.reference);
     if (!StrKey.isValidEd25519PublicKey(destination) || !memo.trim() ||
@@ -72,7 +71,11 @@ export async function fetchPaymentInstructions(
         },
       },
     };
-  } catch {
+  } catch (error) {
+    if (isCancelledError(error)) throw error;
+    if (error instanceof ApiError && error.status > 0) {
+      return { ok: false, failure: classifyTokenFailure(error.status, error.details ?? null) };
+    }
     return { ok: false, failure: "unavailable" };
   }
 }

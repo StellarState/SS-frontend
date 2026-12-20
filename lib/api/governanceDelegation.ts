@@ -1,6 +1,6 @@
 /** Server-backed governance delegations with wallet-signed submissions (#822). */
 
-import { API_BASE, authHeaders, readApiJson } from "./shared";
+import { apiClient, ApiError } from "./shared";
 import type {
   DelegationScope,
   GovernanceDelegation,
@@ -72,14 +72,13 @@ function normalizeDelegation(raw: unknown): GovernanceDelegation | null {
 
 export async function fetchGovernanceDelegations(
   keyId: string,
-  jwt?: string
+  jwt?: string,
+  signal?: AbortSignal,
 ): Promise<GovernanceDelegation[]> {
-  const res = await fetch(
-    `${API_BASE}/governance/delegations?keyId=${encodeURIComponent(keyId)}`,
-    { headers: authHeaders(jwt) }
+  const payload = await apiClient.get<unknown>(
+    `/governance/delegations?keyId=${encodeURIComponent(keyId)}`,
+    { token: jwt, signal },
   );
-  if (!res.ok) throw new Error("Failed to load governance delegations");
-  const payload = await readApiJson<unknown>(res);
   const rows = Array.isArray(payload)
     ? payload
     : Array.isArray((payload as { delegations?: unknown[] })?.delegations)
@@ -93,13 +92,10 @@ export async function fetchGovernanceDelegations(
 export async function requestDelegationChallenge(
   address: string
 ): Promise<{ challengeXdr: string }> {
-  const res = await fetch(`${API_BASE}/governance/delegations/challenge`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ address }),
-  });
-  if (!res.ok) throw new Error("Failed to request delegation challenge");
-  return readApiJson(res);
+  return apiClient.post<{ challengeXdr: string }>(
+    "/governance/delegations/challenge",
+    { address },
+  );
 }
 
 export async function submitGovernanceDelegation(
@@ -107,18 +103,13 @@ export async function submitGovernanceDelegation(
   signedXdr: string,
   jwt?: string
 ): Promise<GovernanceDelegation> {
-  const res = await fetch(`${API_BASE}/governance/delegations`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...authHeaders(jwt),
-    },
-    body: JSON.stringify({ ...input, signedXdr }),
-  });
-  if (!res.ok) throw new Error("Failed to submit delegation");
-  const payload = await readApiJson<unknown>(res);
+  const payload = await apiClient.post<unknown>(
+    "/governance/delegations",
+    { ...input, signedXdr },
+    { token: jwt },
+  );
   const record = normalizeDelegation(payload);
-  if (!record) throw new Error("Server did not return a delegation id");
+  if (!record) throw new ApiError(502, "Server did not return a delegation id");
   return record;
 }
 
@@ -127,20 +118,12 @@ export async function revokeGovernanceDelegation(
   signedXdr: string,
   jwt?: string
 ): Promise<GovernanceDelegation> {
-  const res = await fetch(
-    `${API_BASE}/governance/delegations/${encodeURIComponent(delegationId)}/revoke`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...authHeaders(jwt),
-      },
-      body: JSON.stringify({ signedXdr }),
-    }
+  const payload = await apiClient.post<unknown>(
+    `/governance/delegations/${encodeURIComponent(delegationId)}/revoke`,
+    { signedXdr },
+    { token: jwt },
   );
-  if (!res.ok) throw new Error("Failed to revoke delegation");
-  const payload = await readApiJson<unknown>(res);
   const record = normalizeDelegation(payload);
-  if (!record) throw new Error("Server did not return the revoked delegation");
+  if (!record) throw new ApiError(502, "Server did not return the revoked delegation");
   return record;
 }

@@ -15,10 +15,10 @@
  */
 
 import type { GoalAllocation, SavingsGoal } from "@/lib/savingsGoals";
-import { API_BASE, ApiError, readApiJson } from "./shared";
+import { apiClient } from "./shared";
 
-const GOALS_URL = `${API_BASE}/me/savings-goals`;
-const ALLOCATIONS_URL = `${API_BASE}/me/savings-goal-allocations`;
+const GOALS_PATH = "/me/savings-goals";
+const ALLOCATIONS_PATH = "/me/savings-goal-allocations";
 
 function toGoal(raw: unknown): SavingsGoal {
   const value = (raw ?? {}) as Record<string, unknown>;
@@ -107,67 +107,65 @@ function allocationWire(allocation: GoalAllocation): Record<string, unknown> {
   };
 }
 
-export async function fetchSavingsGoals(): Promise<SavingsGoal[]> {
-  const res = await fetch(GOALS_URL, { credentials: "include", cache: "no-store" });
-  if (!res.ok) throw new ApiError(res.status, "Failed to load savings goals");
-  const payload = await readApiJson<{ items?: unknown[] }>(res);
+export async function fetchSavingsGoals(
+  signal?: AbortSignal,
+): Promise<SavingsGoal[]> {
+  const payload = await apiClient.get<{ items?: unknown[] }>(GOALS_PATH, {
+    credentials: "include",
+    cache: "no-store",
+    signal,
+  });
   return Array.isArray(payload.items) ? payload.items.map(toGoal) : [];
 }
 
 export async function pushSavingsGoal(goal: SavingsGoal): Promise<SavingsGoal> {
-  const res = await fetch(GOALS_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+  const payload = await apiClient.post<unknown>(GOALS_PATH, goalWire(goal), {
     credentials: "include",
-    body: JSON.stringify(goalWire(goal)),
   });
-  if (!res.ok) throw new ApiError(res.status, "Failed to save savings goal");
-  return toGoal(await readApiJson<unknown>(res));
+  return toGoal(payload);
 }
 
 export async function patchSavingsGoal(goal: SavingsGoal): Promise<SavingsGoal> {
-  const res = await fetch(`${GOALS_URL}/${encodeURIComponent(goal.id)}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify(goalWire(goal)),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to update savings goal");
-  return toGoal(await readApiJson<unknown>(res));
+  const payload = await apiClient.patch<unknown>(
+    `${GOALS_PATH}/${encodeURIComponent(goal.id)}`,
+    goalWire(goal),
+    { credentials: "include" },
+  );
+  return toGoal(payload);
 }
 
 export async function deleteSavingsGoal(id: string): Promise<void> {
-  const res = await fetch(`${GOALS_URL}/${encodeURIComponent(id)}`, {
-    method: "DELETE",
+  await apiClient.delete<void>(`${GOALS_PATH}/${encodeURIComponent(id)}`, {
     credentials: "include",
+    parseAs: "void",
   });
-  if (!res.ok) throw new ApiError(res.status, "Failed to delete savings goal");
 }
 
-export async function fetchGoalAllocations(): Promise<GoalAllocation[]> {
-  const res = await fetch(ALLOCATIONS_URL, { credentials: "include", cache: "no-store" });
-  if (!res.ok) throw new ApiError(res.status, "Failed to load goal allocations");
-  const payload = await readApiJson<{ items?: unknown[] }>(res);
+export async function fetchGoalAllocations(
+  signal?: AbortSignal,
+): Promise<GoalAllocation[]> {
+  const payload = await apiClient.get<{ items?: unknown[] }>(ALLOCATIONS_PATH, {
+    credentials: "include",
+    cache: "no-store",
+    signal,
+  });
   return Array.isArray(payload.items) ? payload.items.map(toAllocation) : [];
 }
 
 export async function pushGoalAllocation(
   allocation: GoalAllocation,
 ): Promise<GoalAllocation> {
-  const res = await fetch(ALLOCATIONS_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify(allocationWire(allocation)),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to save allocation");
-  return toAllocation(await readApiJson<unknown>(res));
+  const payload = await apiClient.post<unknown>(
+    ALLOCATIONS_PATH,
+    allocationWire(allocation),
+    { credentials: "include" },
+  );
+  return toAllocation(payload);
 }
 
 export async function deleteGoalAllocation(id: string): Promise<void> {
-  const res = await fetch(`${ALLOCATIONS_URL}/${encodeURIComponent(id)}`, {
-    method: "DELETE",
+  await apiClient.delete<void>(`${ALLOCATIONS_PATH}/${encodeURIComponent(id)}`, {
     credentials: "include",
+    parseAs: "void",
   });
-  if (!res.ok) throw new ApiError(res.status, "Failed to delete allocation");
 }

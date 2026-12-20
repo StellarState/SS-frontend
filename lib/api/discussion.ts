@@ -18,7 +18,7 @@ import type {
   DiscussionComment,
   DiscussionThread,
 } from "@/lib/discussion";
-import { API_BASE, ApiError, readApiJson } from "./shared";
+import { apiClient, ApiError } from "./shared";
 
 function toComment(raw: unknown): DiscussionComment {
   const value = (raw ?? {}) as Record<string, unknown>;
@@ -90,22 +90,24 @@ function toThread(raw: unknown): DiscussionThread {
   };
 }
 
-function url(invoiceId: string, ...path: string[]): string {
+function path(invoiceId: string, ...segments: string[]): string {
   return [
-    API_BASE,
+    "",
     "invoices",
     encodeURIComponent(invoiceId),
     "discussions",
-    ...path.map(encodeURIComponent),
+    ...segments.map(encodeURIComponent),
   ].join("/");
 }
 
 export async function fetchInvoiceDiscussions(
   invoiceId: string,
+  signal?: AbortSignal,
 ): Promise<DiscussionThread[]> {
-  const res = await fetch(url(invoiceId), { credentials: "include", cache: "no-store" });
-  if (!res.ok) throw new ApiError(res.status, "Failed to load discussions");
-  const payload = await readApiJson<{ items?: unknown[]; threads?: unknown[] }>(res);
+  const payload = await apiClient.get<{ items?: unknown[]; threads?: unknown[] }>(
+    path(invoiceId),
+    { credentials: "include", cache: "no-store", signal },
+  );
   const rows = payload.items ?? payload.threads ?? [];
   return Array.isArray(rows) ? rows.map(toThread) : [];
 }
@@ -114,14 +116,12 @@ export async function createDiscussionThread(
   invoiceId: string,
   input: { title: string; content: string },
 ): Promise<DiscussionThread> {
-  const res = await fetch(url(invoiceId), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ title: input.title, content: input.content }),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to post discussion");
-  return toThread(await readApiJson<unknown>(res));
+  const payload = await apiClient.post<unknown>(
+    path(invoiceId),
+    { title: input.title, content: input.content },
+    { credentials: "include" },
+  );
+  return toThread(payload);
 }
 
 export async function addDiscussionComment(
@@ -129,14 +129,12 @@ export async function addDiscussionComment(
   threadId: string,
   content: string,
 ): Promise<DiscussionComment> {
-  const res = await fetch(url(invoiceId, threadId, "comments"), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ content }),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to post reply");
-  return toComment(await readApiJson<unknown>(res));
+  const payload = await apiClient.post<unknown>(
+    path(invoiceId, threadId, "comments"),
+    { content },
+    { credentials: "include" },
+  );
+  return toComment(payload);
 }
 
 export async function editDiscussionComment(
@@ -145,15 +143,19 @@ export async function editDiscussionComment(
   commentId: string,
   content: string,
 ): Promise<DiscussionComment> {
-  const res = await fetch(url(invoiceId, threadId, "comments", commentId), {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ content }),
-  });
-  if (res.status === 403) throw new ApiError(403, "Only the author can edit this comment");
-  if (!res.ok) throw new ApiError(res.status, "Failed to edit comment");
-  return toComment(await readApiJson<unknown>(res));
+  try {
+    const payload = await apiClient.patch<unknown>(
+      path(invoiceId, threadId, "comments", commentId),
+      { content },
+      { credentials: "include" },
+    );
+    return toComment(payload);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 403) {
+      throw new ApiError(403, "Only the author can edit this comment");
+    }
+    throw error;
+  }
 }
 
 export async function deleteDiscussionComment(
@@ -161,12 +163,17 @@ export async function deleteDiscussionComment(
   threadId: string,
   commentId: string,
 ): Promise<void> {
-  const res = await fetch(url(invoiceId, threadId, "comments", commentId), {
-    method: "DELETE",
-    credentials: "include",
-  });
-  if (res.status === 403) throw new ApiError(403, "Only the author can delete this comment");
-  if (!res.ok) throw new ApiError(res.status, "Failed to delete comment");
+  try {
+    await apiClient.delete<void>(
+      path(invoiceId, threadId, "comments", commentId),
+      { credentials: "include", parseAs: "void" },
+    );
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 403) {
+      throw new ApiError(403, "Only the author can delete this comment");
+    }
+    throw error;
+  }
 }
 
 export async function setDiscussionResolved(
@@ -174,14 +181,12 @@ export async function setDiscussionResolved(
   threadId: string,
   resolved: boolean,
 ): Promise<DiscussionThread> {
-  const res = await fetch(url(invoiceId, threadId, "resolve"), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ resolved }),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to update thread");
-  return toThread(await readApiJson<unknown>(res));
+  const payload = await apiClient.post<unknown>(
+    path(invoiceId, threadId, "resolve"),
+    { resolved },
+    { credentials: "include" },
+  );
+  return toThread(payload);
 }
 
 export async function reportDiscussionComment(
@@ -190,11 +195,9 @@ export async function reportDiscussionComment(
   commentId: string,
   reason: string,
 ): Promise<void> {
-  const res = await fetch(url(invoiceId, threadId, "comments", commentId, "report"), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ reason }),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to report comment");
+  await apiClient.post<void>(
+    path(invoiceId, threadId, "comments", commentId, "report"),
+    { reason },
+    { credentials: "include", parseAs: "void" },
+  );
 }

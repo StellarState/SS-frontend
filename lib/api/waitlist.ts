@@ -4,7 +4,7 @@
  * API; nothing is derived from the wallet address.
  */
 
-import { API_BASE, ApiError, asRecord, authHeaders, numberFrom, readApiJson, stringFrom } from "./shared";
+import { apiClient, ApiError, asRecord, isNotFound, numberFrom, stringFrom } from "./shared";
 
 export interface WaitlistStatus {
   queuePosition: number;
@@ -38,16 +38,20 @@ export function normalizeWaitlistStatus(raw: unknown): WaitlistStatus | null {
 export async function fetchWaitlistStatus(
   address: string,
   token?: string,
+  signal?: AbortSignal,
 ): Promise<WaitlistStatus | null> {
-  const res = await fetch(
-    `${API_BASE}/waitlist/${encodeURIComponent(address)}/status`,
-    { headers: authHeaders(token), cache: "no-store" },
-  );
-  if (res.status === 404) return null;
-  if (!res.ok) throw new ApiError(res.status, "Failed to load waitlist status");
-  const status = normalizeWaitlistStatus(await readApiJson<unknown>(res));
-  if (!status) throw new Error("Server returned an incomplete waitlist status");
-  return status;
+  try {
+    const payload = await apiClient.get<unknown>(
+      `/waitlist/${encodeURIComponent(address)}/status`,
+      { token, cache: "no-store", signal },
+    );
+    const status = normalizeWaitlistStatus(payload);
+    if (!status) throw new ApiError(502, "Server returned an incomplete waitlist status");
+    return status;
+  } catch (error) {
+    if (isNotFound(error)) return null;
+    throw error;
+  }
 }
 
 export async function joinWaitlist(
@@ -55,17 +59,16 @@ export async function joinWaitlist(
   referralCode?: string,
   token?: string,
 ): Promise<WaitlistStatus> {
-  const res = await fetch(`${API_BASE}/waitlist/join`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...authHeaders(token) },
-    body: JSON.stringify({
+  const payload = await apiClient.post<unknown>(
+    "/waitlist/join",
+    {
       wallet_address: address,
       ...(referralCode ? { referral_code: referralCode } : {}),
-    }),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to join the waitlist");
-  const status = normalizeWaitlistStatus(await readApiJson<unknown>(res));
-  if (!status) throw new Error("Server returned an incomplete waitlist status");
+    },
+    { token },
+  );
+  const status = normalizeWaitlistStatus(payload);
+  if (!status) throw new ApiError(502, "Server returned an incomplete waitlist status");
   return status;
 }
 

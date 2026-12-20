@@ -1,3 +1,4 @@
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Distribution snapshots (issue #495).
  *
@@ -6,7 +7,6 @@
  * `distribute_from_snapshot` call.
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export interface SnapshotDistribution {
   id: string;

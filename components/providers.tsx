@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes";
 import { useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { notifyApiError } from "@/lib/apiErrors";
+import { ApiError, isCancelledError } from "@/lib/api/shared";
 import { I18nextProvider } from "react-i18next";
 
 import { AuthProvider } from "@/context/AuthContext";
@@ -43,8 +44,25 @@ export function Providers({ children }: { children: React.ReactNode }) {
     () =>
       new QueryClient({
         defaultOptions: {
-          queries: { staleTime: 60 * 1000 },
-          mutations: { onError: notifyApiError },
+          queries: {
+            staleTime: 60 * 1000,
+            retry: (failureCount, error) => {
+              if (isCancelledError(error)) return false;
+              if (
+                error instanceof ApiError &&
+                error.status >= 400 &&
+                error.status < 500 &&
+                error.status !== 408
+              ) {
+                return false;
+              }
+              return failureCount < 3;
+            },
+          },
+          mutations: {
+            retry: false,
+            onError: notifyApiError,
+          },
         },
       }),
   );

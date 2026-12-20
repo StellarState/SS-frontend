@@ -1,7 +1,8 @@
 "use client";
+
+import { API_BASE } from "@/lib/api/shared";
 import { useQuery } from "@tanstack/react-query";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export interface VelocityLimitData {
   limit: number | null;

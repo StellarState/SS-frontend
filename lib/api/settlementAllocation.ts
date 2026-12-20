@@ -1,6 +1,6 @@
 /** Settlement payout waterfall data (#603). */
 
-import { API_BASE, asRecord, numberFrom, readJson, stringFrom } from "./shared";
+import { apiClient, asRecord, isCancelledError, numberFrom, stringFrom } from "./shared";
 
 export interface PayoutClass {
   id: string;
@@ -39,12 +39,15 @@ function normalizeClass(payload: unknown, userClassId: string | null): PayoutCla
 
 /** Returns null when the backend has no allocation yet or is unavailable. */
 export async function fetchSettlementAllocation(
-  invoiceId: string
+  invoiceId: string,
+  signal?: AbortSignal,
 ): Promise<SettlementAllocation | null> {
   try {
-    const res = await fetch(`${API_BASE}/invoices/${encodeURIComponent(invoiceId)}/allocation`);
-    if (!res.ok) return null;
-    const root = asRecord(await readJson(res));
+    const payload = await apiClient.get<unknown>(
+      `/invoices/${encodeURIComponent(invoiceId)}/allocation`,
+      { signal },
+    );
+    const root = asRecord(payload);
     const rows = Array.isArray(root.classes) ? root.classes : [];
     const classes = rows
       .map((row) => normalizeClass(row, stringFrom(root.user_class_id) || null))
@@ -56,7 +59,8 @@ export async function fetchSettlementAllocation(
       amountReceived: numberFrom(root.amount_received ?? root.amountReceived),
       classes,
     };
-  } catch {
+  } catch (error) {
+    if (isCancelledError(error)) throw error;
     return null;
   }
 }

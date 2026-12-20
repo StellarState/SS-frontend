@@ -1,3 +1,4 @@
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Secondary-market listing fee (issue #496).
  *
@@ -6,7 +7,6 @@
  * routed to the protocol treasury.
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export interface ListingFeeConfig {
   /** Fee rate in basis points of the listing's gross value. */

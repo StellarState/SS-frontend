@@ -1,3 +1,4 @@
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Network fee estimation helpers (issue #654).
  *
@@ -6,7 +7,6 @@
  * Stellar base fee and still let the user sign.
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 /** Minimum network fee in XLM, used when simulation is unavailable. */
 export const BASE_NETWORK_FEE_XLM = 0.00001;

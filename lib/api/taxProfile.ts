@@ -4,7 +4,7 @@
  * tax identifiers and the user cannot change their own status.
  */
 
-import { API_BASE, ApiError, asRecord, authHeaders, readApiJson, stringFrom } from "./shared";
+import { apiClient, ApiError, asRecord, isNotFound, stringFrom } from "./shared";
 
 export type ServerTaxProfileStatus = "pending" | "submitted" | "verified" | "rejected";
 
@@ -37,42 +37,47 @@ export function normalizeServerTaxProfile(raw: unknown): ServerTaxProfile | null
 }
 
 /** Returns null when no profile exists on the server yet (404). */
-export async function fetchTaxProfile(token?: string): Promise<ServerTaxProfile | null> {
-  const res = await fetch(`${API_BASE}/tax-profile`, {
-    headers: authHeaders(token),
-    cache: "no-store",
-  });
-  if (res.status === 404) return null;
-  if (!res.ok) throw new ApiError(res.status, "Failed to load tax profile");
-  return normalizeServerTaxProfile(await readApiJson<unknown>(res));
+export async function fetchTaxProfile(
+  token?: string,
+  signal?: AbortSignal,
+): Promise<ServerTaxProfile | null> {
+  try {
+    const payload = await apiClient.get<unknown>("/tax-profile", {
+      token,
+      cache: "no-store",
+      signal,
+    });
+    return normalizeServerTaxProfile(payload);
+  } catch (error) {
+    if (isNotFound(error)) return null;
+    throw error;
+  }
 }
 
 export async function saveTaxProfileToServer(
   input: { country: string; tin: string; formType: string; certified: boolean },
   token?: string,
 ): Promise<ServerTaxProfile> {
-  const res = await fetch(`${API_BASE}/tax-profile`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json", ...authHeaders(token) },
-    body: JSON.stringify({
+  const payload = await apiClient.put<unknown>(
+    "/tax-profile",
+    {
       country: input.country,
       tin: input.tin,
       form_type: input.formType,
       certified: input.certified,
-    }),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to save tax profile");
-  const profile = normalizeServerTaxProfile(await readApiJson<unknown>(res));
-  if (!profile) throw new Error("Server returned an incomplete tax profile");
+    },
+    { token },
+  );
+  const profile = normalizeServerTaxProfile(payload);
+  if (!profile) throw new ApiError(502, "Server returned an incomplete tax profile");
   return profile;
 }
 
 export async function deleteTaxProfile(token?: string): Promise<void> {
-  const res = await fetch(`${API_BASE}/tax-profile`, {
-    method: "DELETE",
-    headers: authHeaders(token),
-  });
-  if (!res.ok && res.status !== 404) {
-    throw new ApiError(res.status, "Failed to delete tax profile");
+  try {
+    await apiClient.delete<void>("/tax-profile", { token, parseAs: "void" });
+  } catch (error) {
+    if (isNotFound(error)) return;
+    throw error;
   }
 }

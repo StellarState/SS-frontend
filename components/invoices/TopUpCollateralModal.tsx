@@ -1,4 +1,6 @@
 "use client";
+
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Top-up collateral modal (#644).
  *
@@ -22,7 +24,6 @@ import { Progress } from "@/components/ui/progress";
 import { COLLATERAL_QUERY_KEY, type CollateralHealth } from "@/hooks/useCollateralHealth";
 import { NativeSelect } from "@/components/ui/native-select";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 async function postTopUp(invoiceId: string, amount: number, source: string): Promise<void> {
   const res = await fetch(`${API_BASE}/invoices/${invoiceId}/collateral/topup`, {

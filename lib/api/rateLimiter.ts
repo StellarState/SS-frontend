@@ -1,5 +1,7 @@
 "use client";
 
+import { apiClient } from "./shared";
+
 interface RateLimitState {
   resetTime: number;
   retryAfter: number;
@@ -39,7 +41,15 @@ export async function fetchWithRateLimit(
     throw new Error(`Rate limited. Retry after ${waitSeconds}s`);
   }
 
-  const response = await fetch(url, options);
+  const response = await apiClient.request<Response>(url, {
+    method: (options?.method as "GET" | "POST" | "PUT" | "PATCH" | "DELETE") ?? "GET",
+    headers: options?.headers,
+    body: options?.body,
+    signal: options?.signal ?? undefined,
+    credentials: options?.credentials,
+    cache: options?.cache,
+    parseAs: "raw",
+  });
 
   if (response.status === 429) {
     const retryAfter = response.headers.get("Retry-After");
@@ -61,8 +71,6 @@ export async function fetchWithRateLimit(
       typeof window.navigator.sendBeacon === "function"
     ) {
       window.navigator.sendBeacon(`/api/analytics/rate-limit`, JSON.stringify({ endpoint }));
-    if (typeof window !== "undefined" && typeof window.fetch === "function") {
-      navigator?.sendBeacon?.(`/api/analytics/rate-limit`, JSON.stringify({ endpoint }));
     }
   }
 

@@ -16,9 +16,9 @@ import {
   type SuitabilityAssessment,
   type SuitabilityTier,
 } from "@/lib/suitability";
-import { API_BASE, ApiError, readApiJson } from "./shared";
+import { apiClient, ApiError, isNotFound } from "./shared";
 
-const URL = `${API_BASE}/me/suitability`;
+const PATH = "/me/suitability";
 
 function isTier(value: unknown): value is SuitabilityTier {
   return value === "conservative" || value === "moderate" || value === "aggressive";
@@ -46,11 +46,20 @@ function toAssessment(raw: unknown): SuitabilityAssessment {
   };
 }
 
-export async function fetchSuitabilityAssessment(): Promise<SuitabilityAssessment | null> {
-  const res = await fetch(URL, { credentials: "include", cache: "no-store" });
-  if (res.status === 404) return null;
-  if (!res.ok) throw new ApiError(res.status, "Failed to load suitability assessment");
-  return toAssessment(await readApiJson<unknown>(res));
+export async function fetchSuitabilityAssessment(
+  signal?: AbortSignal,
+): Promise<SuitabilityAssessment | null> {
+  try {
+    const payload = await apiClient.get<unknown>(PATH, {
+      credentials: "include",
+      cache: "no-store",
+      signal,
+    });
+    return toAssessment(payload);
+  } catch (error) {
+    if (isNotFound(error)) return null;
+    throw error;
+  }
 }
 
 export async function submitSuitabilityAssessment(
@@ -60,12 +69,10 @@ export async function submitSuitabilityAssessment(
   for (const [key, value] of Object.entries(answers)) {
     if (typeof value === "string") payload[key as QuestionId] = value;
   }
-  const res = await fetch(URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ answers: payload }),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to submit suitability assessment");
-  return toAssessment(await readApiJson<unknown>(res));
+  const response = await apiClient.post<unknown>(
+    PATH,
+    { answers: payload },
+    { credentials: "include" },
+  );
+  return toAssessment(response);
 }

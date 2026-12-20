@@ -56,6 +56,8 @@ function MarketplacePageContent() {
     visibleInvoices,
     isLoading,
     isFetching,
+    isError,
+    error,
     isFetchingNextPage,
     hasNextPage,
     fetchNextPage,
@@ -99,6 +101,25 @@ function MarketplacePageContent() {
               <InvoiceCardSkeleton key={`placeholder-${i}`} />
             ))}
           </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (isError) {
+    const message =
+      error instanceof Error && error.message
+        ? error.message
+        : "Unable to load invoices right now. Please try again.";
+    return (
+      <main className="container mx-auto px-4 py-8">
+        <h1 className="text-2xl font-bold mb-6">Invoice Marketplace</h1>
+        <div
+          className="rounded-lg border border-destructive/40 bg-destructive/5 p-6 text-sm text-destructive"
+          role="alert"
+          data-testid="marketplace-error"
+        >
+          {message}
         </div>
       </main>
     );

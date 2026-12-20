@@ -1,4 +1,6 @@
 "use client";
+
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Invoice Q&A data layer (issue #625)
  *
@@ -8,7 +10,6 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export interface InvoiceQuestion {
   id: string;

@@ -1,3 +1,4 @@
+import { API_BASE } from "@/lib/api/shared";
 /**
  * My secondary-market listings (issue #428).
  *
@@ -5,7 +6,6 @@
  * Pure helpers live here so pricing rules can be tested without React.
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export type MyListingStatus = "active" | "sold" | "cancelled";
 

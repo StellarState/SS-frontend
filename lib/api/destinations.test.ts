@@ -162,7 +162,8 @@ describe("payout destinations API (#827)", () => {
     ]);
     expect(imported).toEqual([]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    const body = JSON.parse((fetchMock.mock.calls[0] as unknown[])[1] as string) as {
+    const init = (fetchMock.mock.calls[0] as unknown[])[1] as { body: string };
+    const body = JSON.parse(init.body) as {
       items: unknown[];
     };
     expect(body.items).toHaveLength(1);

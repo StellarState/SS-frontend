@@ -1,11 +1,12 @@
 "use client";
 
+import { API_BASE } from "@/lib/api/shared";
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { PORTFOLIO_QUERY_KEY } from "./usePortfolio";
 import { useOptionalAuth } from "@/context/AuthContext";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
 export interface ClaimableSettlement {
   invoice_id: string;

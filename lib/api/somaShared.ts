@@ -5,7 +5,7 @@
  * without creating circular imports.
  */
 
-export const SOMA_API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
+export { API_BASE as SOMA_API_BASE } from "./shared";
 
 export async function readSomaJson(res: Response): Promise<unknown> {
   try {

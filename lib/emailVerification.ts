@@ -1,3 +1,4 @@
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Email verification flow (issue #653).
  *
@@ -6,7 +7,6 @@
  * so these calls never overwrite the verified address on their own.
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export const RESEND_COOLDOWN_SECONDS = 60;
 
