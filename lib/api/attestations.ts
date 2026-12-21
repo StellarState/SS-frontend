@@ -1,12 +1,7 @@
 /** Auditor attestations for an invoice (#605). */
 
-import {
-  SOMA_API_BASE,
-  readSomaJson,
-  somaNumber,
-  somaRecord,
-  somaString,
-} from "./somaShared";
+import { apiClient, isCancelledError } from "./shared";
+import { somaNumber, somaRecord, somaString } from "./somaShared";
 
 export type AttestationVerdict = "verified" | "rejected" | "inconclusive";
 
@@ -44,13 +39,15 @@ function normalize(payload: unknown): Attestation | null {
 }
 
 /** Never invents attestations when the service is unavailable. */
-export async function fetchAttestations(invoiceId: string): Promise<Attestation[]> {
+export async function fetchAttestations(
+  invoiceId: string,
+  signal?: AbortSignal,
+): Promise<Attestation[]> {
   try {
-    const res = await fetch(
-      `${SOMA_API_BASE}/invoices/${encodeURIComponent(invoiceId)}/attestations`
+    const payload = await apiClient.get<unknown>(
+      `/invoices/${encodeURIComponent(invoiceId)}/attestations`,
+      { signal },
     );
-    if (!res.ok) return [];
-    const payload = await readSomaJson(res);
     const root = somaRecord(payload);
     const rows = Array.isArray(root.attestations)
       ? root.attestations
@@ -60,7 +57,8 @@ export async function fetchAttestations(invoiceId: string): Promise<Attestation[
     return rows
       .map(normalize)
       .filter((entry): entry is Attestation => entry !== null);
-  } catch {
+  } catch (error) {
+    if (isCancelledError(error)) throw error;
     return [];
   }
 }

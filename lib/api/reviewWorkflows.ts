@@ -1,22 +1,13 @@
-import { API_BASE, ApiError, authHeaders } from "@/lib/api/shared";
+import { apiClient } from "@/lib/api/shared";
 
 async function request<T>(path: string, token?: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: { ...authHeaders(token), ...(init?.headers ?? {}) },
+  return apiClient.request<T>(path, {
+    method: (init?.method as "GET" | "POST" | "PUT" | "PATCH" | "DELETE") ?? "GET",
+    token,
+    headers: init?.headers,
+    body: init?.body,
+    signal: init?.signal ?? undefined,
   });
-  if (!response.ok) {
-    let message = `Request failed (${response.status})`;
-    try {
-      const payload = await response.json();
-      if (typeof payload?.message === "string") message = payload.message;
-      else if (typeof payload?.error === "string") message = payload.error;
-    } catch {
-      // Preserve the status-based fallback when there is no JSON error body.
-    }
-    throw new ApiError(response.status, message);
-  }
-  return response.json() as Promise<T>;
 }
 
 export interface CursorPage<T> {

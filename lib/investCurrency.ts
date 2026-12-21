@@ -1,3 +1,4 @@
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Multi-currency investment helpers (issue #497).
  *
@@ -7,7 +8,6 @@
  * oracle window (StalePrice).
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export const INVEST_CURRENCIES = ["USDC", "EURC", "NGNC"] as const;
 export type InvestCurrency = (typeof INVEST_CURRENCIES)[number];

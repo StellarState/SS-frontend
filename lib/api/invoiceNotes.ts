@@ -15,7 +15,7 @@ import {
   type InvoiceNote,
   type NoteIndex,
 } from "@/lib/invoiceNotes";
-import { API_BASE, ApiError, isNotFound, readApiJson } from "./shared";
+import { apiClient, ApiError, isNotFound } from "./shared";
 
 function toNote(invoiceId: string, raw: unknown): InvoiceNote {
   const value = (raw ?? {}) as Record<string, unknown>;
@@ -35,53 +35,64 @@ function toNote(invoiceId: string, raw: unknown): InvoiceNote {
   };
 }
 
-export class NoteConflictError extends Error {
+export class NoteConflictError extends ApiError {
   constructor(readonly current: InvoiceNote) {
-    super("The note was changed elsewhere.");
+    super(409, "The note was changed elsewhere.", { code: "CONFLICT" });
     this.name = "NoteConflictError";
   }
 }
 
-const url = (invoiceId: string) =>
-  `${API_BASE}/invoices/${encodeURIComponent(invoiceId)}/notes`;
+const notePath = (invoiceId: string) =>
+  `/invoices/${encodeURIComponent(invoiceId)}/notes`;
 
-export async function fetchInvoiceNote(invoiceId: string): Promise<InvoiceNote> {
-  const res = await fetch(url(invoiceId), { credentials: "include", cache: "no-store" });
-  if (res.status === 404) return EMPTY_NOTE(invoiceId);
-  if (!res.ok) throw new ApiError(res.status, "Failed to load notes");
-  return toNote(invoiceId, await readApiJson<unknown>(res));
+export async function fetchInvoiceNote(
+  invoiceId: string,
+  signal?: AbortSignal,
+): Promise<InvoiceNote> {
+  try {
+    const payload = await apiClient.get<unknown>(notePath(invoiceId), {
+      credentials: "include",
+      cache: "no-store",
+      signal,
+    });
+    return toNote(invoiceId, payload);
+  } catch (error) {
+    if (isNotFound(error)) return EMPTY_NOTE(invoiceId);
+    throw error;
+  }
 }
 
 export async function saveInvoiceNote(
   invoiceId: string,
   input: { body: string; tags: string[]; baseVersion: number },
 ): Promise<InvoiceNote> {
-  const res = await fetch(url(invoiceId), {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({
-      body: input.body,
-      tags: input.tags,
-      base_version: input.baseVersion,
-    }),
-  });
-  if (res.status === 409) {
-    const payload = await readApiJson<{ current?: unknown }>(res);
-    throw new NoteConflictError(toNote(invoiceId, payload.current));
+  try {
+    const payload = await apiClient.put<unknown>(
+      notePath(invoiceId),
+      {
+        body: input.body,
+        tags: input.tags,
+        base_version: input.baseVersion,
+      },
+      { credentials: "include" },
+    );
+    return toNote(invoiceId, payload);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 409) {
+      const details = (error.details ?? {}) as { current?: unknown };
+      throw new NoteConflictError(toNote(invoiceId, details.current));
+    }
+    throw error;
   }
-  if (!res.ok) throw new ApiError(res.status, "Failed to save notes");
-  return toNote(invoiceId, await readApiJson<unknown>(res));
 }
 
-export async function fetchNoteIndex(): Promise<NoteIndex> {
+export async function fetchNoteIndex(signal?: AbortSignal): Promise<NoteIndex> {
   try {
-    const res = await fetch(`${API_BASE}/me/invoice-notes`, {
+    const payload = await apiClient.get<{ items?: unknown[] }>("/me/invoice-notes", {
       credentials: "include",
       cache: "no-store",
+      signal,
     });
-    if (!res.ok) throw new ApiError(res.status, "Failed to load note index");
-    const payload = await readApiJson<{ items?: unknown[] }>(res);
     const index: NoteIndex = {};
     for (const raw of payload.items ?? []) {
       const item = raw as Record<string, unknown>;

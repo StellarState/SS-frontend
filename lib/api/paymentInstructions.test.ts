@@ -46,9 +46,14 @@ describe("fetchPaymentInstructions (#608)", () => {
     const result = await fetchPaymentInstructions("tok/abc");
     expect(result).toMatchObject({ ok: true, instructions: { remainingAmount: 17.25 } });
     expect(result.ok && result.instructions).not.toHaveProperty("investor_balance");
-    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("/tok%2Fabc"), {
-      cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
-    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("/tok%2Fabc"),
+      expect.objectContaining({
+        cache: "no-store",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+      }),
+    );
   });
 
   it.each([

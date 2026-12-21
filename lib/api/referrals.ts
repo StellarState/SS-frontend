@@ -1,6 +1,6 @@
 /** Server-backed referral codes and attributed referrals (#821). */
 
-import { API_BASE, authHeaders, readApiJson } from "./shared";
+import { apiClient, ApiError } from "./shared";
 import type { AttributedReferral } from "@/lib/referralAttribution";
 
 export interface ReferralCodeRecord {
@@ -82,16 +82,15 @@ function normalizeReferral(raw: unknown): AttributedReferral | null {
 
 export async function fetchReferralCode(
   wallet: string,
-  jwt?: string
+  jwt?: string,
+  signal?: AbortSignal,
 ): Promise<ReferralCodeRecord> {
-  const res = await fetch(
-    `${API_BASE}/referrals/${encodeURIComponent(wallet)}/code`,
-    { headers: authHeaders(jwt) }
+  const payload = await apiClient.get<unknown>(
+    `/referrals/${encodeURIComponent(wallet)}/code`,
+    { token: jwt, signal },
   );
-  if (!res.ok) throw new Error("Failed to load referral code");
-  const payload = await readApiJson<unknown>(res);
   const record = normalizeCode(payload, wallet);
-  if (!record) throw new Error("Server did not return a referral code");
+  if (!record) throw new ApiError(502, "Server did not return a referral code");
   return record;
 }
 
@@ -99,30 +98,25 @@ export async function regenerateReferralCode(
   wallet: string,
   jwt?: string
 ): Promise<ReferralCodeRecord> {
-  const res = await fetch(
-    `${API_BASE}/referrals/${encodeURIComponent(wallet)}/code/regenerate`,
-    {
-      method: "POST",
-      headers: authHeaders(jwt),
-    }
+  const payload = await apiClient.post<unknown>(
+    `/referrals/${encodeURIComponent(wallet)}/code/regenerate`,
+    undefined,
+    { token: jwt },
   );
-  if (!res.ok) throw new Error("Failed to regenerate referral code");
-  const payload = await readApiJson<unknown>(res);
   const record = normalizeCode(payload, wallet);
-  if (!record) throw new Error("Server did not return a referral code");
+  if (!record) throw new ApiError(502, "Server did not return a referral code");
   return record;
 }
 
 export async function fetchAttributedReferrals(
   wallet: string,
-  jwt?: string
+  jwt?: string,
+  signal?: AbortSignal,
 ): Promise<AttributedReferral[]> {
-  const res = await fetch(
-    `${API_BASE}/referrals/${encodeURIComponent(wallet)}/referrals`,
-    { headers: authHeaders(jwt) }
+  const payload = await apiClient.get<unknown>(
+    `/referrals/${encodeURIComponent(wallet)}/referrals`,
+    { token: jwt, signal },
   );
-  if (!res.ok) throw new Error("Failed to load attributed referrals");
-  const payload = await readApiJson<unknown>(res);
   const rows = Array.isArray(payload)
     ? payload
     : Array.isArray((payload as { referrals?: unknown[] })?.referrals)

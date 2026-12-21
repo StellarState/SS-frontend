@@ -1,4 +1,5 @@
 import { toast } from "sonner";
+import { isCancelledError, isTimeoutError } from "@/lib/api/shared";
 
 /**
  * Global API error notification helpers (#281).
@@ -41,6 +42,7 @@ function readMessage(value: unknown): string | null {
  * `response.data` payloads, and unknown values.
  */
 export function extractApiErrorMessage(error: unknown): string {
+  if (isTimeoutError(error)) return error.message;
   if (error instanceof Error && error.message) return error.message;
 
   if (isRecord(error)) {
@@ -83,6 +85,7 @@ export function extractApiErrorMessage(error: unknown): string {
  * consistently without each screen handling toasts itself.
  */
 export function notifyApiError(error: unknown): string {
+  if (isCancelledError(error)) return "";
   const message = extractApiErrorMessage(error);
   toast.error(message, { duration: API_ERROR_TOAST_DURATION_MS });
   return message;

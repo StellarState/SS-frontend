@@ -9,7 +9,7 @@
  */
 
 import type { DisputeTimelineEvent, EvidencePayload, EvidenceType, ParticipantRole } from "@/lib/disputeEvidence";
-import { API_BASE, asRecord, authHeaders, readApiJson, stringFrom } from "./shared";
+import { apiClient, ApiError, asRecord, stringFrom } from "./shared";
 
 export const EVIDENCE_MAX_FILE_BYTES = 10 * 1024 * 1024;
 export const EVIDENCE_ACCEPTED_TYPES = [
@@ -49,19 +49,14 @@ export async function uploadEvidenceFile(
   validateEvidenceFile(file);
   const formData = new FormData();
   formData.append("file", file);
-  const res = await fetch(`${API_BASE}/documents/upload`, {
-    method: "POST",
-    headers: authHeaders(token),
-    body: formData,
-  });
-  if (!res.ok) throw new Error("Failed to upload evidence file");
-  const payload = asRecord(await readApiJson<unknown>(res));
+  const raw = await apiClient.post<unknown>("/documents/upload", formData, { token });
+  const payload = asRecord(raw);
   const cid =
     stringFrom(payload.cid) ||
     stringFrom(payload.ipfs_cid) ||
     stringFrom(payload.ipfsCid) ||
     stringFrom(payload.document_cid);
-  if (!cid) throw new Error("Document API did not return a CID for the uploaded file");
+  if (!cid) throw new ApiError(502, "Document API did not return a CID for the uploaded file");
   return {
     cid,
     fileName: file.name,
@@ -139,16 +134,11 @@ export async function persistEvidence(
   input: PersistEvidenceInput,
   token?: string,
 ): Promise<DisputeTimelineEvent | null> {
-  const res = await fetch(
-    `${API_BASE}/invoices/${encodeURIComponent(invoiceId)}/dispute/evidence`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...authHeaders(token) },
-      body: JSON.stringify(input),
-    },
+  const payload = await apiClient.post<unknown>(
+    `/invoices/${encodeURIComponent(invoiceId)}/dispute/evidence`,
+    input,
+    { token },
   );
-  if (!res.ok) throw new Error("Failed to save evidence");
-  const payload = await readApiJson<unknown>(res);
   return normalizeEvidenceEvent(payload);
 }
 
@@ -163,13 +153,12 @@ function normalizeEvidenceEvent(raw: unknown): DisputeTimelineEvent | null {
 export async function fetchPersistedEvidence(
   invoiceId: string,
   token?: string,
+  signal?: AbortSignal,
 ): Promise<DisputeTimelineEvent[]> {
-  const res = await fetch(
-    `${API_BASE}/invoices/${encodeURIComponent(invoiceId)}/dispute/evidence`,
-    { headers: authHeaders(token), cache: "no-store" },
+  const payload = await apiClient.get<unknown>(
+    `/invoices/${encodeURIComponent(invoiceId)}/dispute/evidence`,
+    { token, cache: "no-store", signal },
   );
-  if (!res.ok) throw new Error("Failed to load dispute evidence");
-  const payload = await readApiJson<unknown>(res);
   const rows = Array.isArray(payload)
     ? payload
     : Array.isArray(asRecord(payload).events)

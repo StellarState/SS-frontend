@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE } from "@/lib/api/shared";
+
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -10,7 +12,6 @@ import { Label } from "@/components/ui/label";
 import { COLLATERAL_QUERY_KEY, type CollateralHealth } from "@/hooks/useCollateralHealth";
 import { canWithdrawCollateral, collateralRatio } from "@/lib/collateralHealth";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 async function postWithdrawal(invoiceId: string, amount: number): Promise<void> {
   const response = await fetch(`${API_BASE}/invoices/${encodeURIComponent(invoiceId)}/collateral/withdraw`, {

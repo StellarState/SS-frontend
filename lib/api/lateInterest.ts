@@ -1,6 +1,6 @@
 /** Typed late-interest client with explicit degradation (#607). */
 
-import { API_BASE, ApiError, isNotFound, readApiJson } from "./shared";
+import { apiClient, isNotFound } from "./shared";
 
 export interface LateInterest {
   invoiceId: string;
@@ -25,14 +25,17 @@ export function normalizeLateInterest(value: unknown, invoiceId: string): LateIn
 }
 
 /** Returns null when the endpoint is missing or the payload is unusable. */
-export async function fetchLateInterest(invoiceId: string): Promise<LateInterest | null> {
+export async function fetchLateInterest(
+  invoiceId: string,
+  signal?: AbortSignal,
+): Promise<LateInterest | null> {
   if (!invoiceId) return null;
   try {
-    const response = await fetch(
-      `${API_BASE}/invoices/${encodeURIComponent(invoiceId)}/late-interest`
+    const payload = await apiClient.get<unknown>(
+      `/invoices/${encodeURIComponent(invoiceId)}/late-interest`,
+      { signal },
     );
-    if (!response.ok) throw new ApiError(response.status, "Late interest request failed");
-    return normalizeLateInterest(await readApiJson<unknown>(response), invoiceId);
+    return normalizeLateInterest(payload, invoiceId);
   } catch (error) {
     if (isNotFound(error)) return null;
     throw error;

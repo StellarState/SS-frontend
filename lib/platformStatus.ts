@@ -1,3 +1,4 @@
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Platform status data (issue #425).
  *
@@ -6,7 +7,6 @@
  * without React.
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export type ServiceHealth = "operational" | "degraded" | "down";
 

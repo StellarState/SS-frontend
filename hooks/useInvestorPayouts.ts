@@ -11,8 +11,8 @@ export function useInvestorPayouts() {
   const account = useSessionAccount();
   return useInfiniteQuery({
     queryKey: queryKeys.investor.payouts(account),
-    queryKey: userScopedKey(queryKeys.investorPayouts, account),
-    queryFn: ({ pageParam }) => fetchInvestorPayouts(pageParam as string | undefined),
+    queryFn: ({ pageParam, signal }) =>
+      fetchInvestorPayouts(pageParam as string | undefined, signal),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) =>
       last.has_more ? (last.next_cursor ?? undefined) : undefined,

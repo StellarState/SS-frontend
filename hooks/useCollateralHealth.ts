@@ -1,4 +1,6 @@
 "use client";
+
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Collateral health query for issuer invoice positions (#644).
  *
@@ -7,7 +9,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/queryKeys";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export const COLLATERAL_QUERY_KEY = (invoiceId: string) =>
   queryKeys.invoice.collateralHealth(invoiceId);

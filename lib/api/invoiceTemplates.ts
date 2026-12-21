@@ -1,6 +1,6 @@
 /** Invoice template storage with a localStorage fallback (#609). */
 
-import { SOMA_API_BASE, readSomaJson } from "./somaShared";
+import { apiClient, isCancelledError } from "./shared";
 import { getBrowserStorage, type StorageLike } from "@/lib/storage";
 import {
   readTemplates,
@@ -32,31 +32,31 @@ function hasLocalState(storage: StorageLike | null): boolean {
  * That keeps a stale backend response from resurrecting a deleted template or
  * hiding a new one before the mirror has caught up.
  */
-export async function listInvoiceTemplates(): Promise<InvoiceTemplate[]> {
+export async function listInvoiceTemplates(
+  signal?: AbortSignal,
+): Promise<InvoiceTemplate[]> {
   const storage = browserStorage();
   if (hasLocalState(storage)) return localTemplates(storage);
 
   try {
-    const res = await fetch(`${SOMA_API_BASE}/invoice-templates`);
-    if (res.ok) {
-      const payload = await readSomaJson(res);
-      const rows = Array.isArray(payload)
-        ? payload
-        : typeof payload === "object" && payload !== null && Array.isArray((payload as { templates?: unknown }).templates)
-          ? (payload as { templates: unknown[] }).templates
-          : [];
-      const templates = rows.filter((entry): entry is InvoiceTemplate => {
-        const record = typeof entry === "object" && entry !== null
-          ? (entry as Record<string, unknown>)
-          : {};
-        return typeof record.id === "string" && typeof record.name === "string";
-      });
-      if (templates.length > 0) {
-        if (storage) writeTemplates(storage, templates);
-        return templates;
-      }
+    const payload = await apiClient.get<unknown>("/invoice-templates", { signal });
+    const rows = Array.isArray(payload)
+      ? payload
+      : typeof payload === "object" && payload !== null && Array.isArray((payload as { templates?: unknown }).templates)
+        ? (payload as { templates: unknown[] }).templates
+        : [];
+    const templates = rows.filter((entry): entry is InvoiceTemplate => {
+      const record = typeof entry === "object" && entry !== null
+        ? (entry as Record<string, unknown>)
+        : {};
+      return typeof record.id === "string" && typeof record.name === "string";
+    });
+    if (templates.length > 0) {
+      if (storage) writeTemplates(storage, templates);
+      return templates;
     }
-  } catch {
+  } catch (error) {
+    if (isCancelledError(error)) throw error;
     // Fall through to local storage.
   }
 
@@ -70,11 +70,7 @@ export async function saveInvoiceTemplate(template: InvoiceTemplate): Promise<In
   if (storage) writeTemplates(storage, next);
 
   try {
-    await fetch(`${SOMA_API_BASE}/invoice-templates`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(template),
-    });
+    await apiClient.post("/invoice-templates", template);
   } catch {
     // Local persistence is sufficient for this feature.
   }
@@ -88,8 +84,8 @@ export async function deleteInvoiceTemplate(id: string): Promise<InvoiceTemplate
   if (storage) writeTemplates(storage, next);
 
   try {
-    await fetch(`${SOMA_API_BASE}/invoice-templates/${encodeURIComponent(id)}`, {
-      method: "DELETE",
+    await apiClient.delete(`/invoice-templates/${encodeURIComponent(id)}`, {
+      parseAs: "void",
     });
   } catch {
     // Local persistence is sufficient for this feature.

@@ -13,7 +13,7 @@ import type { BulkPaymentRow } from "@/lib/bulkPayment";
 import { IdempotentAction, idempotencyHeaders } from "@/lib/idempotency";
 import { getWalletSigner } from "@/lib/stellar/trustline";
 import type { WalletKind } from "@/lib/stellar";
-import { API_BASE, asRecord, authHeaders, readApiJson, stringFrom } from "./shared";
+import { apiClient, ApiError, asRecord, stringFrom } from "./shared";
 
 export interface BulkPaymentWallet {
   address: string;
@@ -59,20 +59,18 @@ export async function prepareBulkPayment(
   row: BulkPaymentRow,
   wallet: BulkPaymentWallet,
 ): Promise<{ xdr: string }> {
-  const res = await fetch(`${API_BASE}/seller/bulk-payments/prepare`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...authHeaders(wallet.token),
+  const raw = await apiClient.post<unknown>(
+    "/seller/bulk-payments/prepare",
+    rowPayload(row, wallet.address),
+    {
+      token: wallet.token,
       // Same key on prepare and submit: one intent per row (#880).
-      ...idempotencyHeaders(wallet.idempotencyKey),
+      headers: idempotencyHeaders(wallet.idempotencyKey),
     },
-    body: JSON.stringify(rowPayload(row, wallet.address)),
-  });
-  if (!res.ok) throw new Error("Failed to prepare bulk payment transaction");
-  const payload = asRecord(await readApiJson<unknown>(res));
+  );
+  const payload = asRecord(raw);
   const xdr = stringFrom(payload.xdr) || stringFrom(payload.transaction_xdr);
-  if (!xdr) throw new Error("Server did not return a transaction to sign");
+  if (!xdr) throw new ApiError(502, "Server did not return a transaction to sign");
   return { xdr };
 }
 
@@ -86,23 +84,21 @@ export async function submitBulkPayment(
   signedXdr: string,
   wallet: BulkPaymentWallet,
 ): Promise<{ txHash: string }> {
-  const res = await fetch(`${API_BASE}/seller/bulk-payments/submit`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...authHeaders(wallet.token),
+  const raw = await apiClient.post<unknown>(
+    "/seller/bulk-payments/submit",
+    { ...rowPayload(row, wallet.address), signed_xdr: signedXdr },
+    {
+      token: wallet.token,
       // Same key on prepare and submit: one intent per row (#880).
-      ...idempotencyHeaders(wallet.idempotencyKey),
+      headers: idempotencyHeaders(wallet.idempotencyKey),
     },
-    body: JSON.stringify({ ...rowPayload(row, wallet.address), signed_xdr: signedXdr }),
-  });
-  if (!res.ok) throw new Error("Bulk payment submission failed");
-  const payload = asRecord(await readApiJson<unknown>(res));
+  );
+  const payload = asRecord(raw);
   const txHash = stringFrom(payload.tx_hash) || stringFrom(payload.txHash) || stringFrom(payload.hash);
   const status = stringFrom(payload.status).toLowerCase();
-  if (!txHash) throw new Error("Server did not return a transaction hash");
+  if (!txHash) throw new ApiError(502, "Server did not return a transaction hash");
   if (status && status !== "confirmed" && status !== "settled" && status !== "success") {
-    throw new Error(`Bulk payment not confirmed (status: ${status})`);
+    throw new ApiError(502, `Bulk payment not confirmed (status: ${status})`);
   }
   return { txHash };
 }

@@ -9,7 +9,7 @@
  */
 
 import type { InstallmentPayment, RawInstallment } from "@/lib/installments";
-import { API_BASE, ApiError, isNotFound, readApiJson } from "./shared";
+import { apiClient, isNotFound } from "./shared";
 
 export interface InstallmentsResponse {
   installments: RawInstallment[];
@@ -51,9 +51,18 @@ export function normalizeInstallments(payload: unknown): InstallmentsResponse {
   };
 }
 
-export async function fetchInstallments(invoiceId: string): Promise<InstallmentsResponse | null> {
-  const res = await fetch(`${API_BASE}/invoices/${encodeURIComponent(invoiceId)}/installments`);
-  if (isNotFound(new ApiError(res.status, ""))) return null;
-  if (!res.ok) throw new ApiError(res.status, "Failed to fetch installments");
-  return normalizeInstallments(await readApiJson<unknown>(res));
+export async function fetchInstallments(
+  invoiceId: string,
+  signal?: AbortSignal,
+): Promise<InstallmentsResponse | null> {
+  try {
+    const payload = await apiClient.get<unknown>(
+      `/invoices/${encodeURIComponent(invoiceId)}/installments`,
+      { signal },
+    );
+    return normalizeInstallments(payload);
+  } catch (error) {
+    if (isNotFound(error)) return null;
+    throw error;
+  }
 }

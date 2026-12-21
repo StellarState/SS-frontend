@@ -5,7 +5,7 @@ import type {
   CreditLineEvent,
   CreditLineStatus,
 } from "@/lib/creditLine";
-import { API_BASE, ApiError, isNotFound, readApiJson } from "./shared";
+import { apiClient, isNotFound } from "./shared";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -61,17 +61,10 @@ export function normalizeCreditLine(value: unknown): CreditLine | null {
   };
 }
 
-async function requireOk(response: Response): Promise<void> {
-  if (!response.ok) {
-    throw new ApiError(response.status, `Credit line request failed (${response.status})`);
-  }
-}
-
-export async function fetchCreditLine(): Promise<CreditLine | null> {
+export async function fetchCreditLine(signal?: AbortSignal): Promise<CreditLine | null> {
   try {
-    const response = await fetch(`${API_BASE}/issuer/credit-line`);
-    await requireOk(response);
-    return normalizeCreditLine(await readApiJson<unknown>(response));
+    const payload = await apiClient.get<unknown>("/issuer/credit-line", { signal });
+    return normalizeCreditLine(payload);
   } catch (error) {
     if (isNotFound(error)) return null;
     throw error;
@@ -79,21 +72,11 @@ export async function fetchCreditLine(): Promise<CreditLine | null> {
 }
 
 export async function drawCreditLine(amount: number): Promise<CreditLine | null> {
-  const response = await fetch(`${API_BASE}/issuer/credit-line/draw`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ amount }),
-  });
-  await requireOk(response);
-  return normalizeCreditLine(await readApiJson<unknown>(response));
+  const payload = await apiClient.post<unknown>("/issuer/credit-line/draw", { amount });
+  return normalizeCreditLine(payload);
 }
 
 export async function repayCreditLine(amount: number): Promise<CreditLine | null> {
-  const response = await fetch(`${API_BASE}/issuer/credit-line/repay`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ amount }),
-  });
-  await requireOk(response);
-  return normalizeCreditLine(await readApiJson<unknown>(response));
+  const payload = await apiClient.post<unknown>("/issuer/credit-line/repay", { amount });
+  return normalizeCreditLine(payload);
 }

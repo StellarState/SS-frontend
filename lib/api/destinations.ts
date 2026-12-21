@@ -17,12 +17,10 @@ import {
   type Destination,
   type DestinationInput,
 } from "@/lib/destinations";
-import { API_BASE, ApiError, readApiJson } from "./shared";
+import { apiClient, ApiError } from "./shared";
 
-const url = (id?: string) =>
-  id
-    ? `${API_BASE}/me/destinations/${encodeURIComponent(id)}`
-    : `${API_BASE}/me/destinations`;
+const path = (id?: string) =>
+  id ? `/me/destinations/${encodeURIComponent(id)}` : "/me/destinations";
 
 function toDestination(raw: unknown): Destination {
   const value = (raw ?? {}) as Record<string, unknown>;
@@ -57,7 +55,7 @@ function toWire(input: Partial<DestinationInput>): Record<string, unknown> {
   };
 }
 
-function headers(confirmation?: string): Record<string, string> {
+function confirmationHeaders(confirmation?: string): Record<string, string> {
   return confirmation ? { "X-Confirmation-Code": confirmation } : {};
 }
 
@@ -68,10 +66,14 @@ function assertValid(input: Partial<DestinationInput>): void {
   }
 }
 
-export async function fetchDestinations(): Promise<Destination[]> {
-  const res = await fetch(url(), { credentials: "include", cache: "no-store" });
-  if (!res.ok) throw new ApiError(res.status, "Failed to load destinations");
-  const payload = await readApiJson<{ items?: unknown[] }>(res);
+export async function fetchDestinations(
+  signal?: AbortSignal,
+): Promise<Destination[]> {
+  const payload = await apiClient.get<{ items?: unknown[] }>(path(), {
+    credentials: "include",
+    cache: "no-store",
+    signal,
+  });
   return Array.isArray(payload.items) ? payload.items.map(toDestination) : [];
 }
 
@@ -80,14 +82,11 @@ export async function createDestination(
   confirmation?: string,
 ): Promise<Destination> {
   assertValid(input);
-  const res = await fetch(url(), {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...headers(confirmation) },
+  const payload = await apiClient.post<unknown>(path(), toWire(input), {
+    headers: confirmationHeaders(confirmation),
     credentials: "include",
-    body: JSON.stringify(toWire(input)),
   });
-  if (!res.ok) throw new ApiError(res.status, "Failed to save destination");
-  return toDestination(await readApiJson<unknown>(res));
+  return toDestination(payload);
 }
 
 export async function patchDestination(
@@ -96,26 +95,22 @@ export async function patchDestination(
   confirmation?: string,
 ): Promise<Destination> {
   assertValid(patch);
-  const res = await fetch(url(id), {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json", ...headers(confirmation) },
+  const payload = await apiClient.patch<unknown>(path(id), toWire(patch), {
+    headers: confirmationHeaders(confirmation),
     credentials: "include",
-    body: JSON.stringify(toWire(patch)),
   });
-  if (!res.ok) throw new ApiError(res.status, "Failed to update destination");
-  return toDestination(await readApiJson<unknown>(res));
+  return toDestination(payload);
 }
 
 export async function deleteDestination(
   id: string,
   confirmation?: string,
 ): Promise<void> {
-  const res = await fetch(url(id), {
-    method: "DELETE",
+  await apiClient.delete<void>(path(id), {
     credentials: "include",
-    headers: headers(confirmation),
+    headers: confirmationHeaders(confirmation),
+    parseAs: "void",
   });
-  if (!res.ok) throw new ApiError(res.status, "Failed to delete destination");
 }
 
 /** Second-factor (or wallet) confirmation before a destination can receive payouts. */
@@ -123,14 +118,12 @@ export async function confirmDestination(
   id: string,
   code: string,
 ): Promise<Destination> {
-  const res = await fetch(`${url(id)}/confirm`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ code }),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to confirm destination");
-  return toDestination(await readApiJson<unknown>(res));
+  const payload = await apiClient.post<unknown>(
+    `${path(id)}/confirm`,
+    { code },
+    { credentials: "include" },
+  );
+  return toDestination(payload);
 }
 
 /**
@@ -142,14 +135,11 @@ export async function importDestinations(
 ): Promise<Destination[]> {
   const safe = items.filter((item) => isValidStellarAddress(item.address));
   if (safe.length === 0) return [];
-  const res = await fetch(`${url()}/import`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify({ items: safe.map(toWire) }),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to import destinations");
-  const payload = await readApiJson<{ items?: unknown[]; imported?: unknown[] }>(res);
+  const payload = await apiClient.post<{ items?: unknown[]; imported?: unknown[] }>(
+    `${path()}/import`,
+    { items: safe.map(toWire) },
+    { credentials: "include" },
+  );
   const rows = payload.items ?? payload.imported ?? [];
   return Array.isArray(rows) ? rows.map(toDestination) : [];
 }

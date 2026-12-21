@@ -11,7 +11,7 @@
  * edit wins regardless of which device made it.
  */
 
-import { API_BASE, ApiError, readApiJson } from "./shared";
+import { apiClient } from "./shared";
 
 export interface SavedView {
   id: string;
@@ -22,7 +22,7 @@ export interface SavedView {
   updatedAt: string;
 }
 
-const URL = `${API_BASE}/me/views`;
+const PATH = "/me/views";
 
 function toView(raw: unknown): SavedView {
   const value = (raw ?? {}) as Record<string, unknown>;
@@ -56,39 +56,34 @@ function toWire(view: SavedView): Record<string, unknown> {
   };
 }
 
-export async function fetchSavedViews(): Promise<SavedView[]> {
-  const res = await fetch(URL, { credentials: "include", cache: "no-store" });
-  if (!res.ok) throw new ApiError(res.status, "Failed to load saved views");
-  const payload = await readApiJson<{ items?: unknown[] }>(res);
+export async function fetchSavedViews(signal?: AbortSignal): Promise<SavedView[]> {
+  const payload = await apiClient.get<{ items?: unknown[] }>(PATH, {
+    credentials: "include",
+    cache: "no-store",
+    signal,
+  });
   return Array.isArray(payload.items) ? payload.items.map(toView) : [];
 }
 
 export async function pushSavedView(view: SavedView): Promise<SavedView> {
-  const res = await fetch(URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+  const payload = await apiClient.post<unknown>(PATH, toWire(view), {
     credentials: "include",
-    body: JSON.stringify(toWire(view)),
   });
-  if (!res.ok) throw new ApiError(res.status, "Failed to save view");
-  return toView(await readApiJson<unknown>(res));
+  return toView(payload);
 }
 
 export async function patchSavedView(view: SavedView): Promise<SavedView> {
-  const res = await fetch(`${URL}/${encodeURIComponent(view.id)}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    credentials: "include",
-    body: JSON.stringify(toWire(view)),
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to update view");
-  return toView(await readApiJson<unknown>(res));
+  const payload = await apiClient.patch<unknown>(
+    `${PATH}/${encodeURIComponent(view.id)}`,
+    toWire(view),
+    { credentials: "include" },
+  );
+  return toView(payload);
 }
 
 export async function deleteSavedView(id: string): Promise<void> {
-  const res = await fetch(`${URL}/${encodeURIComponent(id)}`, {
-    method: "DELETE",
+  await apiClient.delete<void>(`${PATH}/${encodeURIComponent(id)}`, {
     credentials: "include",
+    parseAs: "void",
   });
-  if (!res.ok) throw new ApiError(res.status, "Failed to delete view");
 }

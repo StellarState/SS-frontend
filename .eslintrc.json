@@ -1,9 +1,43 @@
 {
   "extends": "next/core-web-vitals",
+  "plugins": [
+    "@typescript-eslint"
+  ],
   "overrides": [
     {
       "files": [
         "components/ui/**/*.tsx"
+      ],
+      "rules": {
+        "no-restricted-syntax": "off"
+      }
+    },
+    {
+      "files": [
+        "lib/api/**/*.ts"
+      ],
+      "excludedFiles": [
+        "lib/api/shared.ts",
+        "lib/api/**/*.test.ts",
+        "lib/api/__tests__/**"
+      ],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "CallExpression[callee.name='fetch']",
+            "message": "Use the shared HTTP client (apiClient / apiRequest) from @/lib/api/shared instead of direct fetch() calls."
+          },
+          {
+            "selector": "MemberExpression[object.object.name='process'][object.property.name='env'][property.name='NEXT_PUBLIC_API_URL']",
+            "message": "Import API_BASE or use apiClient from @/lib/api/shared instead of reading NEXT_PUBLIC_API_URL directly."
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "lib/api/shared.ts"
       ],
       "rules": {
         "no-restricted-syntax": "off"
@@ -102,38 +136,13 @@
       {
         "message": "Use a stable record ID as the React key instead of the array index. Static placeholder lists may use a descriptive string key.",
         "selector": "JSXAttribute[name.name='key'] > JSXExpressionContainer > Identifier[name=/^(index|idx|i)$/]"
-      }
-    ],
-    "@typescript-eslint/no-explicit-any": "error"
-        "object": "window",
-        "property": "localStorage"
       },
       {
-        "message": "Use the useConfirm hook (@/hooks/useConfirm) instead of window.confirm.",
-        "object": "window",
-        "property": "confirm"
-      },
-      {
-        "message": "Use the useConfirm hook (@/hooks/useConfirm) or a toast instead of window.alert.",
-        "object": "window",
-        "property": "alert"
-      }
-    ],
-    "no-restricted-syntax": [
-      "error",
-      {
-        "message": "Use the shared UI controls (Button, Input, NativeSelect/Select, Textarea, Checkbox, Radio, Slider from @/components/ui) instead of raw form elements.",
-        "selector": "JSXOpeningElement[name.name=/^(input|select|button|textarea)$/]"
-      },
-      {
-        "message": "Use a stable record ID as the React key instead of the array index. Static placeholder lists may use a descriptive string key.",
-        "selector": "JSXAttribute[name.name='key'] > JSXExpressionContainer > Identifier[name=/^(index|idx|i)$/]"
+        "message": "Import API_BASE or use apiClient from @/lib/api/shared instead of reading NEXT_PUBLIC_API_URL directly.",
+        "selector": "MemberExpression[object.object.name='process'][object.property.name='env'][property.name='NEXT_PUBLIC_API_URL']"
       }
     ],
     "@typescript-eslint/no-explicit-any": "error",
     "no-console": "error"
-  },
-  "plugins": [
-    "@typescript-eslint"
-  ]
+  }
 }

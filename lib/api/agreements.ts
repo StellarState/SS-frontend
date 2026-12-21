@@ -1,6 +1,6 @@
 /** Server-side investor agreement acceptance records (#820). */
 
-import { API_BASE, authHeaders, readApiJson } from "./shared";
+import { apiClient, ApiError } from "./shared";
 
 export interface AcceptedAgreementRecord {
   version: string;
@@ -53,13 +53,13 @@ function normalizeAcceptance(raw: unknown): AcceptedAgreementRecord | null {
 }
 
 export async function fetchAcceptedAgreements(
-  jwt?: string
+  jwt?: string,
+  signal?: AbortSignal,
 ): Promise<AcceptedAgreementRecord[]> {
-  const res = await fetch(`${API_BASE}/agreements/acceptances`, {
-    headers: authHeaders(jwt),
+  const payload = await apiClient.get<unknown>("/agreements/acceptances", {
+    token: jwt,
+    signal,
   });
-  if (!res.ok) throw new Error("Failed to load accepted agreements");
-  const payload = await readApiJson<unknown>(res);
   const rows = Array.isArray(payload)
     ? payload
     : Array.isArray((payload as { acceptances?: unknown[] })?.acceptances)
@@ -72,23 +72,18 @@ export async function fetchAcceptedAgreements(
 
 export async function submitAgreementAcceptance(
   input: SubmitAgreementAcceptanceInput,
-  jwt?: string
+  jwt?: string,
 ): Promise<AcceptedAgreementRecord> {
-  const res = await fetch(`${API_BASE}/agreements/acceptances`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...authHeaders(jwt),
-    },
-    body: JSON.stringify({
+  const payload = await apiClient.post<unknown>(
+    "/agreements/acceptances",
+    {
       version: input.version,
       acceptedAt: input.acceptedAt,
       termsTitle: input.termsTitle,
-    }),
-  });
-  if (!res.ok) throw new Error("Failed to record agreement acceptance");
-  const payload = await readApiJson<unknown>(res);
+    },
+    { token: jwt },
+  );
   const record = normalizeAcceptance(payload);
-  if (!record) throw new Error("Server did not return a confirmation id");
+  if (!record) throw new ApiError(502, "Server did not return a confirmation id");
   return record;
 }

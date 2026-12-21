@@ -1,3 +1,4 @@
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Maturity enforcement (issue #498).
  *
@@ -79,7 +80,6 @@ export interface InvoiceEvent {
   amount?: number | null;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export async function fetchInvoiceEvents(
   invoiceId: string,

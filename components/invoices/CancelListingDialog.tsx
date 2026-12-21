@@ -1,4 +1,6 @@
 "use client";
+
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Cancel listing dialog for unfunded or partially funded invoices (#646).
  *
@@ -23,7 +25,6 @@ import { Badge } from "@/components/ui/badge";
 import { AlertTriangle } from "lucide-react";
 import type { Invoice } from "@/lib/api";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 async function cancelInvoiceListing(invoiceId: string): Promise<void> {
   const res = await fetch(`${API_BASE}/invoices/${invoiceId}/cancel`, {

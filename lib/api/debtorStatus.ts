@@ -1,6 +1,7 @@
 /** Debtor classifications and their change history (#606). */
 
-import { SOMA_API_BASE, readSomaJson, somaRecord, somaString } from "./somaShared";
+import { apiClient, isCancelledError } from "./shared";
+import { somaRecord, somaString } from "./somaShared";
 
 export type DebtorStatus = "Trusted" | "Neutral" | "Watch" | "Blocked";
 
@@ -24,16 +25,19 @@ function normalizeStatus(value: unknown): DebtorStatus {
 }
 
 /** Unknown debtors are deliberately rendered as Neutral, never as blocked. */
-export async function fetchDebtorStatus(debtorHash: string): Promise<DebtorStatusResult> {
+export async function fetchDebtorStatus(
+  debtorHash: string,
+  signal?: AbortSignal,
+): Promise<DebtorStatusResult> {
   const neutral: DebtorStatusResult = { status: "Neutral", history: [] };
   if (!debtorHash) return neutral;
 
   try {
-    const res = await fetch(
-      `${SOMA_API_BASE}/debtors/${encodeURIComponent(debtorHash)}/status`
+    const payload = await apiClient.get<unknown>(
+      `/debtors/${encodeURIComponent(debtorHash)}/status`,
+      { signal },
     );
-    if (!res.ok) return neutral;
-    const root = somaRecord(await readSomaJson(res));
+    const root = somaRecord(payload);
     const rows = Array.isArray(root.history) ? root.history : [];
     return {
       status: normalizeStatus(root.status),
@@ -46,7 +50,8 @@ export async function fetchDebtorStatus(debtorHash: string): Promise<DebtorStatu
         };
       }),
     };
-  } catch {
+  } catch (error) {
+    if (isCancelledError(error)) throw error;
     return neutral;
   }
 }

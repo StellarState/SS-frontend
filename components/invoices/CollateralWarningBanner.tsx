@@ -1,4 +1,6 @@
 "use client";
+
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Collateral warning banner for the issuer dashboard (#644).
  *
@@ -11,7 +13,6 @@ import { Button } from "@/components/ui/button";
 import { AlertTriangle } from "lucide-react";
 import { queryKeys } from "@/lib/queryKeys";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export const COLLATERAL_SUMMARY_QUERY_KEY = queryKeys.issuer.collateralSummary;
 

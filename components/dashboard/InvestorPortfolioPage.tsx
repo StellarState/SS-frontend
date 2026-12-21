@@ -173,18 +173,36 @@ function HoldingsTab() {
 // ─── Returns tab ───────────────────────────────────────────────────────────
 
 function ReturnsTab() {
-  const { data, isLoading } = usePortfolio();
+  const { data, isLoading, isError, error } = usePortfolio();
   const {
     data: payoutsData,
     isLoading: payoutsLoading,
+    isError: payoutsIsError,
+    error: payoutsError,
   } = useInfiniteQuery({
     queryKey: ["investor-payouts-returns"],
-    queryFn: ({ pageParam }) =>
-      fetchInvestorPayouts(pageParam as string | undefined),
+    queryFn: ({ pageParam, signal }) =>
+      fetchInvestorPayouts(pageParam as string | undefined, signal),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) =>
       last.has_more ? (last.next_cursor ?? undefined) : undefined,
   });
+
+  if (isError || payoutsIsError) {
+    const message =
+      (error instanceof Error && error.message) ||
+      (payoutsError instanceof Error && payoutsError.message) ||
+      "Unable to load portfolio returns right now.";
+    return (
+      <div
+        className="rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive"
+        role="alert"
+        data-testid="returns-error"
+      >
+        {message}
+      </div>
+    );
+  }
 
   if (isLoading || payoutsLoading || !data) {
     return (

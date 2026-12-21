@@ -1,3 +1,4 @@
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Public trust and security data (issue #655).
  *
@@ -6,7 +7,6 @@
  * here so the page can be tested without network access.
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export type TrustNetwork = "testnet" | "mainnet";
 

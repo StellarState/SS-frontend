@@ -55,7 +55,7 @@ export function useInvoiceStatusPolling({
 
   const query = useQuery<InvoiceDetail>({
     queryKey: queryKeys.invoice.detail(invoiceId),
-    queryFn: () => fetchInvoiceDetail(invoiceId),
+    queryFn: ({ signal }) => fetchInvoiceDetail(invoiceId, signal),
     enabled: enabled && Boolean(invoiceId),
     refetchInterval: (query) => {
       const status = query.state.data?.status;

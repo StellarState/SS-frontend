@@ -1,6 +1,6 @@
+import { API_BASE } from "@/lib/api/shared";
 import * as Freighter from "@stellar/freighter-api";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export async function requestAuthChallenge(address: string): Promise<{ challengeXdr: string }> {
   const res = await fetch(`${API_BASE}/auth/challenge`, {

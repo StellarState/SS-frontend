@@ -1,3 +1,4 @@
+import { API_BASE } from "@/lib/api/shared";
 /**
  * Debtor confirmation API client (#574).
  *
@@ -6,7 +7,6 @@
  * wallet or a login, so requests are sent without credentials headers.
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
 export interface DebtorInvoiceSummary {
   invoiceNumber: string;
