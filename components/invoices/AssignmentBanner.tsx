@@ -307,7 +307,7 @@ export function AssignmentBanner({
                       {index + 1}. {step.label}
                     </p>
                     {step.address && (
-                      <p className="truncate font-mono text-[11px] text-muted-foreground">
+                      <p className="truncate font-mono text-xs text-muted-foreground">
                         {step.address}
                       </p>
                     )}

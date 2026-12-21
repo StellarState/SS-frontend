@@ -15,6 +15,8 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { useCreateProposalMutation } from "@/hooks/useCreatorKeys";
 import { createStableId } from "@/lib/stableKeys";
+import { DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 const MAX_OPTIONS = 4;
 const MIN_OPTIONS = 2;
@@ -95,16 +97,18 @@ export function CreateProposalModal({ keyId }: CreateProposalModalProps) {
         Create Proposal
       </Button>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-        >
+      <ModalDialog
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) reset();
+          setOpen(next);
+        }}
+        preventClose={createMutation.isPending}
+      >
           <Card className="w-full max-w-lg">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
-                <h2 className="text-xl font-semibold">Create Proposal</h2>
+                <DialogTitle className="text-xl font-semibold">Create Proposal</DialogTitle>
                 <Button
                   type="button"
                   variant="ghost"
@@ -113,6 +117,7 @@ export function CreateProposalModal({ keyId }: CreateProposalModalProps) {
                     setOpen(false);
                     reset();
                   }}
+                  disabled={createMutation.isPending}
                   aria-label="Close create proposal modal"
                 >
                   <X className="h-4 w-4" />
@@ -218,8 +223,7 @@ export function CreateProposalModal({ keyId }: CreateProposalModalProps) {
               </div>
             </CardContent>
           </Card>
-        </div>
-      )}
+      </ModalDialog>
     </>
   );
 }

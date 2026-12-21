@@ -4,9 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { projectAuction } from "@/lib/analytics/rateAuction";
 import { fetchRateAuction } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function rateAuctionQueryKey(invoiceId: string) {
-  return ["invoice", invoiceId, "rate-auction"] as const;
+  return queryKeys.invoice.rateAuction(invoiceId);
 }
 
 /**

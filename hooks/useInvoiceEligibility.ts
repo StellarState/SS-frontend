@@ -7,6 +7,7 @@
  * invoices, and the investor's registered region.
  */
 import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/queryKeys";
 
 export type EligibilityStatus = "eligible" | "not_eligible" | "region_not_set";
 
@@ -36,7 +37,7 @@ export function useInvoiceEligibility(
   invoiceId: string,
 ): InvoiceEligibilityResult {
   const { data, isLoading, error } = useQuery({
-    queryKey: ["invoice-eligibility", invoiceId],
+    queryKey: queryKeys.invoice.eligibility(invoiceId),
     queryFn: () => fetchInvoiceEligibility(invoiceId),
     staleTime: 5 * 60 * 1000,
     retry: 1,

@@ -5,9 +5,10 @@ import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { approveOperator, fetchOperators, revokeOperator, type PayoutOperator } from "@/lib/api";
 import { countActiveOperators, MAX_ACTIVE_OPERATORS } from "@/lib/operators";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const operatorsQueryKey = (wallet: string | null | undefined) =>
-  ["operators", wallet ?? null] as const;
+  queryKeys.wallet.operators(wallet);
 
 /**
  * Approved payout operators for the signed-in investor, with approve and

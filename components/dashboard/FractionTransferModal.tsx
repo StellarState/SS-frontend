@@ -16,6 +16,8 @@ import {
   stellarAddressError,
   transactionExplorerUrl,
 } from "@/lib/stellarAddress";
+import { DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 interface FractionTransferModalProps {
   position: InvestmentPosition;
@@ -114,16 +116,38 @@ export function FractionTransferModal({ position }: FractionTransferModalProps) 
     }
   };
 
-  // ─── Success state ────────────────────────────────────────────────────────
-  if (open && txHash) {
-    const remaining = Math.max(0, available - parsedQuantity);
-    return (
-      <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 backdrop-blur-sm"
-        role="dialog"
-        aria-modal="true"
-        data-testid="fraction-transfer-success"
+  const remaining = Math.max(0, available - parsedQuantity);
+
+  return (
+    <>
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        onClick={() => setOpen(true)}
+        disabled={available === 0}
+        title={
+          available === 0
+            ? "All fractions are listed for sale"
+            : "Send fractions to another wallet"
+        }
+        data-testid={`transfer-fractions-button-${position.invoice_id}`}
       >
+        <ArrowRightLeft className="h-4 w-4" />
+        Transfer
+      </Button>
+
+      <ModalDialog
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) handleClose();
+        }}
+        preventClose={transferMutation.isPending}
+        data-testid={
+          txHash ? "fraction-transfer-success" : "fraction-transfer-modal"
+        }
+      >
+        {txHash ? (
         <Card className="w-full max-w-lg">
           <CardHeader>
             <div className="flex items-start justify-between gap-4">
@@ -131,7 +155,7 @@ export function FractionTransferModal({ position }: FractionTransferModalProps) 
                 <p className="text-sm font-medium text-muted-foreground">
                   Transfer Complete
                 </p>
-                <h2 className="text-xl font-semibold">{position.invoice_title}</h2>
+                <DialogTitle className="text-xl font-semibold">{position.invoice_title}</DialogTitle>
               </div>
               <Button
                 type="button"
@@ -180,37 +204,7 @@ export function FractionTransferModal({ position }: FractionTransferModalProps) 
             </div>
           </CardContent>
         </Card>
-      </div>
-    );
-  }
-
-  // ─── Entry form ───────────────────────────────────────────────────────────
-  return (
-    <>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={() => setOpen(true)}
-        disabled={available === 0}
-        title={
-          available === 0
-            ? "All fractions are listed for sale"
-            : "Send fractions to another wallet"
-        }
-        data-testid={`transfer-fractions-button-${position.invoice_id}`}
-      >
-        <ArrowRightLeft className="h-4 w-4" />
-        Transfer
-      </Button>
-
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          data-testid="fraction-transfer-modal"
-        >
+        ) : (
           <Card className="w-full max-w-lg">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
@@ -218,13 +212,14 @@ export function FractionTransferModal({ position }: FractionTransferModalProps) 
                   <p className="text-sm font-medium text-muted-foreground">
                     Send Fractions
                   </p>
-                  <h2 className="text-xl font-semibold">{position.invoice_title}</h2>
+                  <DialogTitle className="text-xl font-semibold">{position.invoice_title}</DialogTitle>
                 </div>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
                   onClick={handleClose}
+                  disabled={transferMutation.isPending}
                   aria-label="Close transfer modal"
                 >
                   <X className="h-4 w-4" />
@@ -364,8 +359,8 @@ export function FractionTransferModal({ position }: FractionTransferModalProps) 
               </div>
             </CardContent>
           </Card>
-        </div>
-      )}
+        )}
+      </ModalDialog>
     </>
   );
 }

@@ -4,10 +4,11 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchNoteIndex } from "@/lib/api/invoiceNotes";
 import { collectTags, type NoteIndex } from "@/lib/invoiceNotes";
+import { queryKeys } from "@/lib/queryKeys";
 
 const EMPTY_INDEX: NoteIndex = {};
 
-export const NOTE_INDEX_QUERY_KEY = ["invoice-notes", "index"] as const;
+export const NOTE_INDEX_QUERY_KEY = queryKeys.invoice.noteIndex;
 
 /**
  * The caller's own note/tag index (#777): which invoices have a note, and

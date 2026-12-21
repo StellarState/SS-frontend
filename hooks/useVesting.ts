@@ -9,11 +9,12 @@ import {
 } from "@/lib/api";
 import type { InvestmentPosition } from "@/lib/portfolio";
 import { PORTFOLIO_QUERY_KEY } from "@/hooks/usePortfolio";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const vestingSchedulesQueryKey = (
   walletAddress?: string | null,
   keyIds: string[] = []
-) => ["vesting-schedules", walletAddress, keyIds] as const;
+) => queryKeys.investor.vesting(walletAddress, keyIds);
 
 function uniqueHeldKeyIds(positions: InvestmentPosition[]): string[] {
   return Array.from(
@@ -82,7 +83,7 @@ export function useClaimVestedKeysMutation(walletAddress?: string | null) {
     onSuccess: () => {
       toast.success("Vested keys claimed");
       queryClient.invalidateQueries({ queryKey: PORTFOLIO_QUERY_KEY });
-      queryClient.invalidateQueries({ queryKey: ["vesting-schedules"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.investor.vestingAll });
     },
     onError: (error) => {
       toast.error(

@@ -194,7 +194,7 @@ export function LoyaltyTierPage() {
           <span>•</span>
           <span>Evaluated: {evaluatedSnapshot?.evaluatedAt ? new Date(evaluatedSnapshot.evaluatedAt).toLocaleDateString() : "Pending"}</span>
         </div>
-        <Badge variant="outline" className="text-[11px] font-normal">
+        <Badge variant="outline" className="text-xs font-normal">
           Eligibility Verified
         </Badge>
       </div>

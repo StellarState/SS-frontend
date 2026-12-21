@@ -125,7 +125,7 @@ export function AdminInvoiceReviewQueue() {
       queryClient.setQueryData<PendingInvoice[]>(["admin-pending-invoices", jwt], (prev) => prev?.filter((i) => i.id !== id) ?? []);
       queryClient.invalidateQueries({ queryKey: ["admin-reviewed-invoices", "approved"] });
     },
-    onError: (err: any) => toast.error(err?.message ?? "Failed to approve"),
+    onError: (err) => toast.error(err.message || "Failed to approve"),
   });
 
   const rejectMutation = useMutation({
@@ -137,7 +137,7 @@ export function AdminInvoiceReviewQueue() {
       queryClient.setQueryData<PendingInvoice[]>(["admin-pending-invoices", jwt], (prev) => prev?.filter((i) => i.id !== id) ?? []);
       queryClient.invalidateQueries({ queryKey: ["admin-reviewed-invoices", "rejected"] });
     },
-    onError: (err: any) => toast.error(err?.message ?? "Failed to reject"),
+    onError: (err) => toast.error(err.message || "Failed to reject"),
   });
 
   const invoices = pendingInvoices ?? [];

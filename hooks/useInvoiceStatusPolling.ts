@@ -14,6 +14,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { fetchInvoiceDetail, type Invoice, type InvoiceDetail } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const INVOICE_STATUS_POLL_INTERVAL_MS = 30_000;
 
@@ -53,7 +54,7 @@ export function useInvoiceStatusPolling({
   const notifiedTransitionsRef = useRef<Set<string>>(new Set());
 
   const query = useQuery<InvoiceDetail>({
-    queryKey: ["invoice", invoiceId],
+    queryKey: queryKeys.invoice.detail(invoiceId),
     queryFn: ({ signal }) => fetchInvoiceDetail(invoiceId, signal),
     enabled: enabled && Boolean(invoiceId),
     refetchInterval: (query) => {
@@ -80,7 +81,7 @@ export function useInvoiceStatusPolling({
         // Invalidate aggregate lists on a status change. The detail record
         // itself is already fresh from the poll that observed the change, so
         // invalidating it would trigger a redundant extra fetch.
-        queryClient.invalidateQueries({ queryKey: ["invoices"] });
+        queryClient.invalidateQueries({ queryKey: queryKeys.invoices.all });
       }
     }
     previousStatusRef.current = status;

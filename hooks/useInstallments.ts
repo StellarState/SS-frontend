@@ -4,9 +4,10 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchInstallments } from "@/lib/api/installments";
 import { buildSchedule, type InstallmentSchedule } from "@/lib/installments";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const installmentsQueryKey = (invoiceId: string) =>
-  ["invoice", invoiceId, "installments"] as const;
+  queryKeys.invoice.installments(invoiceId);
 
 export interface UseInstallmentsResult {
   schedule: InstallmentSchedule | null;

@@ -2,8 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchLeaderboard, type LeaderboardInvestor } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const LEADERBOARD_QUERY_KEY = ["leaderboard"] as const;
+export const LEADERBOARD_QUERY_KEY = queryKeys.platform.leaderboard;
 export const LEADERBOARD_REFETCH_INTERVAL = 5 * 60 * 1000; // 5 minutes
 
 export function useLeaderboard() {

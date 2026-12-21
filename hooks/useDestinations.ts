@@ -15,6 +15,7 @@ import {
   importDestinations,
   patchDestination,
 } from "@/lib/api/destinations";
+import { getRawStorageItem, removeRawStorageItem } from "@/lib/storage";
 
 /**
  * Account-backed saved payout destinations (#827).
@@ -45,7 +46,7 @@ export function useDestinations() {
       let stored: Destination[] = [];
       try {
         stored = parseDestinations(
-          window.localStorage.getItem(DESTINATIONS_STORAGE_KEY),
+          getRawStorageItem(DESTINATIONS_STORAGE_KEY),
         );
       } catch {
         stored = [];
@@ -154,7 +155,7 @@ export function useDestinations() {
 
 function clearLegacyStorage(): void {
   try {
-    window.localStorage.removeItem(DESTINATIONS_STORAGE_KEY);
+    removeRawStorageItem(DESTINATIONS_STORAGE_KEY);
   } catch {
     // Storage unavailable; nothing to migrate either way.
   }

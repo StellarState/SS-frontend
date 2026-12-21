@@ -2,8 +2,9 @@
 
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchInvoices, type InvoicesResponse } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const INVOICES_QUERY_KEY = ["invoices"] as const;
+export const INVOICES_QUERY_KEY = queryKeys.invoices.all;
 export const STALE_TIME = 60 * 1000;
 
 export function useInvoices() {

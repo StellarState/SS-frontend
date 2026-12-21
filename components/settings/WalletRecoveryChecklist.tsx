@@ -15,6 +15,7 @@ import {
   RECOVERY_COOLDOWN_HOURS,
   type WalletRecoverySettings,
 } from "@/lib/walletRecovery";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 
 const STORAGE_KEY = "ss_wallet_recovery_draft";
 const EMPTY_SETTINGS: WalletRecoverySettings = {
@@ -43,7 +44,7 @@ export function WalletRecoveryChecklist() {
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      const stored = getRawStorageItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored) as Partial<WalletRecoverySettings>;
         const restored: WalletRecoverySettings = {
@@ -73,7 +74,7 @@ export function WalletRecoveryChecklist() {
 
   const saveSettings = (next: WalletRecoverySettings) => {
     setSettings(next);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    setRawStorageItem(STORAGE_KEY, JSON.stringify(next));
   };
 
   const saveSecondaryWallet = () => {

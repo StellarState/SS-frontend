@@ -8,12 +8,13 @@ import {
   releaseInvoiceCover,
   stakeInvoiceCover,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const invoiceCoverQueryKey = (invoiceId: string, wallet?: string | null) =>
-  ["invoice", invoiceId, "cover", wallet ?? null] as const;
+  queryKeys.invoice.cover(invoiceId, wallet);
 
 export const underwritingPositionsQueryKey = (wallet: string | null | undefined) =>
-  ["underwriting-positions", wallet ?? null] as const;
+  queryKeys.investor.underwriting(wallet);
 
 /**
  * Staked cover and remaining capacity for an invoice, read from the contract
@@ -40,8 +41,8 @@ export function useUnderwritingPositions(wallet: string | null | undefined) {
 function useInvalidateCover(invoiceId: string) {
   const queryClient = useQueryClient();
   return () => {
-    queryClient.invalidateQueries({ queryKey: ["invoice", invoiceId, "cover"] });
-    queryClient.invalidateQueries({ queryKey: ["underwriting-positions"] });
+    queryClient.invalidateQueries({ queryKey: queryKeys.invoice.coverAll(invoiceId) });
+    queryClient.invalidateQueries({ queryKey: queryKeys.investor.underwritingAll });
   };
 }
 

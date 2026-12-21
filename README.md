@@ -64,7 +64,7 @@ Both surfaces share a wallet-based auth layer (Stellar via Freighter), a common 
 | Stellar wallet | `@stellar/freighter-api` |
 | Stellar SDK | `stellar-sdk` |
 | Unit/component testing | Vitest 4 + Testing Library (React, DOM, user-event) + jsdom |
-| Lint | ESLint (`eslint-config-next`) |
+| Lint | ESLint 9 flat config (`eslint-config-next`, `eslint.config.mjs`) |
 
 ## Project Structure
 
@@ -236,7 +236,7 @@ Exactly what's defined in `package.json` — nothing more:
 | `npm run dev` | Start the dev server (Turbopack) |
 | `npm run build` | Production build |
 | `npm start` | Serve the production build |
-| `npm run lint` | `next lint` |
+| `npm run lint` | ESLint 9 flat config (`eslint .`, see `eslint.config.mjs`) |
 | `npm run type-check` | `tsc --noEmit` |
 | `npm test` | `vitest run` |
 | `npm run shadcn:add` | Installs the full shadcn/ui component set (form, dialog, sheet, toast, table, tabs, tooltip, etc.) beyond the base components already in `components/ui/` — run `npm cache clean --force` first if you hit a "Lock compromised"/npm cache error |

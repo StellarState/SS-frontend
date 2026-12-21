@@ -5,13 +5,14 @@ import {
   fetchInvestorReputation,
   type InvestorReputation,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const INVESTOR_REPUTATION_QUERY_KEY = ["investor-reputation"] as const;
+export const INVESTOR_REPUTATION_QUERY_KEY = queryKeys.investor.reputationAll;
 
 /** Issue #342: investor reputation score + breakdown + history. */
 export function useInvestorReputation(wallet: string | null | undefined) {
   return useQuery<InvestorReputation>({
-    queryKey: [...INVESTOR_REPUTATION_QUERY_KEY, wallet],
+    queryKey: queryKeys.investor.reputation(wallet),
     queryFn: () => fetchInvestorReputation(wallet as string),
     enabled: Boolean(wallet),
     staleTime: 60 * 1000,

@@ -10,6 +10,8 @@ import type { InvestmentPosition } from "@/lib/portfolio";
 import { useAuth } from "@/hooks/useAuth";
 import { useTransferPositionMutation } from "@/hooks/useInvestments";
 import { useStellarWallet } from "@/hooks/useStellarWallet";
+import { DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 interface PositionTransferModalProps {
   position: InvestmentPosition;
@@ -103,13 +105,15 @@ export function PositionTransferModal({ position }: PositionTransferModalProps) 
         Transfer Position
       </Button>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          data-testid="position-transfer-modal"
-        >
+      <ModalDialog
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) reset();
+          setOpen(next);
+        }}
+        preventClose={transferMutation.isPending}
+        data-testid="position-transfer-modal"
+      >
           <Card className="w-full max-w-lg">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
@@ -117,7 +121,7 @@ export function PositionTransferModal({ position }: PositionTransferModalProps) 
                   <p className="text-sm font-medium text-muted-foreground">
                     Transfer Position
                   </p>
-                  <h2 className="text-xl font-semibold">{position.invoice_title}</h2>
+                  <DialogTitle className="text-xl font-semibold">{position.invoice_title}</DialogTitle>
                 </div>
                 <Button
                   type="button"
@@ -127,6 +131,7 @@ export function PositionTransferModal({ position }: PositionTransferModalProps) 
                     setOpen(false);
                     reset();
                   }}
+                  disabled={transferMutation.isPending}
                   aria-label="Close transfer modal"
                 >
                   <X className="h-4 w-4" />
@@ -228,8 +233,7 @@ export function PositionTransferModal({ position }: PositionTransferModalProps) 
               </div>
             </CardContent>
           </Card>
-        </div>
-      )}
+      </ModalDialog>
     </>
   );
 }

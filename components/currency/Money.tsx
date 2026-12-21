@@ -56,16 +56,16 @@ export function Money({ xlm, amount: amountProp, decimals, xlmText, className, s
     >
       <span>
         {formatFiat(convert(amount), currency)}
-        <sup aria-hidden="true" className="ml-0.5 text-[0.6em] font-normal text-muted-foreground">
+        <sup aria-hidden="true" className="ml-0.5 text-xs font-normal text-muted-foreground">
           *
         </sup>
         <span className="sr-only"> (estimated from XLM)</span>
-        <span aria-hidden="true" className="text-[0.75em] text-muted-foreground ml-0.5" data-testid="money-estimate-label">
+        <span aria-hidden="true" className="text-xs text-muted-foreground ml-0.5" data-testid="money-estimate-label">
           (est.)
         </span>
       </span>
       {isStale && (
-        <span className="text-[0.65em] font-medium text-amber-500 uppercase tracking-wider" data-testid="money-stale-tag">
+        <span className="text-xs font-medium text-amber-500 uppercase tracking-wider" data-testid="money-stale-tag">
           [stale]
         </span>
       )}

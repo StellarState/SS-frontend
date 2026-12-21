@@ -1,10 +1,13 @@
-"use client";
 
 import { SnapshotHistoryPage } from "@/components/dashboard/SnapshotHistoryPage";
-import { usePageTitle } from "@/hooks/usePageTitle";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Snapshot Distributions — StellarSettle",
+};
 
 export default function InvestorSnapshotsPage() {
-  usePageTitle("Snapshot Distributions");
 
   return (
     <main className="container mx-auto px-4 py-8">

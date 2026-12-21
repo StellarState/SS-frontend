@@ -1,3 +1,4 @@
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 /**
  * Bulk Invoice Payment Scheduling (#660)
  *
@@ -333,7 +334,7 @@ const SETTLEMENT_HISTORY_KEY = "ss_bulk_settlement_history";
 export function loadSettlementHistory(): SettlementHistoryEntry[] {
   try {
     if (typeof window === "undefined") return [];
-    const raw = localStorage.getItem(SETTLEMENT_HISTORY_KEY);
+    const raw = getRawStorageItem(SETTLEMENT_HISTORY_KEY);
     return raw ? (JSON.parse(raw) as SettlementHistoryEntry[]) : [];
   } catch {
     return [];
@@ -345,7 +346,7 @@ export function appendSettlementHistory(record: SettlementHistoryEntry): void {
     if (typeof window === "undefined") return;
     const history = loadSettlementHistory();
     history.unshift(record);
-    localStorage.setItem(SETTLEMENT_HISTORY_KEY, JSON.stringify(history.slice(0, 100)));
+    setRawStorageItem(SETTLEMENT_HISTORY_KEY, JSON.stringify(history.slice(0, 100)));
   } catch {
     // Graceful fallback
   }

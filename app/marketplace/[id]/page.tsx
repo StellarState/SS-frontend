@@ -1,6 +1,4 @@
-"use client";
 
-import { useParams } from "next/navigation";
 import { InvoiceDetailView } from "@/components/invoices/InvoiceDetailView";
 import { PriceHistoryChart } from "@/components/marketplace/PriceHistoryChart";
 
@@ -12,8 +10,8 @@ import { PriceHistoryChart } from "@/components/marketplace/PriceHistoryChart";
  * InvoiceDetailView since it's specific to an invoice's resale listings, not
  * relevant to the generic /invoices/[id] view.
  */
-export default function MarketplaceInvoiceDetailPage() {
-  const params = useParams<{ id: string }>();
+export default async function MarketplaceInvoiceDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
 
   return (
     <main className="container mx-auto px-4 py-8 pb-24">

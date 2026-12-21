@@ -1,12 +1,25 @@
 "use client";
 
+import { useRef } from "react";
 import { API_BASE } from "@/lib/api/shared";
-
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { PORTFOLIO_QUERY_KEY } from "./usePortfolio";
 import { useOptionalAuth } from "@/context/AuthContext";
+import { IdempotentAction, idempotencyHeaders } from "@/lib/idempotency";
+import { queryKeys } from "@/lib/queryKeys";
 
+
+/**
+ * Duplicate-submission guard for claim actions (#880): rapid clicks send
+ * one request, a retry after failure reuses the same idempotency key, and
+ * the guard always releases so controls recover.
+ */
+function useClaimAction() {
+  const actionRef = useRef<IdempotentAction | null>(null);
+  if (!actionRef.current) actionRef.current = new IdempotentAction();
+  return actionRef.current;
+}
 
 export interface ClaimableSettlement {
   invoice_id: string;
@@ -60,18 +73,25 @@ async function fetchSettlements(): Promise<SettlementResponse> {
   return res.json();
 }
 
-async function claimSettlement(invoiceId: string): Promise<{ tx_hash: string }> {
+async function claimSettlement(
+  invoiceId: string,
+  idempotencyKey: string,
+): Promise<{ tx_hash: string }> {
   const res = await fetch(`${API_BASE}/investor/settlements/${invoiceId}/claim`, {
     method: "POST",
+    headers: idempotencyHeaders(idempotencyKey),
   });
   if (!res.ok) throw new Error("Failed to claim settlement");
   return res.json();
 }
 
-async function batchClaimSettlements(invoiceIds: string[]): Promise<{ tx_hashes: string[] }> {
+async function batchClaimSettlements(
+  invoiceIds: string[],
+  idempotencyKey: string,
+): Promise<{ tx_hashes: string[] }> {
   const res = await fetch(`${API_BASE}/investor/settlements/batch-claim`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...idempotencyHeaders(idempotencyKey) },
     body: JSON.stringify({ invoice_ids: invoiceIds }),
   });
   if (!res.ok) throw new Error("Failed to batch claim settlements");
@@ -80,7 +100,7 @@ async function batchClaimSettlements(invoiceIds: string[]): Promise<{ tx_hashes:
 
 export function useSettlements() {
   return useQuery({
-    queryKey: ["settlements"],
+    queryKey: queryKeys.settlements.all,
     queryFn: fetchSettlements,
     staleTime: 30_000,
   });
@@ -96,7 +116,7 @@ export function useDelegatedSettlements(enabled: boolean) {
   const token = auth?.jwt ?? null;
 
   return useQuery({
-    queryKey: ["operator-settlements", address],
+    queryKey: queryKeys.settlements.operator(address),
     enabled: enabled && Boolean(address && token),
     queryFn: async (): Promise<SettlementResponse> => {
       const res = await fetch(
@@ -113,9 +133,11 @@ export function useDelegatedSettlements(enabled: boolean) {
 export function useDelegatedClaimSettlement() {
   const queryClient = useQueryClient();
   const auth = useOptionalAuth();
+  const action = useClaimAction();
 
   return useMutation({
-    mutationFn: async ({ invoiceId, investorAddress }: { invoiceId: string; investorAddress: string }) => {
+    mutationFn: ({ invoiceId, investorAddress }: { invoiceId: string; investorAddress: string }) =>
+      action.run(`delegated-claim:${invoiceId}:${investorAddress}`, async (idempotencyKey) => {
       if (!auth?.address || !auth.jwt) throw new Error("Authenticate as an approved operator first");
       const res = await fetch(
         `${API_BASE}/operators/${encodeURIComponent(auth.address)}/settlements/${encodeURIComponent(invoiceId)}/claim`,
@@ -124,17 +146,18 @@ export function useDelegatedClaimSettlement() {
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${auth.jwt}`,
+            ...idempotencyHeaders(idempotencyKey),
           },
           body: JSON.stringify({ investor_address: investorAddress }),
         },
       );
       if (!res.ok) throw new Error("Delegated claim was rejected by the settlement service");
       return res.json();
-    },
+      }),
     onSuccess: () => {
       toast.success("Delegated settlement claimed");
-      queryClient.invalidateQueries({ queryKey: ["operator-settlements", auth?.address ?? null] });
-      queryClient.invalidateQueries({ queryKey: ["settlements"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.settlements.operator(auth?.address) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.settlements.all });
     },
     onError: (error: Error) => toast.error(error.message || "Failed to claim delegated settlement"),
   });
@@ -143,9 +166,11 @@ export function useDelegatedClaimSettlement() {
 export function useBatchDelegatedClaimSettlement() {
   const queryClient = useQueryClient();
   const auth = useOptionalAuth();
+  const action = useClaimAction();
 
   return useMutation({
-    mutationFn: async (claims: Array<{ invoice_id: string; investor_address: string }>) => {
+    mutationFn: (claims: Array<{ invoice_id: string; investor_address: string }>) =>
+      action.run(`delegated-batch-claim:${JSON.stringify(claims)}`, async (idempotencyKey) => {
       if (!auth?.address || !auth.jwt) throw new Error("Authenticate as an approved operator first");
       const res = await fetch(
         `${API_BASE}/operators/${encodeURIComponent(auth.address)}/settlements/batch-claim`,
@@ -154,17 +179,18 @@ export function useBatchDelegatedClaimSettlement() {
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${auth.jwt}`,
+            ...idempotencyHeaders(idempotencyKey),
           },
           body: JSON.stringify({ claims }),
         },
       );
       if (!res.ok) throw new Error("Delegated batch claim was rejected by the settlement service");
       return res.json();
-    },
+      }),
     onSuccess: () => {
       toast.success("Delegated settlements claimed");
-      queryClient.invalidateQueries({ queryKey: ["operator-settlements", auth?.address ?? null] });
-      queryClient.invalidateQueries({ queryKey: ["settlements"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.settlements.operator(auth?.address) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.settlements.all });
     },
     onError: (error: Error) => toast.error(error.message || "Failed to batch claim delegated settlements"),
   });
@@ -172,12 +198,16 @@ export function useBatchDelegatedClaimSettlement() {
 
 export function useClaimSettlement() {
   const queryClient = useQueryClient();
+  const action = useClaimAction();
 
   return useMutation({
-    mutationFn: claimSettlement,
+    mutationFn: (invoiceId: string) =>
+      action.run(`claim:${invoiceId}`, (idempotencyKey) =>
+        claimSettlement(invoiceId, idempotencyKey),
+      ),
     onSuccess: (_data, invoiceId) => {
       toast.success("Settlement claimed successfully");
-      queryClient.invalidateQueries({ queryKey: ["settlements"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.settlements.all });
       queryClient.invalidateQueries({ queryKey: PORTFOLIO_QUERY_KEY });
     },
     onError: () => {
@@ -188,12 +218,16 @@ export function useClaimSettlement() {
 
 export function useBatchClaimSettlement() {
   const queryClient = useQueryClient();
+  const action = useClaimAction();
 
   return useMutation({
-    mutationFn: batchClaimSettlements,
+    mutationFn: (invoiceIds: string[]) =>
+      action.run(`batch-claim:${JSON.stringify(invoiceIds)}`, (idempotencyKey) =>
+        batchClaimSettlements(invoiceIds, idempotencyKey),
+      ),
     onSuccess: () => {
       toast.success("All settlements claimed successfully");
-      queryClient.invalidateQueries({ queryKey: ["settlements"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.settlements.all });
       queryClient.invalidateQueries({ queryKey: PORTFOLIO_QUERY_KEY });
     },
     onError: () => {

@@ -5,6 +5,7 @@ import {
   fetchInvoiceDemandMetrics,
   type InvoiceDemandMetrics,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 /** Both demand metrics refresh on the same 60s cadence (#422). */
 export const DEMAND_METRICS_POLL_INTERVAL_MS = 60_000;
@@ -33,7 +34,7 @@ export function useInvoiceDemandMetrics({
   enabled = true,
 }: UseInvoiceDemandMetricsOptions) {
   return useQuery<InvoiceDemandMetrics>({
-    queryKey: ["invoice-demand-metrics", invoiceId],
+    queryKey: queryKeys.invoice.demandMetrics(invoiceId),
     queryFn: () => fetchInvoiceDemandMetrics(invoiceId),
     enabled: enabled && Boolean(invoiceId),
     refetchInterval: () => {

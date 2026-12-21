@@ -1,10 +1,13 @@
-"use client";
 
 import { TransactionHistory } from "@/components/transactions/TransactionHistory";
-import { usePageTitle } from "@/hooks/usePageTitle";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Transaction History — StellarSettle",
+};
 
 export default function TransactionsPage() {
-  usePageTitle("Transaction History");
 
   return (
     <main className="container mx-auto px-4 py-8">

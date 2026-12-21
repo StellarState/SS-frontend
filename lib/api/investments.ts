@@ -1,6 +1,7 @@
 /** Domain API client: investments (#864). */
 
 import { ApiError, apiClient, isNotFound } from "./shared";
+import { idempotencyHeaders } from "@/lib/idempotency";
 import { parseInvestError } from "@/lib/investCurrency";
 import type { InvestmentPosition } from "@/lib/portfolio";
 import type { PlatformActivityEventType, WalletActivityType } from "./account";
@@ -68,13 +69,19 @@ export async function investInInvoice(
   amount: number,
   currency?: string,
   trancheType?: 1 | 2,
+  options?: { idempotencyKey?: string },
 ): Promise<InvestInInvoiceResult> {
   try {
-    const data = await apiClient.post<unknown>(`/invoices/${invoiceId}/invest`, {
-      amount,
-      ...(currency ? { currency } : {}),
-      ...(trancheType ? { tranche_type: trancheType } : {}),
-    });
+    const data = await apiClient.post<unknown>(
+      `/invoices/${invoiceId}/invest`,
+      {
+        amount,
+        ...(currency ? { currency } : {}),
+        ...(trancheType ? { tranche_type: trancheType } : {}),
+      },
+      // One key per invest intent, reused on retry (#880, docs/IDEMPOTENCY.md).
+      { headers: idempotencyHeaders(options?.idempotencyKey) },
+    );
     return validateApiResponse(
       InvestInInvoiceResultSchema,
       data,

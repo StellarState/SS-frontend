@@ -8,16 +8,17 @@ import {
   placeLimitOrder,
   type PlaceLimitOrderInput,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const LIMIT_ORDERS_QUERY_KEY = ["limit-orders"] as const;
+export const LIMIT_ORDERS_QUERY_KEY = queryKeys.limitOrders.all;
 
 export function limitOrdersQueryKey(walletAddress: string) {
-  return [...LIMIT_ORDERS_QUERY_KEY, walletAddress] as const;
+  return queryKeys.limitOrders.byAccount(walletAddress);
 }
 
 export function useLimitOrders(walletAddress: string | null | undefined) {
   return useQuery({
-    queryKey: [...LIMIT_ORDERS_QUERY_KEY, walletAddress],
+    queryKey: queryKeys.limitOrders.byAccount(walletAddress),
     queryFn: () => fetchActiveLimitOrders(walletAddress!),
     enabled: Boolean(walletAddress),
     staleTime: 30 * 1000,
@@ -51,7 +52,7 @@ export function useCancelLimitOrderMutation(walletAddress: string | null | undef
     onMutate: async (orderId) => {
       // Optimistic removal — remove from the cached list immediately.
       await queryClient.cancelQueries({
-        queryKey: [...LIMIT_ORDERS_QUERY_KEY, walletAddress],
+        queryKey: queryKeys.limitOrders.byAccount(walletAddress),
       });
       const previous = queryClient.getQueryData<Awaited<ReturnType<typeof fetchActiveLimitOrders>>>(
         [...LIMIT_ORDERS_QUERY_KEY, walletAddress]

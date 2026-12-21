@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import AdminInvoicesPage from "../page";
+import { AdminLayoutShell } from "@/components/admin/AdminLayoutShell";
 import * as api from "@/lib/api";
 import * as AuthContextModule from "@/context/AuthContext";
 
@@ -67,7 +68,12 @@ describe("Admin Invoices Page", () => {
       logout: vi.fn(),
     });
 
-    render(<AdminInvoicesPage />, { wrapper: createWrapper() });
+    render(
+      <AdminLayoutShell>
+        <AdminInvoicesPage />
+      </AdminLayoutShell>,
+      { wrapper: createWrapper() }
+    );
     expect(screen.getByTestId("unauthorized-card")).toBeInTheDocument();
     expect(screen.getByText("Access Denied")).toBeInTheDocument();
   });

@@ -177,7 +177,7 @@ export function LeveragedExposureWarning({
                     <p className="text-muted-foreground">
                       {alt.jurisdiction} · {alt.yieldPercent}% APY · Tier {alt.riskTier}
                     </p>
-                    <Badge variant="outline" className="text-[10px] font-normal text-emerald-600 border-emerald-300">
+                    <Badge variant="outline" className="text-xs font-normal text-emerald-600 border-emerald-300">
                       Safe Resulting Exposure: {alt.resultingPercent}%
                     </Badge>
                   </div>

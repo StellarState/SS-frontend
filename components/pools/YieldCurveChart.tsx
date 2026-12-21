@@ -13,6 +13,7 @@ import {
   type PoolRateModel,
 } from "@/lib/pools";
 import { Slider } from "@/components/ui/slider";
+import { themeColors } from "@/lib/themeTokens";
 
 const SVG_WIDTH = 600;
 const SVG_HEIGHT = 240;
@@ -179,7 +180,7 @@ export function YieldCurveChart({ poolId, initialModel }: YieldCurveChartProps) 
                 <text
                   y={18}
                   textAnchor="middle"
-                  className="fill-muted-foreground text-[10px]"
+                  className="fill-muted-foreground text-xs"
                 >
                   {tick}%
                 </text>
@@ -192,7 +193,7 @@ export function YieldCurveChart({ poolId, initialModel }: YieldCurveChartProps) 
               y1={PAD_TOP}
               x2={kinkX}
               y2={PAD_TOP + PLOT_HEIGHT}
-              stroke="#f59e0b"
+              stroke={themeColors.highlight}
               strokeWidth={1.5}
               strokeDasharray="4 3"
               data-testid="yield-curve-kink-line"
@@ -204,7 +205,7 @@ export function YieldCurveChart({ poolId, initialModel }: YieldCurveChartProps) 
               y1={startY}
               x2={kinkX}
               y2={kinkY}
-              stroke="#2563eb"
+              stroke={themeColors.primarySeries}
               strokeWidth={2.5}
               data-testid="yield-curve-pre-kink"
               data-slope={slopes.preKinkSlope}
@@ -214,7 +215,7 @@ export function YieldCurveChart({ poolId, initialModel }: YieldCurveChartProps) 
               y1={kinkY}
               x2={endX}
               y2={endY}
-              stroke="#dc2626"
+              stroke={themeColors.negative}
               strokeWidth={2.5}
               data-testid="yield-curve-post-kink"
               data-slope={slopes.postKinkSlope}
@@ -223,7 +224,7 @@ export function YieldCurveChart({ poolId, initialModel }: YieldCurveChartProps) 
             {/* Full curve polyline */}
             <polyline
               fill="none"
-              stroke="#2563eb"
+              stroke={themeColors.primarySeries}
               strokeOpacity={0.15}
               strokeWidth={4}
               points={polylinePoints}
@@ -232,12 +233,12 @@ export function YieldCurveChart({ poolId, initialModel }: YieldCurveChartProps) 
 
             {/* Kink point marker and label */}
             <g data-testid="yield-curve-kink-point" data-utilization={parameters.kink_utilization} data-rate={slopes.kinkRate}>
-              <circle cx={kinkX} cy={kinkY} r={4.5} fill="#f59e0b" />
+              <circle cx={kinkX} cy={kinkY} r={4.5} fill={themeColors.highlight} />
               <text
                 x={kinkX}
                 y={Math.max(14, kinkY - 10)}
                 textAnchor="middle"
-                className="fill-amber-600 text-[10px] font-medium"
+                className="fill-warning text-xs font-medium"
                 data-testid="yield-curve-kink-label"
               >
                 Kink ({parameters.kink_utilization}% · {slopes.kinkRate.toFixed(2)}%)
@@ -250,7 +251,7 @@ export function YieldCurveChart({ poolId, initialModel }: YieldCurveChartProps) 
               cy={simY}
               r={4}
               fill="none"
-              stroke="#6366f1"
+              stroke={themeColors.accent}
               strokeWidth={2}
               strokeDasharray="2 2"
               data-testid="yield-curve-simulated-dot"
@@ -264,8 +265,8 @@ export function YieldCurveChart({ poolId, initialModel }: YieldCurveChartProps) 
                 cx={currentX}
                 cy={currentY}
                 r={6}
-                fill="#16a34a"
-                stroke="#ffffff"
+                fill={themeColors.positive}
+                stroke={themeColors.background}
                 strokeWidth={2}
                 data-testid="yield-curve-current-dot"
                 data-utilization={currentUtilization}
@@ -275,7 +276,7 @@ export function YieldCurveChart({ poolId, initialModel }: YieldCurveChartProps) 
                 x={Math.min(SVG_WIDTH - PAD_RIGHT - 45, Math.max(PAD_LEFT + 45, currentX))}
                 y={Math.min(PAD_TOP + PLOT_HEIGHT - 8, currentY + 18)}
                 textAnchor="middle"
-                className="fill-emerald-700 dark:fill-emerald-400 text-[11px] font-semibold"
+                className="fill-emerald-700 dark:fill-emerald-400 text-xs font-semibold"
                 data-testid="yield-curve-current-label"
               >
                 Current ({currentUtilization}% · {currentRate.toFixed(2)}%)

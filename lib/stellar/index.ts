@@ -1,4 +1,5 @@
 import * as Freighter from "@stellar/freighter-api";
+import { getRawStorageItem, setRawStorageItem, removeRawStorageItem } from "@/lib/storage";
 
 export type Network = "mainnet" | "testnet";
 
@@ -168,7 +169,7 @@ export interface StoredWalletSession {
 export function readStoredWalletSession(): StoredWalletSession | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = localStorage.getItem(WALLET_STORAGE_KEY);
+    const raw = getRawStorageItem(WALLET_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<StoredWalletSession>;
     if (!parsed?.address || !parsed.wallet) return null;
@@ -186,7 +187,7 @@ export function readStoredWalletSession(): StoredWalletSession | null {
 export function writeStoredWalletSession(session: StoredWalletSession): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(WALLET_STORAGE_KEY, JSON.stringify(session));
+    setRawStorageItem(WALLET_STORAGE_KEY, JSON.stringify(session));
   } catch {
     // Private-mode browsers can refuse writes; the in-memory session still works.
   }
@@ -195,7 +196,7 @@ export function writeStoredWalletSession(session: StoredWalletSession): void {
 export function clearStoredWalletSession(): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.removeItem(WALLET_STORAGE_KEY);
+    removeRawStorageItem(WALLET_STORAGE_KEY);
   } catch {
     // Ignore — see writeStoredWalletSession.
   }

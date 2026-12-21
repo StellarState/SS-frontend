@@ -3,6 +3,7 @@
 import { API_BASE } from "@/lib/api/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { queryKeys } from "@/lib/queryKeys";
 
 
 export type TicketStatus = "open" | "in-progress" | "resolved";
@@ -37,9 +38,9 @@ export interface CreateTicketPayload {
   txHash?: string;
 }
 
-export const SUPPORT_TICKETS_QUERY_KEY = ["support-tickets"] as const;
+export const SUPPORT_TICKETS_QUERY_KEY = queryKeys.account.supportTickets;
 export const supportTicketDetailKey = (id: string) =>
-  ["support-ticket", id] as const;
+  queryKeys.account.supportTicket(id);
 
 export function useSupportTickets() {
   return useQuery<SupportTicket[]>({

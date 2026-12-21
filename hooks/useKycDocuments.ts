@@ -10,8 +10,9 @@ import {
   type KycDocumentType,
 } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const KYC_DOCUMENTS_QUERY_KEY = ["kyc", "documents"] as const;
+export const KYC_DOCUMENTS_QUERY_KEY = queryKeys.kyc.documents;
 
 /** Per-document KYC verification state for the connected issuer (#469). */
 export function useKycDocuments() {

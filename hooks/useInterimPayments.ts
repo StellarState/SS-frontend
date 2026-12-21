@@ -5,6 +5,7 @@ import {
   fetchInterimPayments,
   type InterimPaymentsResponse,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 /**
  * Interim (partial) settlement payments for one invoice (#478).
@@ -14,10 +15,10 @@ import {
  * invoice's ledger.
  */
 
-export const INTERIM_PAYMENTS_QUERY_KEY = ["interim-payments"] as const;
+export const INTERIM_PAYMENTS_QUERY_KEY = queryKeys.investor.interimPaymentsAll;
 
 export function interimPaymentsQueryKey(invoiceId: string) {
-  return ["interim-payments", invoiceId] as const;
+  return queryKeys.investor.interimPayments(invoiceId);
 }
 
 export function useInterimPayments(invoiceId: string | null | undefined) {

@@ -20,6 +20,7 @@ import { PriceImpactWarning } from "@/components/invoices/PriceImpactWarning";
 import { useInvestMutation } from "@/hooks/useInvestments";
 import { EligibilityNotice, useIsIneligible } from "@/components/invoices/EligibilityNotice";
 import { Loader2 } from "lucide-react";
+import { logError } from "@/lib/logger";
 
 interface InvestDialogProps {
   invoiceId: string;
@@ -48,7 +49,7 @@ export function InvestDialog({
       setAmount(null);
     } catch (error) {
       // Error handling is done by the mutation's onError callback
-      console.error("Investment failed:", error);
+      logError("Investment failed", error);
     }
   };
 

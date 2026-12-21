@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CheckCircle2, Circle, X } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 
 export type ChecklistKycStatus =
   | "pending"
@@ -39,7 +40,7 @@ export function OnboardingChecklist({
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const dismissed = localStorage.getItem(STORAGE_KEY);
+      const dismissed = getRawStorageItem(STORAGE_KEY);
       if (dismissed === "true") {
         setIsDismissed(true);
       }
@@ -78,7 +79,7 @@ export function OnboardingChecklist({
   const handleDismiss = () => {
     setIsDismissed(true);
     if (typeof window !== "undefined") {
-      localStorage.setItem(STORAGE_KEY, "true");
+      setRawStorageItem(STORAGE_KEY, "true");
     }
   };
 

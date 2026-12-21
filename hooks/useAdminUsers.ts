@@ -20,12 +20,13 @@ import {
   type KycStatus,
 } from "@/lib/api";
 import { toast } from "sonner";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function useAdminUsers(search: string, jwt?: string | null) {
   const queryClient = useQueryClient();
 
   const usersQuery = useInfiniteQuery({
-    queryKey: ["admin-users", search],
+    queryKey: queryKeys.admin.users(search),
     queryFn: ({ pageParam }) =>
       fetchAdminUsers(search, pageParam as string | undefined, jwt ?? undefined).then(
         normalizeAdminUsersExtendedResponse
@@ -42,7 +43,7 @@ export function useAdminUsers(search: string, jwt?: string | null) {
   );
 
   const invalidateUsers = () =>
-    queryClient.invalidateQueries({ queryKey: ["admin-users"] });
+    queryClient.invalidateQueries({ queryKey: queryKeys.admin.usersAll });
 
   const roleMutation = useMutation({
     mutationFn: ({ wallet, role }: { wallet: string; role: AdminUserRole }) =>

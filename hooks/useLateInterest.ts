@@ -2,9 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchLateInterest } from "@/lib/api/lateInterest";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const LATE_INTEREST_QUERY_KEY = (invoiceId: string) =>
-  ["invoice", invoiceId, "late-interest"] as const;
+  queryKeys.invoice.lateInterest(invoiceId);
 
 export interface LateInterestView {
   accrued: number | null;

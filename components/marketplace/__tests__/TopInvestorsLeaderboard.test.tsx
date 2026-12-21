@@ -39,15 +39,26 @@ describe("TopInvestorsLeaderboard", () => {
     expect(screen.getByTestId("leaderboard-loading")).toBeInTheDocument();
   });
 
-  it("hides section when no investors are returned", async () => {
+  it("shows an explanatory empty state when no investors are returned", async () => {
     vi.spyOn(api, "fetchLeaderboard").mockResolvedValue([]);
     renderWithClient(<TopInvestorsLeaderboard />);
 
-    const { waitFor } = await import("@testing-library/react");
-    await waitFor(() => {
-      expect(screen.queryByTestId("leaderboard-loading")).not.toBeInTheDocument();
-    });
+    expect(await screen.findByTestId("query-state-empty")).toHaveTextContent("No investors yet");
     expect(screen.queryByTestId("leaderboard-section")).not.toBeInTheDocument();
+  });
+
+  it("shows a retryable error instead of a blank area when the request fails", async () => {
+    const spy = vi
+      .spyOn(api, "fetchLeaderboard")
+      .mockRejectedValueOnce(new Error("network down"))
+      .mockResolvedValue(mockInvestors);
+    renderWithClient(<TopInvestorsLeaderboard />);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't load the leaderboard");
+    screen.getByTestId("query-state-retry").click();
+
+    expect(await screen.findByTestId("leaderboard-section")).toBeInTheDocument();
+    expect(spy).toHaveBeenCalledTimes(2);
   });
 
 

@@ -2,6 +2,7 @@
 
 import { API_BASE } from "@/lib/api/shared";
 import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/queryKeys";
 
 
 export type AckStatus = "acknowledged" | "pending" | "not_required" | "revoked";
@@ -14,7 +15,7 @@ export interface DebtorAckData {
 }
 
 export const debtorAckQueryKey = (invoiceId: string) =>
-  ["debtor-ack", invoiceId] as const;
+  queryKeys.invoice.debtorAck(invoiceId);
 
 export function useDebtorAck(invoiceId: string) {
   return useQuery<DebtorAckData>({

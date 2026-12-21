@@ -9,9 +9,10 @@ import {
 } from "@/lib/api/invoiceNotes";
 import { MAX_NOTE_LENGTH, type InvoiceNote } from "@/lib/invoiceNotes";
 import { NOTE_INDEX_QUERY_KEY } from "@/hooks/useNoteIndex";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const INVOICE_NOTE_QUERY_KEY = (invoiceId: string) =>
-  ["invoice-notes", invoiceId] as const;
+  queryKeys.invoice.notes(invoiceId);
 
 export type NoteSaveStatus = "idle" | "dirty" | "saving" | "saved" | "conflict" | "error";
 

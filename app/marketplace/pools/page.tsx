@@ -1,4 +1,3 @@
-"use client";
 
 import { PoolList } from "@/components/pools/PoolList";
 

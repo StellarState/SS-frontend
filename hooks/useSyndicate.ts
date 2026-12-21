@@ -7,9 +7,10 @@ import {
   submitSyndicateCall,
   type SyndicateContractMethod,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const syndicateQueryKey = (invoiceId: string) =>
-  ["invoice", invoiceId, "syndicate"] as const;
+  queryKeys.invoice.syndicate(invoiceId);
 
 export function useInvoiceSyndicate(invoiceId: string) {
   return useQuery({
@@ -49,7 +50,7 @@ export function useSyndicateMutation(invoiceId: string) {
     onSuccess: (_data, { method }) => {
       toast.success(SUCCESS_MESSAGES[method]);
       queryClient.invalidateQueries({ queryKey: syndicateQueryKey(invoiceId) });
-      queryClient.invalidateQueries({ queryKey: ["invoice", invoiceId] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.invoice.detail(invoiceId) });
     },
     onError: (_err, { method }) => {
       toast.error(ERROR_MESSAGES[method]);

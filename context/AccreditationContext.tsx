@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, useCallback, ReactNode } from "react";
+import React, { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
+import { onSessionReset } from "@/lib/sessionScope";
 
 /**
  * Bumping this invalidates any cached acknowledgement and re-triggers the
@@ -29,6 +30,10 @@ export function AccreditationProvider({ children }: AccreditationProviderProps) 
   const [acknowledgedVersion, setAcknowledgedVersion] = useState<string | null>(
     null
   );
+
+  // #835: an acknowledgement belongs to one account; drop it on logout or
+  // wallet switch so the next account sees the gate again.
+  useEffect(() => onSessionReset(() => setAcknowledgedVersion(null)), []);
 
   const acknowledge = useCallback(() => {
     setAcknowledgedVersion(ACCREDITATION_TERMS_VERSION);

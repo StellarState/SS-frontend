@@ -40,6 +40,8 @@ export const STORAGE_KEYS = {
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
 
 const memoryFallback = new Map<string, string>();
+/** Keys whose last write only reached memory (quota / denied storage). */
+const memoryOnlyKeys = new Set<string>();
 
 function getLocalStorage(): Pick<Storage, "getItem" | "setItem" | "removeItem"> | null {
   try {
@@ -51,27 +53,35 @@ function getLocalStorage(): Pick<Storage, "getItem" | "setItem" | "removeItem"> 
 }
 
 function readRaw(key: string): string | null {
+  if (memoryOnlyKeys.has(key)) return memoryFallback.get(key) ?? null;
   try {
     const storage = getLocalStorage();
-    const raw = storage?.getItem(key) ?? null;
-    if (raw !== null) return raw;
+    if (!storage) return memoryFallback.get(key) ?? null;
+    return storage.getItem(key);
   } catch {
-    // fall through to memory
+    return memoryFallback.get(key) ?? null;
   }
-  return memoryFallback.get(key) ?? null;
 }
 
 function writeRaw(key: string, value: string): void {
   memoryFallback.set(key, value);
   try {
-    getLocalStorage()?.setItem(key, value);
+    const storage = getLocalStorage();
+    if (!storage) {
+      memoryOnlyKeys.add(key);
+      return;
+    }
+    storage.setItem(key, value);
+    memoryOnlyKeys.delete(key);
   } catch {
     // Private browsing or quota errors: memory copy still holds the value.
+    memoryOnlyKeys.add(key);
   }
 }
 
 function removeRaw(key: string): void {
   memoryFallback.delete(key);
+  memoryOnlyKeys.delete(key);
   try {
     getLocalStorage()?.removeItem(key);
   } catch {
@@ -111,6 +121,56 @@ export function setStorageItem<T>(key: StorageKey, value: T): void {
 /** Removes a key from storage and the memory fallback. Never throws. */
 export function removeStorageItem(key: StorageKey): void {
   removeRaw(key);
+}
+
+/** Minimal Storage-like surface backed by the safe helpers below. */
+export type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+
+/**
+ * Raw-string helpers for call sites that own their key/value format
+ * (legacy keys, plain strings, JSON they parse themselves). Keys and
+ * values are preserved exactly, so data stored before this migration
+ * still loads. Reads never throw; writes fall back to memory on
+ * quota/private-browsing errors instead of crashing the screen.
+ */
+export function getRawStorageItem(key: string): string | null {
+  return readRaw(key);
+}
+
+export function setRawStorageItem(key: string, value: string): void {
+  writeRaw(key, value);
+}
+
+export function removeRawStorageItem(key: string): void {
+  removeRaw(key);
+}
+
+/**
+ * Parses a JSON value stored under any key. Returns `fallback` when the
+ * key is missing or the stored value is corrupt, so a bad value cannot
+ * crash a screen.
+ */
+export function getJsonStorageItem<T>(key: string, fallback: T): T {
+  const raw = readRaw(key);
+  if (raw === null) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Storage-like adapter over the safe helpers, for APIs that accept a
+ * Storage object (promotions, invoice templates). Writes still land in
+ * real localStorage under the same keys.
+ */
+export function getBrowserStorage(): StorageLike {
+  return {
+    getItem: getRawStorageItem,
+    setItem: setRawStorageItem,
+    removeItem: removeRawStorageItem,
+  };
 }
 
 /**

@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { formatUsdc } from "@/lib/format";
 import { truncateAddress } from "@/lib/stellar";
+import { themeColors } from "@/lib/themeTokens";
 
 interface TopUpDialogProps {
     address: string;
@@ -102,8 +103,8 @@ export function TopUpDialog({
                         <QRCode
                             value={address}
                             size={192}
-                            bgColor="#ffffff"
-                            fgColor="#000000"
+                            bgColor={themeColors.qrBackground}
+                            fgColor={themeColors.qrForeground}
                             level="M"
                             data-testid="top-up-qr-code"
                         />

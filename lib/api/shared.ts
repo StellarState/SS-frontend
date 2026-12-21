@@ -144,19 +144,7 @@ export async function readJson(res: Response): Promise<unknown> {
   }
 }
 
-export function asRecord(payload: unknown): Record<string, unknown> {
-  if (typeof payload !== "object" || payload === null) return {};
-  return payload as Record<string, unknown>;
-}
-
-export function stringFrom(value: unknown, fallback = ""): string {
-  return typeof value === "string" ? value : fallback;
-}
-
-export function numberFrom(value: unknown, fallback = 0): number {
-  const parsed = typeof value === "number" ? value : Number(value);
-  return Number.isFinite(parsed) ? parsed : fallback;
-}
+export { asRecord, numberFrom, stringFrom } from "@/lib/unknown";
 
 export interface ApiRequestOptions {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";

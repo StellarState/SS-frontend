@@ -29,6 +29,8 @@ import {
   generateStatementsCsv,
   type DistributionStatement,
 } from "@/lib/distributionStatements";
+import { DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 interface DistributionStatementsTabProps {
   keyId: string;
@@ -147,13 +149,13 @@ export function DistributionStatementsTab({
                 <TableRow key={stmt.statementId} data-testid={`statement-row-${stmt.statementId}`}>
                   <TableCell className="font-medium">
                     <div>{stmt.period.quarterLabel}</div>
-                    <span className="font-mono text-[11px] text-muted-foreground">
+                    <span className="font-mono text-xs text-muted-foreground">
                       {stmt.statementId}
                     </span>
                   </TableCell>
                   <TableCell>
                     <div className="font-semibold">{stmt.snapshotSharePercent.toFixed(2)}%</div>
-                    <div className="text-[11px] text-muted-foreground">
+                    <div className="text-xs text-muted-foreground">
                       {stmt.heldKeys} of {stmt.snapshotTotalSupply} keys
                     </div>
                   </TableCell>
@@ -213,13 +215,14 @@ export function DistributionStatementsTab({
       </Card>
 
       {/* Statement Detail Breakdown Modal */}
-      {selectedStatement && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          data-testid="statement-detail-modal"
-        >
+      <ModalDialog
+        open={selectedStatement !== null}
+        onOpenChange={(next) => {
+          if (!next) setSelectedStatement(null);
+        }}
+        data-testid="statement-detail-modal"
+      >
+        {selectedStatement && (
           <Card className="w-full max-w-lg">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
@@ -238,9 +241,9 @@ export function DistributionStatementsTab({
                       </Badge>
                     )}
                   </div>
-                  <h2 className="text-xl font-semibold">
+                  <DialogTitle className="text-xl font-semibold">
                     {selectedStatement.period.quarterLabel}
-                  </h2>
+                  </DialogTitle>
                   <p className="font-mono text-xs text-muted-foreground">
                     ID: {selectedStatement.statementId}
                   </p>
@@ -326,8 +329,8 @@ export function DistributionStatementsTab({
               </div>
             </CardContent>
           </Card>
-        </div>
-      )}
+        )}
+      </ModalDialog>
     </div>
   );
 }

@@ -1,10 +1,13 @@
-"use client";
 
 import { DividendClaimPage } from "@/components/dashboard/DividendClaimPage";
-import { usePageTitle } from "@/hooks/usePageTitle";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Dividend Claims — StellarSettle",
+};
 
 export default function InvestorDividendsPage() {
-  usePageTitle("Dividend Claims");
 
   return (
     <main className="container mx-auto px-4 py-8">

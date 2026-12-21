@@ -18,6 +18,8 @@ import {
 } from "@/components/ui/select";
 import { X } from "lucide-react";
 import { DataTable } from "@/components/ui/data-table";
+import { ModalSheet } from "@/components/ui/modal-dialog";
+import { SheetTitle } from "@/components/ui/sheet";
 
 const ACTION_TYPE_FILTERS = [
   { value: "all", label: "All actions" },
@@ -151,17 +153,19 @@ export function AuditLogViewer() {
         </div>
       )}
 
-      {selectedEntry && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-background/80 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          data-testid="audit-log-detail-drawer"
-        >
+      <ModalSheet
+        open={selectedEntry !== null}
+        onOpenChange={(next) => {
+          if (!next) setSelectedEntry(null);
+        }}
+        className="w-full max-w-md overflow-y-auto p-0 sm:max-w-md"
+        data-testid="audit-log-detail-drawer"
+      >
+        {selectedEntry && (
           <Card className="h-full w-full max-w-md overflow-y-auto rounded-none">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
-                <h3 className="text-lg font-semibold">Audit Entry</h3>
+                <SheetTitle className="text-lg font-semibold">Audit Entry</SheetTitle>
                 <Button
                   type="button"
                   variant="ghost"
@@ -179,8 +183,8 @@ export function AuditLogViewer() {
               </pre>
             </CardContent>
           </Card>
-        </div>
-      )}
+        )}
+      </ModalSheet>
     </div>
   );
 }

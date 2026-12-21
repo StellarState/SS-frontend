@@ -2,9 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchInvoiceRiskStatus } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const invoiceRiskStatusQueryKey = (invoiceId: string) =>
-  ["invoice", invoiceId, "risk-status"] as const;
+  queryKeys.invoice.riskStatus(invoiceId);
 
 export function useInvoiceRiskStatus(invoiceId: string, enabled = true) {
   return useQuery({

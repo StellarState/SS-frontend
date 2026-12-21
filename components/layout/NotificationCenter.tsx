@@ -89,7 +89,7 @@ function NotificationRow({
             >
               {getNotificationTitle(notification)}
             </span>
-            <span className="rounded-full border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">
+            <span className="rounded-full border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
               {label}
             </span>
           </span>
@@ -99,7 +99,7 @@ function NotificationRow({
             </span>
           )}
           {timestamp && (
-            <span className="mt-1 block text-[11px] text-muted-foreground">
+            <span className="mt-1 block text-xs text-muted-foreground">
               {timestamp}
             </span>
           )}
@@ -189,6 +189,8 @@ export function NotificationCenter() {
         <NotificationBellBadge unreadCount={unreadCount > 0 ? unreadCount : null} />
       </Button>
 
+      {/* Anchored, non-modal popover panel (#844): it is positioned against
+          the bell and does not trap focus, so it is not a Dialog. */}
       {open && (
         <div
           role="dialog"
@@ -205,7 +207,7 @@ export function NotificationCenter() {
                 disabled={unreadCount === 0 || markAllRead.isPending}
                 onClick={() => markAllRead.mutate()}
                 title="Mark all as read"
-                className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-[11px] text-muted-foreground hover:bg-muted disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-muted disabled:opacity-40"
               >
                 <CheckCheck className="h-3.5 w-3.5" />
                 Mark all read

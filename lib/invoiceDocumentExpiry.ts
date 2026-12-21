@@ -1,3 +1,4 @@
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 /**
  * Invoice Document Renewal and Expiry Alerts (#658)
  *
@@ -248,7 +249,7 @@ const STORAGE_PREFIX = "ss_doc_expiry_";
 export function loadDocumentMetadata(invoiceId: string, documentUrl: string): DocumentExpiryMetadata | null {
   try {
     if (typeof window === "undefined") return null;
-    const raw = localStorage.getItem(`${STORAGE_PREFIX}${invoiceId}_${encodeURIComponent(documentUrl)}`);
+    const raw = getRawStorageItem(`${STORAGE_PREFIX}${invoiceId}_${encodeURIComponent(documentUrl)}`);
     return raw ? (JSON.parse(raw) as DocumentExpiryMetadata) : null;
   } catch {
     return null;
@@ -258,7 +259,7 @@ export function loadDocumentMetadata(invoiceId: string, documentUrl: string): Do
 export function saveDocumentMetadata(meta: DocumentExpiryMetadata): void {
   try {
     if (typeof window === "undefined") return;
-    localStorage.setItem(
+    setRawStorageItem(
       `${STORAGE_PREFIX}${meta.invoiceId}_${encodeURIComponent(meta.documentUrl)}`,
       JSON.stringify(meta),
     );

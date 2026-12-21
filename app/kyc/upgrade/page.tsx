@@ -1,4 +1,3 @@
-"use client";
 
 import { KycTierUpgrade } from "@/components/investor/KycTierUpgrade";
 

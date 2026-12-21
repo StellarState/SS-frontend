@@ -60,7 +60,7 @@ export function AcceptedAgreementsSection() {
             </span>
           </div>
           <span
-            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider ${
+            className={`px-2 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider ${
               hasAcceptedCurrentVersion
                 ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
                 : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
@@ -96,12 +96,12 @@ export function AcceptedAgreementsSection() {
                       Terms Version {agreement.version}
                     </span>
                     {agreement.version === currentVersion && (
-                      <span className="px-1.5 py-0.2 rounded bg-primary/10 text-primary text-[10px] font-semibold">
+                      <span className="px-1.5 py-0.2 rounded bg-primary/10 text-primary text-xs font-semibold">
                         CURRENT
                       </span>
                     )}
                   </div>
-                  <p className="text-muted-foreground font-mono text-[11px]">
+                  <p className="text-muted-foreground font-mono text-xs">
                     Confirmation: {agreement.confirmationId}
                   </p>
                   <p className="text-muted-foreground">

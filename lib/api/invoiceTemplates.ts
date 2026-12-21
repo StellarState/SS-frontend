@@ -1,6 +1,7 @@
 /** Invoice template storage with a localStorage fallback (#609). */
 
 import { apiClient, isCancelledError } from "./shared";
+import { getBrowserStorage, type StorageLike } from "@/lib/storage";
 import {
   readTemplates,
   TEMPLATE_STORAGE_KEY,
@@ -8,20 +9,16 @@ import {
   type InvoiceTemplate,
 } from "@/lib/invoiceTemplates";
 
-function browserStorage(): Storage | null {
+function browserStorage(): StorageLike | null {
   if (typeof window === "undefined") return null;
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
+  return getBrowserStorage();
 }
 
-function localTemplates(storage: Storage | null): InvoiceTemplate[] {
+function localTemplates(storage: StorageLike | null): InvoiceTemplate[] {
   return storage ? readTemplates(storage) : [];
 }
 
-function hasLocalState(storage: Storage | null): boolean {
+function hasLocalState(storage: StorageLike | null): boolean {
   if (!storage) return false;
   try {
     return storage.getItem(TEMPLATE_STORAGE_KEY) !== null;

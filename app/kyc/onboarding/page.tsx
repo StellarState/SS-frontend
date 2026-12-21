@@ -1,4 +1,3 @@
-"use client";
 
 import { KycOnboardingForm } from "@/components/dashboard/KycOnboardingForm";
 

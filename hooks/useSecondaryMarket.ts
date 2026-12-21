@@ -18,14 +18,15 @@ import {
   type ResaleListing,
   type ResaleListingFilters as ApiFilters,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 /** How often the grid re-checks for listings that have sold out. */
 export const SECONDARY_MARKET_POLL_INTERVAL_MS = 30 * 1000;
 
-export const SECONDARY_LISTINGS_QUERY_KEY = ["secondary-market", "listings"] as const;
+export const SECONDARY_LISTINGS_QUERY_KEY = queryKeys.secondaryMarket.listings;
 
 export function secondaryListingsQueryKey(filters: ApiFilters) {
-  return [...SECONDARY_LISTINGS_QUERY_KEY, filters] as const;
+  return queryKeys.secondaryMarket.filteredListings(filters);
 }
 
 export function useSecondaryListings(

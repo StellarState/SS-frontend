@@ -4,13 +4,14 @@ import { useContext } from "react";
 import { QueryClient, QueryClientContext, useQuery } from "@tanstack/react-query";
 import { fetchPoolRateModel } from "@/lib/api";
 import type { PoolRateModel, PoolRateModelParams } from "@/lib/pools";
+import { queryKeys } from "@/lib/queryKeys";
 
 const fallbackQueryClient = new QueryClient({
   defaultOptions: { queries: { retry: false } },
 });
 
 export function poolRateModelQueryKey(poolId: string) {
-  return ["pool-rate-model", poolId] as const;
+  return queryKeys.pools.rateModel(poolId);
 }
 
 /**

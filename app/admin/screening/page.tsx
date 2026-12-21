@@ -1,4 +1,3 @@
-"use client";
 
 import { AdminReviewToolPage } from "@/components/admin/AdminReviewToolPage";
 import { ScreeningReviewQueue } from "@/components/admin/ScreeningReviewQueue";

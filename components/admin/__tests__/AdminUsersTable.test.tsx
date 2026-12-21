@@ -1,10 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor, fireEvent } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { ReactElement } from "react";
+import { screen, waitFor, fireEvent } from "@testing-library/react";
 import { AdminUsersTable } from "../AdminUsersTable";
 import * as api from "@/lib/api";
 import { toast } from "sonner";
+import { makeUser, renderWithProviders } from "@/lib/testing";
 
 vi.mock("sonner", () => ({
   toast: { error: vi.fn(), success: vi.fn() },
@@ -18,29 +17,19 @@ vi.mock("@/hooks/usePageTitle", () => ({
   usePageTitle: vi.fn(),
 }));
 
-function renderWithClient(ui: ReactElement) {
-  const client = new QueryClient({
-    defaultOptions: {
-      queries: { retry: false },
-      mutations: { retry: false },
-    },
-  });
-  return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>);
-}
-
 const mockUsers: api.AdminUserRow[] = [
-  {
+  makeUser({
     wallet: "GWALLET1111111111111111111111111111111111111111111111",
     role: "seller",
     suspended: false,
     joined_at: "2026-08-20",
-  },
-  {
+  }),
+  makeUser({
     wallet: "GWALLET2222222222222222222222222222222222222222222222",
     role: "user",
     suspended: true,
     joined_at: "2026-08-22",
-  },
+  }),
 ];
 
 beforeEach(() => {
@@ -59,7 +48,7 @@ describe("AdminUsersTable", () => {
       next_cursor: null,
     });
 
-    renderWithClient(<AdminUsersTable />);
+    renderWithProviders(<AdminUsersTable />, { withAuth: false });
 
     expect(await screen.findByText("GWAL...1111")).toBeInTheDocument();
     expect(screen.getByText("GWAL...2222")).toBeInTheDocument();
@@ -79,7 +68,7 @@ describe("AdminUsersTable", () => {
       next_cursor: null,
     });
 
-    renderWithClient(<AdminUsersTable />);
+    renderWithProviders(<AdminUsersTable />, { withAuth: false });
 
     const suspendedRow = await screen.findByTestId(
       "user-row-GWALLET2222222222222222222222222222222222222222222222"
@@ -100,7 +89,7 @@ describe("AdminUsersTable", () => {
       next_cursor: null,
     });
 
-    renderWithClient(<AdminUsersTable />);
+    renderWithProviders(<AdminUsersTable />, { withAuth: false });
 
     fireEvent.change(screen.getByTestId("user-search-input"), {
       target: { value: "GWALLET1111" },
@@ -128,7 +117,7 @@ describe("AdminUsersTable", () => {
         next_cursor: null,
       });
 
-    renderWithClient(<AdminUsersTable />);
+    renderWithProviders(<AdminUsersTable />, { withAuth: false });
 
     // Open the role dropdown for the first user and pick a new role.
     fireEvent.click(
@@ -161,7 +150,7 @@ describe("AdminUsersTable", () => {
       next_cursor: null,
     });
 
-    renderWithClient(<AdminUsersTable />);
+    renderWithProviders(<AdminUsersTable />, { withAuth: false });
 
     fireEvent.click(
       await screen.findByTestId(
@@ -190,7 +179,7 @@ describe("AdminUsersTable", () => {
     });
     vi.spyOn(api, "updateAdminUserRole").mockRejectedValue(new Error("Update failed"));
 
-    renderWithClient(<AdminUsersTable />);
+    renderWithProviders(<AdminUsersTable />, { withAuth: false });
 
     fireEvent.click(
       await screen.findByRole("combobox", { name: "Role for GWAL...1111" })

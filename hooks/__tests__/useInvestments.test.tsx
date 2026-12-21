@@ -117,6 +117,63 @@ describe("useInvestMutation - Soroban transaction status tracking (issue #310)",
     options.action.onClick();
 
     await waitFor(() => expect(investInInvoice).toHaveBeenCalledTimes(2));
-    expect(investInInvoice).toHaveBeenLastCalledWith("inv-1", 100);
+    // Retry resubmits the same variables with the same idempotency key (#880).
+    const firstKey = investInInvoice.mock.calls[0][4].idempotencyKey;
+    expect(firstKey).toBeTruthy();
+    expect(investInInvoice).toHaveBeenLastCalledWith(
+      "inv-1",
+      100,
+      undefined,
+      undefined,
+      { idempotencyKey: firstKey },
+    );
+  });
+});
+
+describe("useInvestMutation - duplicate submissions (#880)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    getNetwork.mockResolvedValue("testnet");
+  });
+
+  it("sends one request on rapid repeated mutate calls", async () => {
+    let resolveInvest!: (v: unknown) => void;
+    investInInvoice.mockReturnValue(
+      new Promise((r) => { resolveInvest = r; }),
+    );
+
+    const { result } = renderHook(() => useInvestMutation(), { wrapper });
+    result.current.mutate({ invoiceId: "inv-1", amount: 100 });
+    result.current.mutate({ invoiceId: "inv-1", amount: 100 });
+    result.current.mutate({ invoiceId: "inv-1", amount: 100 });
+
+    await waitFor(() => expect(investInInvoice).toHaveBeenCalledTimes(1));
+    expect(result.current.isPending).toBe(true);
+
+    resolveInvest({ success: true, invested_amount: 100 });
+    await waitFor(() => expect(result.current.isPending).toBe(false));
+    expect(investInInvoice).toHaveBeenCalledTimes(1);
+  });
+
+  it("recovers after failure and reuses the key on retry, then rotates it after success", async () => {
+    investInInvoice
+      .mockRejectedValueOnce(new Error("Investment failed"))
+      .mockResolvedValue({ success: true, invested_amount: 100 });
+
+    const { result } = renderHook(() => useInvestMutation(), { wrapper });
+    result.current.mutate({ invoiceId: "inv-1", amount: 100 });
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.isPending).toBe(false);
+
+    result.current.mutate({ invoiceId: "inv-1", amount: 100 });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    result.current.mutate({ invoiceId: "inv-1", amount: 100 });
+    await waitFor(() => expect(investInInvoice).toHaveBeenCalledTimes(3));
+
+    const keys = investInInvoice.mock.calls.map((c) => c[4].idempotencyKey);
+    expect(keys[0]).toBeTruthy();
+    expect(keys[1]).toBe(keys[0]);
+    expect(keys[2]).not.toBe(keys[0]);
   });
 });

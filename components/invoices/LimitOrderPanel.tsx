@@ -246,25 +246,25 @@ function LimitOrderForm({ invoiceId, onPlaced }: OrderFormProps) {
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 pt-1">
             <div>
-              <span className="text-muted-foreground block text-[11px]">Matched Immediately</span>
+              <span className="text-muted-foreground block text-xs">Matched Immediately</span>
               <span className="font-semibold text-foreground text-sm" data-testid="preview-matched-fractions">
                 {matchPreview.matchedFractions} / {matchPreview.requestedFractions}
               </span>
             </div>
             <div>
-              <span className="text-muted-foreground block text-[11px]">Est. Execution Price</span>
+              <span className="text-muted-foreground block text-xs">Est. Execution Price</span>
               <span className="font-semibold text-foreground text-sm" data-testid="preview-price">
                 {formatAmount(matchPreview.avgMatchPrice)} XLM
               </span>
             </div>
             <div>
-              <span className="text-muted-foreground block text-[11px]">Protocol Fee (0.5%)</span>
+              <span className="text-muted-foreground block text-xs">Protocol Fee (0.5%)</span>
               <span className="font-semibold text-muted-foreground text-sm" data-testid="preview-fee">
                 {formatAmount(matchPreview.protocolFee)} XLM
               </span>
             </div>
             <div>
-              <span className="text-muted-foreground block text-[11px]">Effective Net Yield</span>
+              <span className="text-muted-foreground block text-xs">Effective Net Yield</span>
               <span className="font-bold text-emerald-600 dark:text-emerald-400 text-sm" data-testid="preview-yield">
                 {matchPreview.effectiveYieldPercent}%
               </span>
@@ -294,7 +294,7 @@ function LimitOrderForm({ invoiceId, onPlaced }: OrderFormProps) {
             <Lock className={`h-4 w-4 ${isSigned ? "text-emerald-600" : "text-muted-foreground"}`} />
             <div>
               <p className="font-medium">Binding On-Chain Order Authorization</p>
-              <p className="text-muted-foreground text-[11px]">
+              <p className="text-muted-foreground text-xs">
                 {isSigned
                   ? "Order cryptographically signed and authorized for execution."
                   : "Stellar protocol requires wallet authorization to lock escrowed funds."}
@@ -315,7 +315,7 @@ function LimitOrderForm({ invoiceId, onPlaced }: OrderFormProps) {
               Sign Order
             </Button>
           ) : (
-            <Badge variant="default" className="bg-emerald-600 hover:bg-emerald-600 gap-1 text-[11px]">
+            <Badge variant="default" className="bg-emerald-600 hover:bg-emerald-600 gap-1 text-xs">
               <Check className="h-3 w-3" /> Signed
             </Badge>
           )}
@@ -500,7 +500,7 @@ function ActiveOrdersList({ walletAddress }: ActiveOrdersListProps) {
                             ? "secondary"
                             : "outline"
                       }
-                      className="capitalize text-[11px]"
+                      className="capitalize text-xs"
                       data-testid={`order-status-${order.id}`}
                     >
                       {order.status === "filled" ? "Matched" : order.status}
@@ -513,7 +513,7 @@ function ActiveOrdersList({ walletAddress }: ActiveOrdersListProps) {
                     {order.audit_id && (
                       <>
                         <span>•</span>
-                        <span className="font-mono text-[11px]">Audit ID: {order.audit_id}</span>
+                        <span className="font-mono text-xs">Audit ID: {order.audit_id}</span>
                       </>
                     )}
                   </div>

@@ -120,7 +120,7 @@ export function CashFlowPage() {
                   <h3 className="mb-2 font-medium">{month.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</h3>
                   <div className="grid grid-cols-7 gap-px overflow-hidden rounded border bg-border">
                     {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((label) => (
-                      <div key={label} className="bg-muted/60 p-1 text-center text-[10px] text-muted-foreground">{label}</div>
+                      <div key={label} className="bg-muted/60 p-1 text-center text-xs text-muted-foreground">{label}</div>
                     ))}
                     {cells.map((day, index) => {
                       if (!day) return <div key={`blank-${index}`} className="min-h-20 bg-background" />;

@@ -10,6 +10,8 @@ import type { InvestmentPosition } from "@/lib/portfolio";
 import { useAuth } from "@/hooks/useAuth";
 import { useTransferCreatorKeyMutation } from "@/hooks/useCreatorKeys";
 import { useStellarWallet } from "@/hooks/useStellarWallet";
+import { DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 interface KeyTransferModalProps {
   position: InvestmentPosition;
@@ -110,12 +112,14 @@ export function KeyTransferModal({
         </Button>
       )}
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-        >
+      <ModalDialog
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) reset();
+          setOpen(next);
+        }}
+        preventClose={transferMutation.isPending}
+      >
           <Card className="w-full max-w-lg">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
@@ -123,7 +127,7 @@ export function KeyTransferModal({
                   <p className="text-sm font-medium text-muted-foreground">
                     Transfer Key
                   </p>
-                  <h2 className="text-xl font-semibold">{title}</h2>
+                  <DialogTitle className="text-xl font-semibold">{title}</DialogTitle>
                 </div>
                 <Button
                   type="button"
@@ -133,6 +137,7 @@ export function KeyTransferModal({
                     setOpen(false);
                     reset();
                   }}
+                  disabled={transferMutation.isPending}
                   aria-label="Close transfer modal"
                 >
                   <X className="h-4 w-4" />
@@ -205,8 +210,7 @@ export function KeyTransferModal({
               </div>
             </CardContent>
           </Card>
-        </div>
-      )}
+      </ModalDialog>
     </>
   );
 }

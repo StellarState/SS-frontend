@@ -1,12 +1,14 @@
-"use client";
 
-import { useParams } from "next/navigation";
 import { PaymentInstructions } from "@/components/payment/PaymentInstructions";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
-export default function PaymentInstructionsPage() {
-  usePageTitle("Payment instructions");
-  const params = useParams<{ token: string }>();
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Payment instructions — StellarSettle",
+};
+
+export default async function PaymentInstructionsPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const token = Array.isArray(params.token) ? params.token[0] : params.token;
 
   return (

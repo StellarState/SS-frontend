@@ -2,9 +2,10 @@
 
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchWalletActivity } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const walletActivityQueryKey = (address: string) =>
-  ["wallet-activity", address] as const;
+  queryKeys.wallet.activity(address);
 
 export function useWalletActivity(
   address?: string | null,

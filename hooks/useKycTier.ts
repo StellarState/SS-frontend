@@ -11,6 +11,7 @@ import {
   type KycTier,
   type KycTierUsage,
 } from "@/lib/kycTier";
+import { queryKeys } from "@/lib/queryKeys";
 
 /**
  * Reads the connected wallet's KYC tier and limits from the on-chain
@@ -18,7 +19,7 @@ import {
  * figures the profile UI renders (#475).
  */
 
-export const KYC_TIER_QUERY_KEY = ["kyc", "tier"] as const;
+export const KYC_TIER_QUERY_KEY = queryKeys.kyc.tierAll;
 
 export interface KycTierView {
   status: KycTierStatus | null;
@@ -40,7 +41,7 @@ export function useKycTier(options: { enabled?: boolean } = {}): KycTierView {
   const query = useQuery<KycTierStatus>({
     // Keyed by address: reconnecting a different wallet fetches that wallet's
     // tier rather than serving the previous address's cached status.
-    queryKey: [...KYC_TIER_QUERY_KEY, address],
+    queryKey: queryKeys.kyc.tier(address),
     queryFn: () => fetchKycTierStatus(address as string),
     enabled: enabled && isConnected && Boolean(address),
     staleTime: 30 * 1000,

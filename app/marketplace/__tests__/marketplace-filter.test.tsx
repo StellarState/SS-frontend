@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { screen, fireEvent } from "@testing-library/react";
 import React from "react";
 import MarketplacePage from "../page";
 import { useInfiniteQuery } from "@tanstack/react-query";
+import { makeInvoice, renderWithProviders } from "@/lib/testing";
 
 vi.mock("@tanstack/react-query", async () => {
   const actual = await vi.importActual("@tanstack/react-query");
@@ -21,34 +21,6 @@ vi.mock("next/navigation", () => ({
 }));
 
 const mockUseInfiniteQuery = vi.mocked(useInfiniteQuery);
-
-function createWrapper() {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  });
-  return function Wrapper({ children }: { children: React.ReactNode }) {
-    return (
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    );
-  };
-}
-
-function makeInvoice(overrides: any = {}) {
-  return {
-    id: "inv-1",
-    title: "Test Invoice",
-    seller: "seller",
-    amount: 10000,
-    raised: 5000,
-    investor_count: 3,
-    status: "open",
-    due_date: "2026-12-01T00:00:00.000Z",
-    yield_percentage: 15,
-    has_more: false,
-    next_cursor: null,
-    ...overrides,
-  };
-}
 
 const mockInvoices = [
   makeInvoice({ id: "1", title: "Open Low Yield", status: "open", yield_percentage: 5, due_date: "2026-05-01T00:00:00Z" }),
@@ -86,7 +58,7 @@ describe("Marketplace Filter Panel & URL Sync", () => {
   });
 
   it("Funding status filter correctly narrows results", () => {
-    render(<MarketplacePage />, { wrapper: createWrapper() });
+    renderWithProviders(<MarketplacePage />);
 
     const openCheckbox = screen.getByTestId("filter-status-open");
     fireEvent.click(openCheckbox);
@@ -97,7 +69,7 @@ describe("Marketplace Filter Panel & URL Sync", () => {
   });
 
   it("Minimum yield slider filters out invoices below the selected yield", () => {
-    render(<MarketplacePage />, { wrapper: createWrapper() });
+    renderWithProviders(<MarketplacePage />);
 
     const slider = screen.getByTestId("min-yield-slider");
     fireEvent.change(slider, { target: { value: "10" } });
@@ -108,7 +80,7 @@ describe("Marketplace Filter Panel & URL Sync", () => {
   });
 
   it("Due date range filters invoices correctly", () => {
-    render(<MarketplacePage />, { wrapper: createWrapper() });
+    renderWithProviders(<MarketplacePage />);
 
     const fromInput = screen.getByTestId("from-date-input");
     const toInput = screen.getByTestId("to-date-input");
@@ -122,7 +94,7 @@ describe("Marketplace Filter Panel & URL Sync", () => {
   });
 
   it("Active filters reflected in the URL query string", () => {
-    render(<MarketplacePage />, { wrapper: createWrapper() });
+    renderWithProviders(<MarketplacePage />);
 
     const slider = screen.getByTestId("min-yield-slider");
     fireEvent.change(slider, { target: { value: "15" } });
@@ -131,7 +103,7 @@ describe("Marketplace Filter Panel & URL Sync", () => {
   });
 
   it("Clearing all filters restores the full unfiltered list", () => {
-    render(<MarketplacePage />, { wrapper: createWrapper() });
+    renderWithProviders(<MarketplacePage />);
 
     const slider = screen.getByTestId("min-yield-slider");
     fireEvent.change(slider, { target: { value: "25" } });

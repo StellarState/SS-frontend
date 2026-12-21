@@ -7,10 +7,11 @@ import { API_BASE } from "@/lib/api/shared";
  * Fetches `/api/invoices/{id}/collateral` returning ratio and band.
  */
 import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/queryKeys";
 
 
 export const COLLATERAL_QUERY_KEY = (invoiceId: string) =>
-  ["collateral-health", invoiceId] as const;
+  queryKeys.invoice.collateralHealth(invoiceId);
 
 export interface CollateralHealth {
   required: number;

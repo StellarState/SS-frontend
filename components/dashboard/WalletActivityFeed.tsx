@@ -15,6 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/useAuth";
 import { useWalletActivity } from "@/hooks/useWalletActivity";
 import type { WalletActivityEvent, WalletActivityType } from "@/lib/api";
+import { QueryState, QueryStateEmpty } from "@/components/common/QueryState";
 
 interface ActivityTypeStyle {
   icon: LucideIcon;
@@ -95,8 +96,8 @@ export function WalletActivityFeed({ address }: WalletActivityFeedProps) {
   const { address: authAddress, jwt } = useAuth();
   const walletAddress = address ?? authAddress;
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-    useWalletActivity(walletAddress, jwt);
+  const query = useWalletActivity(walletAddress, jwt);
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = query;
 
   const events = useMemo(
     () => data?.pages.flatMap((page) => page.events) ?? [],
@@ -132,7 +133,9 @@ export function WalletActivityFeed({ address }: WalletActivityFeedProps) {
     [observer]
   );
 
-  if (isLoading) {
+  // #858: shared loading / empty / error handling; a failed request offers a
+  // retry instead of falling through to "No activity yet".
+  if (query.isLoading || (query.isError && data === undefined) || events.length === 0) {
     return (
       <div className="space-y-2" data-testid="wallet-activity-loading">
         {Array.from({ length: 5 }).map((_, i) => (
@@ -152,6 +155,31 @@ export function WalletActivityFeed({ address }: WalletActivityFeedProps) {
           No activity yet
         </CardContent>
       </Card>
+      <QueryState
+        query={query}
+        isEmpty={() => events.length === 0}
+        loading={
+          <div className="space-y-2" data-testid="wallet-activity-loading" aria-busy="true">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Skeleton key={`placeholder-${i}`} className="h-16 w-full" />
+            ))}
+          </div>
+        }
+        errorTitle="Couldn't load your wallet activity"
+        empty={
+          <Card>
+            <CardContent className="py-6" data-testid="wallet-activity-empty">
+              <QueryStateEmpty
+                title="No activity yet"
+                description="Investments, payouts and transfers from this wallet will show up here."
+                className="border-0"
+              />
+            </CardContent>
+          </Card>
+        }
+      >
+        {() => null}
+      </QueryState>
     );
   }
 

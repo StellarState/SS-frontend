@@ -9,8 +9,9 @@ import {
   type NotificationEventType,
   type NotificationPreference,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const NOTIFICATION_PREFERENCES_QUERY_KEY = ["notification-preferences"] as const;
+export const NOTIFICATION_PREFERENCES_QUERY_KEY = queryKeys.account.notificationPreferences;
 
 /**
  * Notification event types grouped by who they concern (issue #322).

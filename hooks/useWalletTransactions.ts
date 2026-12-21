@@ -2,11 +2,12 @@
 
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchWalletTransactions, type PlatformTransactionType } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const walletTransactionsQueryKey = (
   address: string,
   type: PlatformTransactionType | null
-) => ["wallet-transactions", address, type ?? "all"] as const;
+) => queryKeys.wallet.transactions(address, type);
 
 /** Cursor-paginated platform transactions for a wallet (#294). */
 export function useWalletTransactions(

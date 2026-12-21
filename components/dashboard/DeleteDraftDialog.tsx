@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 interface DeleteDraftDialogProps {
   /** Title of the draft awaiting confirmation. */
@@ -31,48 +33,33 @@ export function DeleteDraftDialog({
 }: DeleteDraftDialogProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (open) cancelRef.current?.focus();
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !isDeleting) onCancel();
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, isDeleting, onCancel]);
-
-  if (!open) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      onClick={() => !isDeleting && onCancel()}
-      data-testid="delete-draft-backdrop"
+    <ModalDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onCancel();
+      }}
+      preventClose={isDeleting}
+      role="alertdialog"
+      className="sm:max-w-md"
+      onOpenAutoFocus={(event) => {
+        // Destructive action is never the default: focus Cancel on open.
+        event.preventDefault();
+        cancelRef.current?.focus();
+      }}
     >
-      <Card
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="delete-draft-title"
-        aria-describedby="delete-draft-description"
-        className="w-full max-w-md"
-        onClick={(event) => event.stopPropagation()}
-      >
+      <Card className="w-full max-w-md">
         <CardHeader>
-          <h2 id="delete-draft-title" className="text-lg font-semibold">
+          <DialogTitle className="text-lg font-semibold">
             Delete this draft?
-          </h2>
+          </DialogTitle>
         </CardHeader>
 
         <CardContent className="space-y-4">
-          <p id="delete-draft-description" className="text-sm text-muted-foreground">
+          <DialogDescription className="text-sm text-muted-foreground">
             &ldquo;{invoiceTitle}&rdquo; will be permanently deleted. This cannot be
             undone.
-          </p>
+          </DialogDescription>
 
           {errorMessage && (
             <p className="text-sm text-red-600" role="alert">
@@ -101,6 +88,6 @@ export function DeleteDraftDialog({
           </div>
         </CardContent>
       </Card>
-    </div>
+    </ModalDialog>
   );
 }

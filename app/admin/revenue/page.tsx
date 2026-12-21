@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Download, Calendar } from "lucide-react";
 import { Money } from "@/components/currency";
+import { buildRevenueCsv } from "@/lib/revenueExport";
 
 function RevenueDashboard() {
   const [dateRange, setDateRange] = useState({
@@ -28,28 +29,7 @@ function RevenueDashboard() {
   const handleExportCSV = () => {
     if (!data) return;
 
-    const rows = [
-      ["Revenue Dashboard Export", dateRange.startDate.toISOString().split("T")[0]],
-      [],
-      ["Metric", "Value"],
-      ["Total Revenue", data.totalRevenue],
-      ["Take Rate", `${data.takeRate.toFixed(2)}%`],
-      ["Average Invoice Fee", data.avgInvoiceFee],
-      ["Invoice Count", data.invoiceCount],
-      ["Volume Count", data.volumeCount],
-      ["Change vs Previous Period", `${data.changePercentage.toFixed(2)}%`],
-      [],
-      ["Fee Type", "Amount", "Percentage"],
-      ...data.feesByType.map((f) => [f.type, f.amount, `${f.percentage.toFixed(2)}%`]),
-      [],
-      ["Top Issuers", "Fees Generated"],
-      ...data.topIssuers.map((i) => [i.name, i.fees]),
-      [],
-      ["Top Investors", "Fees Generated"],
-      ...data.topInvestors.map((i) => [i.name, i.fees]),
-    ];
-
-    const csv = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
+    const csv = buildRevenueCsv(data, dateRange.startDate);
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

@@ -22,6 +22,7 @@ import {
   pushSavingsGoal,
 } from "@/lib/api/savingsGoals";
 import { mergeByUpdatedAt, pendingPushes } from "@/lib/accountSync";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 
 /**
  * Investor savings goals (#662, #830).
@@ -54,7 +55,7 @@ export interface RecordAllocationInput {
 function readList<T extends { id: string; updatedAt?: string }>(key: string): T[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = localStorage.getItem(key);
+    const raw = getRawStorageItem(key);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     return Array.isArray(parsed) ? (parsed as T[]) : [];
@@ -66,8 +67,8 @@ function readList<T extends { id: string; updatedAt?: string }>(key: string): T[
 function writeState(state: SavingsGoalsState): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(GOALS_STORAGE_KEY, JSON.stringify(state.goals));
-    localStorage.setItem(
+    setRawStorageItem(GOALS_STORAGE_KEY, JSON.stringify(state.goals));
+    setRawStorageItem(
       ALLOCATIONS_STORAGE_KEY,
       JSON.stringify(state.allocations),
     );
@@ -78,7 +79,7 @@ function writeState(state: SavingsGoalsState): void {
 
 function readDeleted(key: string): string[] {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = getRawStorageItem(key);
     return raw ? (JSON.parse(raw) as string[]) : [];
   } catch {
     return [];
@@ -87,7 +88,7 @@ function readDeleted(key: string): string[] {
 
 function writeDeleted(key: string, ids: string[]): void {
   try {
-    localStorage.setItem(key, JSON.stringify(ids));
+    setRawStorageItem(key, JSON.stringify(ids));
   } catch {
     // Best effort.
   }

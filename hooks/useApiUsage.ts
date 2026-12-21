@@ -1,5 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/queryKeys";
 
 export interface ApiUsageDay {
   date: string;
@@ -8,14 +9,21 @@ export interface ApiUsageDay {
   rateLimitHits: number;
 }
 
+export interface ApiUsageTopEndpoint {
+  endpoint: string;
+  count: number;
+}
+
 export interface ApiUsageResponse {
   days: ApiUsageDay[];
   quotaUsed: number;
   quotaLimit: number;
+  /** Busiest endpoints in the window; absent on older responses. */
+  topEndpoints?: ApiUsageTopEndpoint[];
 }
 
 export const apiUsageQueryKey = (keyId: string, from: string, to: string) =>
-  ["api-usage", keyId, from, to] as const;
+  queryKeys.creatorKeys.apiUsage(keyId, from, to);
 
 async function fetchApiUsage(
   keyId: string,

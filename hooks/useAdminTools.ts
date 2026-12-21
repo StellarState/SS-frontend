@@ -23,12 +23,13 @@ import {
   type SuspiciousReviewStatus,
   type SuspiciousSignalType,
 } from "@/lib/api/adminTools";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function useRiskWeights() {
   const { address, jwt } = useAuth();
   const token = jwt ?? "";
   const queryClient = useQueryClient();
-  const queryKey = ["admin", "risk-weights", address] as const;
+  const queryKey = queryKeys.admin.riskWeights(address);
 
   const query = useQuery({
     queryKey,
@@ -63,7 +64,7 @@ export function useDiscountRates() {
   const { address, jwt } = useAuth();
   const token = jwt ?? "";
   const queryClient = useQueryClient();
-  const queryKey = ["admin", "discount-rates", address] as const;
+  const queryKey = queryKeys.admin.discountRates(address);
 
   const query = useQuery({
     queryKey,
@@ -91,7 +92,7 @@ export function useDiscountRates() {
 export function usePayoutAttempts(filters: { status: "failed" | "pending" }) {
   const { jwt } = useAuth();
   return useInfiniteQuery({
-    queryKey: ["admin", "payout-attempts", filters.status],
+    queryKey: queryKeys.admin.payoutAttempts(filters.status),
     queryFn: ({ pageParam }) => fetchPayoutAttempts({ ...filters, cursor: pageParam as string | undefined }, jwt ?? ""),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (lastPage) => lastPage.has_more ? lastPage.next_cursor ?? undefined : undefined,
@@ -103,7 +104,7 @@ export function usePayoutAttempts(filters: { status: "failed" | "pending" }) {
 export function useUnmatchedPayments() {
   const { jwt } = useAuth();
   const queryClient = useQueryClient();
-  const queryKey = ["admin", "unmatched-payments"] as const;
+  const queryKey = queryKeys.admin.unmatchedPayments;
   const query = useInfiniteQuery({
     queryKey,
     queryFn: ({ pageParam }) => fetchUnmatchedPayments(pageParam as string | undefined, jwt ?? ""),
@@ -118,7 +119,7 @@ export function useUnmatchedPayments() {
     onSuccess: () => {
       toast.success("Payment matched to invoice");
       queryClient.invalidateQueries({ queryKey });
-      queryClient.invalidateQueries({ queryKey: ["admin", "payout-attempts"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.admin.payoutAttemptsAll });
     },
     onError: (error: Error) => toast.error(error.message || "Could not match payment"),
   });
@@ -140,7 +141,7 @@ export function useRetryPayoutAttempt() {
     mutationFn: (attemptId: string) => retryPayoutAttempt(attemptId, jwt ?? ""),
     onSuccess: () => {
       toast.success("Payout retry submitted");
-      queryClient.invalidateQueries({ queryKey: ["admin", "payout-attempts"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.admin.payoutAttemptsAll });
     },
     onError: (error: Error) => toast.error(error.message || "Could not retry payout"),
   });
@@ -152,7 +153,7 @@ export function useSuspiciousInvoices(filters: {
 }) {
   const { jwt } = useAuth();
   return useInfiniteQuery({
-    queryKey: ["admin", "suspicious-invoices", filters.signal_type ?? "all", filters.status ?? "all"],
+    queryKey: queryKeys.admin.suspiciousInvoices(filters.signal_type ?? "all", filters.status ?? "all"),
     queryFn: ({ pageParam }) => fetchSuspiciousInvoices({ ...filters, cursor: pageParam as string | undefined }, jwt ?? ""),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (lastPage) => lastPage.has_more ? lastPage.next_cursor ?? undefined : undefined,
@@ -172,7 +173,7 @@ export function useReviewSuspiciousInvoice(filters: {
       reviewSuspiciousInvoice(id, action, note, jwt ?? ""),
     onSuccess: (result) => {
       toast.success(result.issuer_notified ? "Review action saved and issuer notified" : "Review action saved");
-      queryClient.invalidateQueries({ queryKey: ["admin", "suspicious-invoices"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.admin.suspiciousInvoicesAll });
     },
     onError: (error: Error) => toast.error(error.message || "Could not save review action"),
   });

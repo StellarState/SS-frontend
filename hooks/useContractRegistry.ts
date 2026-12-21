@@ -8,6 +8,7 @@ import {
   type TrustConfig,
   type TrustContract,
 } from "@/lib/trust";
+import { queryKeys } from "@/lib/queryKeys";
 
 export interface ContractRegistryResult {
   contracts: TrustContract[];
@@ -25,7 +26,7 @@ export interface ContractRegistryResult {
  */
 export function useContractRegistry(): ContractRegistryResult {
   const query = useQuery<TrustConfig, Error>({
-    queryKey: ["public-trust-config"],
+    queryKey: queryKeys.platform.trustConfig,
     queryFn: ({ signal }) => fetchTrustConfig(signal),
     staleTime: 5 * 60 * 1000,
     retry: 1,

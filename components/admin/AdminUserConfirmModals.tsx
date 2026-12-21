@@ -7,6 +7,8 @@ import {
   KYC_STATUS_LABELS,
   shortenWallet,
 } from "@/components/admin/AdminUserBadges";
+import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 export type DecisionKind = "approve" | "reject" | "flag" | "unflag";
 
@@ -75,28 +77,26 @@ export function AdminUserConfirmModals({
 
   return (
     <>
-      {roleChange && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
-          data-testid="role-confirm-backdrop"
-          onClick={onRoleCancel}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Confirm role change"
-            data-testid="role-confirm-modal"
-            className="mx-4 w-full max-w-sm rounded-lg border border-border bg-background p-6 shadow-xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <h3 className="mb-2 text-lg font-bold">Change user role</h3>
-            <p className="mb-4 text-sm text-muted-foreground">
+      <ModalDialog
+        open={roleChange !== null}
+        onOpenChange={(next) => {
+          if (!next) onRoleCancel();
+        }}
+        preventClose={rolePending}
+        aria-label="Confirm role change"
+        data-testid="role-confirm-modal"
+        className="sm:max-w-sm"
+      >
+        {roleChange && (
+          <div className="w-full max-w-sm rounded-lg border border-border bg-background p-6 shadow-xl">
+            <DialogTitle className="mb-2 text-lg font-bold">Change user role</DialogTitle>
+            <DialogDescription className="mb-4 text-sm text-muted-foreground">
               Set the role of{" "}
               <span className="font-mono">{shortenWallet(roleChange.user.wallet)}</span> to{" "}
               <span className="font-semibold">{roleChange.role}</span>?
-            </p>
+            </DialogDescription>
             <div className="flex justify-end gap-2">
-              <Button variant="ghost" size="sm" onClick={onRoleCancel}>
+              <Button variant="ghost" size="sm" onClick={onRoleCancel} disabled={rolePending}>
                 Cancel
               </Button>
               <Button
@@ -109,35 +109,35 @@ export function AdminUserConfirmModals({
               </Button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalDialog>
 
-      {suspendTarget && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
-          data-testid="suspend-confirm-backdrop"
-          onClick={onSuspendCancel}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={suspendTarget.suspended ? "Confirm unsuspend" : "Confirm suspend"}
-            data-testid="suspend-confirm-modal"
-            className="mx-4 w-full max-w-sm rounded-lg border border-border bg-background p-6 shadow-xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <h3 className="mb-2 text-lg font-bold">
+      <ModalDialog
+        open={suspendTarget !== null}
+        onOpenChange={(next) => {
+          if (!next) onSuspendCancel();
+        }}
+        preventClose={suspendPending}
+        aria-label={
+          suspendTarget?.suspended ? "Confirm unsuspend" : "Confirm suspend"
+        }
+        data-testid="suspend-confirm-modal"
+        className="sm:max-w-sm"
+      >
+        {suspendTarget && (
+          <div className="w-full max-w-sm rounded-lg border border-border bg-background p-6 shadow-xl">
+            <DialogTitle className="mb-2 text-lg font-bold">
               {suspendTarget.suspended ? "Unsuspend user" : "Suspend user"}
-            </h3>
-            <p className="mb-4 text-sm text-muted-foreground">
+            </DialogTitle>
+            <DialogDescription className="mb-4 text-sm text-muted-foreground">
               {suspendTarget.suspended ? "Restore access for" : "Suspend"}{" "}
               <span className="font-mono">{shortenWallet(suspendTarget.wallet)}</span>?
               {suspendTarget.suspended
                 ? null
                 : " A suspended user cannot sign in or transact."}
-            </p>
+            </DialogDescription>
             <div className="flex justify-end gap-2">
-              <Button variant="ghost" size="sm" onClick={onSuspendCancel}>
+              <Button variant="ghost" size="sm" onClick={onSuspendCancel} disabled={suspendPending}>
                 Cancel
               </Button>
               <Button
@@ -155,25 +155,23 @@ export function AdminUserConfirmModals({
               </Button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalDialog>
 
-      {decision && decisionCopy && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-          data-testid="kyc-decision-backdrop"
-          onClick={onDecisionCancel}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={decisionCopy.title}
-            data-testid="kyc-decision-modal"
-            className="w-full max-w-md rounded-lg border border-border bg-background p-6 shadow-xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <h3 className="mb-2 text-lg font-bold">{decisionCopy.title}</h3>
-            <p className="mb-4 text-sm text-muted-foreground">
+      <ModalDialog
+        open={decision !== null && decisionCopy !== null}
+        onOpenChange={(next) => {
+          if (!next) onDecisionCancel();
+        }}
+        preventClose={decisionPending}
+        aria-label={decisionCopy?.title}
+        data-testid="kyc-decision-modal"
+        className="sm:max-w-md"
+      >
+        {decision && decisionCopy && (
+          <div className="w-full max-w-md rounded-lg border border-border bg-background p-6 shadow-xl">
+            <DialogTitle className="mb-2 text-lg font-bold">{decisionCopy.title}</DialogTitle>
+            <DialogDescription className="mb-4 text-sm text-muted-foreground">
               {decision.kind === "unflag" ? (
                 <>
                   Remove the review flag from{" "}
@@ -186,7 +184,7 @@ export function AdminUserConfirmModals({
                   {decision.user.email && ` (${decision.user.email})`}
                 </>
               )}
-            </p>
+            </DialogDescription>
 
             {(decision.kind === "approve" || decision.kind === "reject") && (
               <div className="mb-4 rounded-md bg-muted/50 p-3 text-xs text-muted-foreground">
@@ -250,8 +248,8 @@ export function AdminUserConfirmModals({
               </Button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalDialog>
     </>
   );
 }

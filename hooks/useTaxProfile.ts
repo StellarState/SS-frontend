@@ -7,7 +7,7 @@ import {
   saveTaxProfileToServer,
   type ServerTaxProfile,
 } from "@/lib/api/taxProfile";
-import { STORAGE_KEYS, removeStorageItem } from "@/lib/storage";
+import { STORAGE_KEYS, removeRawStorageItem, removeStorageItem } from "@/lib/storage";
 
 export type TaxFormType = "W-9" | "W-8BEN" | "W-8BEN-E" | "OTHER";
 export type TaxProfileStatus = "missing" | "pending" | "submitted" | "verified" | "rejected";
@@ -93,7 +93,7 @@ export function useTaxProfile() {
       // Migration: tax identifiers must not remain in browser storage.
       removeStorageItem(STORAGE_KEYS.taxProfile);
       try {
-        localStorage.removeItem(TAX_STORAGE_KEY);
+        removeRawStorageItem(TAX_STORAGE_KEY);
       } catch {
         // Storage unavailable; server remains source of truth.
       }
@@ -147,7 +147,7 @@ export function useTaxProfile() {
     removeStorageItem(STORAGE_KEYS.taxProfile);
     if (typeof window !== "undefined") {
       try {
-        localStorage.removeItem(TAX_STORAGE_KEY);
+        removeRawStorageItem(TAX_STORAGE_KEY);
       } catch {
         // ignore
       }

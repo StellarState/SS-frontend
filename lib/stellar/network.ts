@@ -1,3 +1,4 @@
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 /**
  * Active Stellar network for the app (#443).
  *
@@ -30,7 +31,7 @@ export function getDefaultNetwork(): Network {
 export function readStoredNetwork(): Network | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = window.localStorage.getItem(NETWORK_STORAGE_KEY);
+    const raw = getRawStorageItem(NETWORK_STORAGE_KEY);
     return isNetwork(raw) ? raw : null;
   } catch {
     return null;
@@ -44,7 +45,7 @@ export function getActiveNetwork(): Network {
 export function setActiveNetwork(network: Network): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(NETWORK_STORAGE_KEY, network);
+    setRawStorageItem(NETWORK_STORAGE_KEY, network);
   } catch {
     // Storage unavailable: the switch still applies to this page session.
   }

@@ -1,0 +1,15 @@
+{
+  "$comment": "Performance budgets (#879). Read by lighthouserc.js and scripts/lighthouse-report.mjs. See docs/PERFORMANCE.md before changing.",
+  "pages": ["/", "/marketplace", "/fees", "/status", "/about"],
+  "metrics": {
+    "categories:performance": { "min": 0.8, "label": "Performance score" },
+    "first-contentful-paint": { "max": 1800, "unit": "ms", "label": "FCP" },
+    "largest-contentful-paint": { "max": 2500, "unit": "ms", "label": "LCP" },
+    "total-blocking-time": { "max": 300, "unit": "ms", "label": "TBT" },
+    "cumulative-layout-shift": { "max": 0.1, "unit": "", "label": "CLS" }
+  },
+  "resources": {
+    "script": { "max": 500000, "label": "JS (transfer)" },
+    "total": { "max": 1500000, "label": "Total (transfer)" }
+  }
+}

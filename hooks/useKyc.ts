@@ -3,10 +3,11 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { submitBusinessKyc, fetchKycStatus, uploadDocument, type KycSubmission } from "@/lib/api";
 import { toast } from "sonner";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function useKycStatus() {
   return useQuery({
-    queryKey: ["kyc", "status"],
+    queryKey: queryKeys.kyc.statusAll,
     queryFn: fetchKycStatus,
   });
 }

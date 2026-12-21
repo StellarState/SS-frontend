@@ -221,7 +221,7 @@ export function ReserveTargetPlanner({
               <div className="flex-1">
                 <div className="flex items-center gap-2 font-semibold">
                   <span>{warning.message}</span>
-                  <Badge variant="outline" className="text-[10px] uppercase">
+                  <Badge variant="outline" className="text-xs uppercase">
                     {warning.threshold}-Day Alert
                   </Badge>
                 </div>
@@ -263,7 +263,7 @@ export function ReserveTargetPlanner({
               {summary.currentBalance.toLocaleString()} {currency}
             </div>
             <div className="mt-1 flex items-center gap-2">
-              <Label htmlFor="adjust-balance" className="text-[11px] text-muted-foreground">
+              <Label htmlFor="adjust-balance" className="text-xs text-muted-foreground">
                 Adjust:
               </Label>
               <Input
@@ -288,7 +288,7 @@ export function ReserveTargetPlanner({
             <div className="text-2xl font-bold">
               {summary.totalUpcomingObligations.toLocaleString()} {currency}
             </div>
-            <p className="text-[11px] text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               Target equals settlement total
             </p>
           </CardContent>
@@ -304,7 +304,7 @@ export function ReserveTargetPlanner({
             <div className="text-2xl font-bold text-primary">
               +{summary.totalScheduledContributions.toLocaleString()} {currency}
             </div>
-            <p className="text-[11px] text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               {contributions.length} scheduled transfer(s)
             </p>
           </CardContent>
@@ -328,7 +328,7 @@ export function ReserveTargetPlanner({
             </div>
             <Badge
               variant={summary.targetMet ? "default" : "destructive"}
-              className="mt-1 text-[10px]"
+              className="mt-1 text-xs"
             >
               {summary.targetMet ? "Fully Funded" : "Shortfall Active"}
             </Badge>
@@ -369,7 +369,7 @@ export function ReserveTargetPlanner({
                   <TableRow key={obl.id} data-testid={`obligation-row-${obl.id}`}>
                     <TableCell>
                       <div className="font-medium text-sm">{obl.invoiceTitle}</div>
-                      <span className="font-mono text-[11px] text-muted-foreground">
+                      <span className="font-mono text-xs text-muted-foreground">
                         {obl.invoiceId}
                       </span>
                     </TableCell>
@@ -380,7 +380,7 @@ export function ReserveTargetPlanner({
                       {obl.amount.toLocaleString()} {obl.currency}
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline" className="text-[10px] capitalize">
+                      <Badge variant="outline" className="text-xs capitalize">
                         {obl.status}
                       </Badge>
                     </TableCell>
@@ -501,12 +501,12 @@ export function ReserveTargetPlanner({
                       <div className="font-semibold text-sm flex items-center gap-2">
                         +{c.amount.toLocaleString()} {currency}
                         {c.isWhatIf && (
-                          <Badge variant="outline" className="text-[10px] uppercase" data-testid={`what-if-badge-${c.id}`}>
+                          <Badge variant="outline" className="text-xs uppercase" data-testid={`what-if-badge-${c.id}`}>
                             What-if
                           </Badge>
                         )}
                       </div>
-                      <div className="text-muted-foreground text-[11px]">
+                      <div className="text-muted-foreground text-xs">
                         Date: {c.date} | From: {c.sourceAccount} {c.description ? `(${c.description})` : ""}
                       </div>
                     </div>

@@ -14,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { cancelAccountDeletion, requestAccountDeletion, type DeletionBlockingReason } from "@/lib/api";
+import { cancelAccountDeletion, isAccountDeletionConflictError, requestAccountDeletion, type DeletionBlockingReason } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useDataExport } from "@/hooks/useDataExport";
 
@@ -113,8 +113,8 @@ function AccountDeletionCard({ token }: { token: string }) {
       setConfirmPhrase("");
       toast.success("Account deletion requested. You have 14 days to cancel.");
     },
-    onError: (err: any) => {
-      if (err.status === 409 && err.blocking_reasons) {
+    onError: (err) => {
+      if (isAccountDeletionConflictError(err)) {
         setBlockingReasons(err.blocking_reasons);
       } else {
         toast.error("Failed to request account deletion");

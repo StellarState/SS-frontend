@@ -3,12 +3,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchUsdcBalance, getUsdcAsset } from "@/lib/stellar/usdc";
 import type { Network } from "@/lib/stellar";
+import { queryKeys } from "@/lib/queryKeys";
 
 /** Auto-refresh cadence for the nav balance chip. */
 export const USDC_BALANCE_REFETCH_INTERVAL = 60 * 1000;
 
 export const usdcBalanceQueryKey = (address: string | null, network: Network | null) =>
-    ["usdc-balance", address, network] as const;
+    queryKeys.wallet.usdcBalance(address, network);
 
 export interface UseUsdcBalanceResult {
     balance: number | null;

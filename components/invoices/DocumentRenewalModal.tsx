@@ -131,7 +131,7 @@ export function DocumentRenewalModal({
                     <p className="text-muted-foreground">By: {item.actor}</p>
                     {item.notes && <p className="italic">{item.notes}</p>}
                     {item.previousDocumentUrl && (
-                      <p className="truncate text-[11px] text-muted-foreground">
+                      <p className="truncate text-xs text-muted-foreground">
                         Prev: {item.previousDocumentUrl}
                       </p>
                     )}

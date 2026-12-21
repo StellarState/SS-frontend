@@ -113,6 +113,7 @@ export function ClaimableSettlementCard({
           className="mt-3"
           onClick={() => onClaim(settlement.invoice_id)}
           disabled={isClaiming || feeBlocked || !eligibility.eligible}
+          aria-busy={isClaiming}
           data-testid="claim-btn"
         >
           {isClaiming ? "Claiming..." : "Claim Funds"}

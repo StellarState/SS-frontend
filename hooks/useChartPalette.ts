@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { getSeriesCue, type SeriesCue } from "@/lib/palette";
 import { PALETTES, PREFERENCES_STORAGE_KEY, parsePreferences, type Palette } from "@/lib/preferences";
+import { getRawStorageItem } from "@/lib/storage";
 
 /**
  * Non-color cues for chart series (#651). Reads the palette from the html
@@ -17,7 +18,7 @@ export function useChartPalette(count = 4): SeriesCue[] {
       const attribute = document.documentElement.getAttribute("data-palette");
       const next = PALETTES.includes(attribute as Palette)
         ? (attribute as Palette)
-        : parsePreferences(window.localStorage?.getItem(PREFERENCES_STORAGE_KEY)).palette;
+        : parsePreferences(getRawStorageItem(PREFERENCES_STORAGE_KEY)).palette;
       setPalette(next);
     };
     read();

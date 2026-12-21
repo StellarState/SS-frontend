@@ -7,12 +7,15 @@ import {
   claimDividendCycle,
   fetchInvestorDividends,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
+import { useSessionAccount } from "@/hooks/useSessionAccount";
 
-export const DIVIDENDS_QUERY_KEY = ["investor", "dividends"] as const;
+export const DIVIDENDS_QUERY_KEY = queryKeys.investor.dividendsAll;
 
 export function useInvestorDividends() {
+  const account = useSessionAccount();
   return useQuery({
-    queryKey: DIVIDENDS_QUERY_KEY,
+    queryKey: queryKeys.investor.dividends(account),
     queryFn: fetchInvestorDividends,
   });
 }

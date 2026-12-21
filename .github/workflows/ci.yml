@@ -29,6 +29,9 @@ jobs:
       - name: Run linter
         run: npm run lint
 
+      - name: Check design tokens (no hex colours, 12px minimum text)
+        run: npm run lint:design
+
       - name: Type check
         run: npx tsc --noEmit
 

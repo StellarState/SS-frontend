@@ -3,7 +3,7 @@
 Before opening a PR to `dev`, run these checks:
 
 ```bash
-# Lint
+# Lint (ESLint 9 flat config in eslint.config.mjs; `next lint` is deprecated)
 npm run lint
 
 # Type check

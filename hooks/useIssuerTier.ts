@@ -4,13 +4,14 @@ import { useContext } from "react";
 import { QueryClient, QueryClientContext, useQuery } from "@tanstack/react-query";
 import { fetchIssuerTier } from "@/lib/api";
 import type { IssuerTierStatus } from "@/lib/issuers";
+import { queryKeys } from "@/lib/queryKeys";
 
 const fallbackQueryClient = new QueryClient({
   defaultOptions: { queries: { retry: false } },
 });
 
 export function issuerTierQueryKey(address?: string | null) {
-  return ["issuer-tier", address ?? ""] as const;
+  return queryKeys.issuers.tier(address);
 }
 
 /**

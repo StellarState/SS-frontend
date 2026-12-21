@@ -9,9 +9,10 @@ import {
   type CreatePoolSubscriptionInput,
 } from "@/lib/api";
 import { useWallet } from "@/context/WalletContext";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function poolSubscriptionQueryKey(poolId: string, address: string | null) {
-  return ["pool-subscription", poolId, address] as const;
+  return queryKeys.investor.poolSubscription(poolId, address);
 }
 
 /**

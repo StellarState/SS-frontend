@@ -48,6 +48,7 @@ export function SettlementsTab() {
     : delegatedClaimMutation.isPending || delegatedBatchClaimMutation.isPending;
 
   const claimOne = (invoiceId: string) => {
+    if (isClaiming) return;
     if (queue === "investor") {
       claimMutation.mutate(invoiceId);
       return;
@@ -63,6 +64,7 @@ export function SettlementsTab() {
   };
 
   const claimBatch = () => {
+    if (isClaiming) return;
     const targetIds = selectedEligible.length > 0 ? selectedEligible : eligible.map((item) => item.invoice_id);
     if (queue === "investor") {
       batchClaimMutation.mutate(targetIds);
@@ -148,6 +150,7 @@ export function SettlementsTab() {
             <Button
               onClick={claimBatch}
               disabled={isClaiming}
+              aria-busy={isClaiming}
               data-testid="batch-claim-btn"
             >
               {isClaiming ? "Claiming..." : selectedEligible.length > 0 ? `Claim selected (${selectedEligible.length})` : "Claim all eligible"}

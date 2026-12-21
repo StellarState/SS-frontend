@@ -1,4 +1,3 @@
-"use client";
 
 import { CashFlowPage } from "@/components/investor/CashFlowPage";
 

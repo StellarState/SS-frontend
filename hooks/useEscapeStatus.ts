@@ -9,10 +9,11 @@ import {
   type EscapePosition,
 } from "@/lib/api";
 import { escapeErrorMessage, msUntil } from "@/lib/escape";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const ESCAPE_STATUS_QUERY_KEY = ["protocol-escape-status"] as const;
+export const ESCAPE_STATUS_QUERY_KEY = queryKeys.platform.escapeStatus;
 export const escapePositionsQueryKey = (wallet: string | null | undefined) =>
-  ["protocol-escape-positions", wallet ?? null] as const;
+  queryKeys.platform.escapePositions(wallet);
 
 /**
  * Pause start and escape availability (#592). Polled so the banner flips to

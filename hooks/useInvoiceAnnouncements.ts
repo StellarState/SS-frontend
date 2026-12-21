@@ -3,9 +3,10 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { fetchInvoiceAnnouncements } from "@/lib/api";
 import { fetchIpfsText } from "@/lib/ipfs";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const announcementsQueryKey = (invoiceId: string) =>
-  ["invoice", invoiceId, "announcements"] as const;
+  queryKeys.invoice.announcements(invoiceId);
 
 export function useInvoiceAnnouncements(invoiceId: string) {
   return useInfiniteQuery({
@@ -22,7 +23,7 @@ export function useInvoiceAnnouncements(invoiceId: string) {
 /** Loads the full announcement body, only once the entry is expanded. */
 export function useAnnouncementContent(contentHash: string, enabled: boolean) {
   return useQuery({
-    queryKey: ["announcement-content", contentHash],
+    queryKey: queryKeys.platform.announcementContent(contentHash),
     queryFn: () => fetchIpfsText(contentHash),
     enabled: enabled && Boolean(contentHash),
     staleTime: Infinity,

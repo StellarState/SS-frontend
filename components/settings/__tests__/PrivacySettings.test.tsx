@@ -7,7 +7,16 @@ import * as api from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 
 vi.mock("@/hooks/useAuth");
-vi.mock("@/lib/api");
+vi.mock("@/lib/api", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api")>();
+  return {
+    ...actual,
+    requestDataExport: vi.fn(),
+    pollDataExportStatus: vi.fn(),
+    requestAccountDeletion: vi.fn(),
+    cancelAccountDeletion: vi.fn(),
+  };
+});
 vi.mock("sonner", () => ({
   toast: {
     success: vi.fn(),

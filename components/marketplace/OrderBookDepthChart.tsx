@@ -23,9 +23,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useInvoiceOrderBook } from "@/hooks/useInvoiceOrderBook";
 import { useChartPalette } from "@/hooks/useChartPalette";
 import { buildDepthData, midPrice, type DepthPoint } from "@/lib/orderBook";
+import { themeColors } from "@/lib/themeTokens";
 
-const BID_COLOR = "#16a34a";
-const ASK_COLOR = "#dc2626";
+const BID_COLOR = themeColors.positive;
+const ASK_COLOR = themeColors.negative;
 
 function formatPrice(value: number): string {
   return value.toLocaleString(undefined, { maximumFractionDigits: 4 });
@@ -103,11 +104,11 @@ export function OrderBookDepthChart({ invoiceId }: { invoiceId: string }) {
                   type="number"
                   domain={["dataMin", "dataMax"]}
                   tickFormatter={formatPrice}
-                  tick={{ fontSize: 11 }}
+                  tick={{ fontSize: 12 }}
                   tickCount={5}
                   minTickGap={24}
                 />
-                <YAxis tick={{ fontSize: 11 }} width={44} allowDecimals={false} />
+                <YAxis tick={{ fontSize: 12 }} width={44} allowDecimals={false} />
                 <Tooltip content={<DepthTooltip />} />
                 <Area
                   type="stepAfter"
@@ -134,7 +135,7 @@ export function OrderBookDepthChart({ invoiceId }: { invoiceId: string }) {
                     x={mid}
                     stroke="currentColor"
                     strokeDasharray="4 3"
-                    label={{ value: "Mid", position: "top", fontSize: 11 }}
+                    label={{ value: "Mid", position: "top", fontSize: 12 }}
                   />
                 )}
               </AreaChart>

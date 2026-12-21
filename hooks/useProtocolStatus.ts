@@ -2,8 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchProtocolStatus } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const PROTOCOL_STATUS_QUERY_KEY = ["protocol-status"] as const;
+export const PROTOCOL_STATUS_QUERY_KEY = queryKeys.platform.protocolStatus;
 
 /** Issue #116: the minimum investment floor must be read from GET
  * /protocol/status rather than hardcoded — it's a protocol-wide setting,

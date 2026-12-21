@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchWalletBalances, type WalletBalances } from "@/lib/stellar/balances";
 import { useActiveNetwork } from "./useActiveNetwork";
+import { queryKeys } from "@/lib/queryKeys";
 
 const BALANCE_REFETCH_MS = 60_000;
 
@@ -10,7 +11,7 @@ const BALANCE_REFETCH_MS = 60_000;
 export function useWalletBalances(address?: string | null) {
   const { network } = useActiveNetwork();
   const query = useQuery<WalletBalances>({
-    queryKey: ["wallet-balances", address, network],
+    queryKey: queryKeys.wallet.balances(address, network),
     queryFn: () => fetchWalletBalances(address as string, network),
     enabled: Boolean(address),
     refetchInterval: BALANCE_REFETCH_MS,

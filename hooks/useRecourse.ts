@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { API_BASE, isNotFound, readApiJson } from "@/lib/api/shared";
+import { queryKeys } from "@/lib/queryKeys";
 
 export type RecourseStatus = "posted" | "triggered" | "released";
 
@@ -18,7 +19,7 @@ export interface RecourseGuarantee {
 }
 
 export function recourseQueryKey(invoiceId: string) {
-  return ["recourse", invoiceId] as const;
+  return queryKeys.invoice.recourse(invoiceId);
 }
 
 /** Coverage ratio equals guarantee amount divided by funded principal (#616). */
@@ -120,7 +121,7 @@ export function useTriggerRecourse(invoiceId: string) {
     onSuccess: () => {
       toast.success("Seller recourse guarantee triggered");
       queryClient.invalidateQueries({ queryKey: recourseQueryKey(invoiceId) });
-      queryClient.invalidateQueries({ queryKey: ["invoice", invoiceId] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.invoice.detail(invoiceId) });
     },
     onError: (err: Error) => {
       toast.error(err.message || "Failed to trigger recourse guarantee");

@@ -22,16 +22,17 @@ export default defineConfig({
                 "tests/**",
                 "**/*.config.{ts,mjs,js}",
                 "**/vitest.setup.ts",
-                "app/**/*.tsx",
                 "next-env.d.ts",
             ],
-            // Baseline thresholds captured when coverage reporting was introduced
-            // (issue #806). Raise these gradually as tests are added.
+            // Baseline thresholds updated when app/**/*.tsx pages were included
+            // in coverage (issue #872; see docs/testing/coverage.md).
+            // `autoUpdate: false` ensures thresholds cannot drop silently.
             thresholds: {
-                statements: 50,
-                branches: 50,
-                functions: 50,
-                lines: 50,
+                autoUpdate: false,
+                statements: 40,
+                branches: 35,
+                functions: 40,
+                lines: 40,
             },
         },
     },

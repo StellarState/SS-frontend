@@ -6,6 +6,8 @@ import { fetchKycHistory, type AdminUserRowExtended } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { KycStatusBadge, shortenWallet } from "@/components/admin/AdminUserBadges";
+import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 export function AdminUserKycHistoryModal({
   user,
@@ -34,25 +36,22 @@ export function AdminUserKycHistoryModal({
   }, [historyQuery.data]);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      data-testid="kyc-history-backdrop"
-      onClick={onClose}
+    <ModalDialog
+      open
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      aria-label={`KYC history for ${shortenWallet(user.wallet)}`}
+      data-testid="kyc-history-modal"
+      className="sm:max-w-2xl"
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={`KYC history for ${shortenWallet(user.wallet)}`}
-        data-testid="kyc-history-modal"
-        className="w-full max-w-2xl max-h-[80vh] overflow-y-auto rounded-lg border border-border bg-background p-6 shadow-xl"
-        onClick={(event) => event.stopPropagation()}
-      >
+      <div className="w-full max-w-2xl max-h-[80vh] overflow-y-auto rounded-lg border border-border bg-background p-6 shadow-xl">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-lg font-bold">KYC History</h3>
-            <p className="text-sm text-muted-foreground font-mono">
+            <DialogTitle className="text-lg font-bold">KYC History</DialogTitle>
+            <DialogDescription className="text-sm text-muted-foreground font-mono">
               {user.wallet}
-            </p>
+            </DialogDescription>
           </div>
           <Button variant="ghost" size="sm" onClick={onClose} data-testid="kyc-history-close">
             Close
@@ -108,6 +107,6 @@ export function AdminUserKycHistoryModal({
           </div>
         )}
       </div>
-    </div>
+    </ModalDialog>
   );
 }

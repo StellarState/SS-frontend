@@ -113,12 +113,12 @@ export function SavingsGoalCard({
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-xs">
               Tier {goal.riskTier}
             </Badge>
             <Badge
               variant={status === "missed" ? "destructive" : "outline"}
-              className={cn("text-[10px]", STATUS_CLASSES[status])}
+              className={cn("text-xs", STATUS_CLASSES[status])}
               data-testid={`savings-goal-status-${goal.id}`}
             >
               {STATUS_LABELS[status]}

@@ -90,6 +90,7 @@ export function SettleNowButton({
         type="button"
         onClick={() => setConfirmOpen(true)}
         disabled={!isSettleable || mutation.isPending}
+        aria-busy={mutation.isPending}
         data-testid="settle-now-button"
         title={disabledReason ?? undefined}
       >
@@ -114,7 +115,13 @@ export function SettleNowButton({
         </Badge>
       )}
 
-      <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+      <Dialog
+        open={confirmOpen}
+        onOpenChange={(open) => {
+          // Keep the dialog (and its pending state) put while settling.
+          if (!mutation.isPending) setConfirmOpen(open);
+        }}
+      >
         <DialogContent data-testid="settle-confirm-dialog">
           <DialogHeader>
             <DialogTitle>Confirm permissionless settlement</DialogTitle>
@@ -153,6 +160,7 @@ export function SettleNowButton({
               type="button"
               onClick={handleConfirm}
               disabled={mutation.isPending || !isSettleable}
+              aria-busy={mutation.isPending}
               data-testid="settle-confirm-submit"
             >
               {mutation.isPending ? (

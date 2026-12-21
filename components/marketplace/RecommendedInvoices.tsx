@@ -1,4 +1,5 @@
 "use client";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 /**
  * Recommended invoices carousel (#647).
  *
@@ -23,7 +24,7 @@ const DISMISSED_KEY = "recommended-invoices-dismissed";
 function loadDismissed(): Set<string> {
   if (typeof window === "undefined") return new Set();
   try {
-    const raw = localStorage.getItem(DISMISSED_KEY);
+    const raw = getRawStorageItem(DISMISSED_KEY);
     return raw ? new Set(JSON.parse(raw) as string[]) : new Set();
   } catch {
     return new Set();
@@ -32,7 +33,7 @@ function loadDismissed(): Set<string> {
 
 function saveDismissed(ids: Set<string>): void {
   try {
-    localStorage.setItem(DISMISSED_KEY, JSON.stringify([...ids]));
+    setRawStorageItem(DISMISSED_KEY, JSON.stringify([...ids]));
   } catch {
     // ignore
   }

@@ -1,7 +1,11 @@
-"use client";
 
 import { YieldCalculator } from "@/components/marketplace/YieldCalculator";
-import { usePageTitle } from "@/hooks/usePageTitle";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Yield Calculator — StellarSettle",
+};
 
 /**
  * Standalone yield calculator tool (issue #423).
@@ -10,7 +14,6 @@ import { usePageTitle } from "@/hooks/usePageTitle";
  * committing to a specific invoice.
  */
 export default function YieldCalculatorPage() {
-  usePageTitle("Yield Calculator");
 
   return (
     <main className="container mx-auto px-4 py-8 pb-24 space-y-6">

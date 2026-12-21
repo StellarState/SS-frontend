@@ -1,4 +1,3 @@
-"use client";
 
 import { AdminToolPage } from "@/components/admin/AdminToolPage";
 import { SuspiciousInvoicesReview } from "@/components/admin/SuspiciousInvoicesReview";

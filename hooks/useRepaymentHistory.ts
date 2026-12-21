@@ -1,5 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/queryKeys";
 
 export type RepaymentStatus = "received" | "matched" | "distributed";
 
@@ -20,7 +21,7 @@ export interface RepaymentHistoryResponse {
 }
 
 export const repaymentHistoryQueryKey = (invoiceId: string) =>
-  ["repayment-history", invoiceId] as const;
+  queryKeys.invoice.repaymentHistory(invoiceId);
 
 async function fetchRepaymentHistory(
   invoiceId: string

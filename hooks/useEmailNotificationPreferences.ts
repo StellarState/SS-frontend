@@ -8,8 +8,9 @@ import {
   type EmailNotificationPreference,
   type EmailNotificationType,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const EMAIL_PREFERENCES_QUERY_KEY = ["email-notification-preferences"] as const;
+export const EMAIL_PREFERENCES_QUERY_KEY = queryKeys.account.emailPreferences;
 
 /** Canonical ordering and copy for the settings page. */
 export const EMAIL_NOTIFICATION_TYPES: {

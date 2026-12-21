@@ -38,7 +38,7 @@ jobs:
           NEXT_PUBLIC_STELLAR_NETWORK: testnet
 
       - name: Run A11y and Visual Regression Tests
-        run: npx playwright test tests/e2e/a11y-visual.spec.ts
+        run: npx playwright test tests/e2e/a11y-visual.spec.ts tests/e2e/zoom-reflow.spec.ts
         env:
           CI: true
 

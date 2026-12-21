@@ -13,15 +13,16 @@ import {
   type SavedAutoInvestRule,
   type SavedAutoInvestRuleInput,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const AUTO_INVEST_RULES_QUERY_KEY = ["auto-invest", "rules"] as const;
+export const AUTO_INVEST_RULES_QUERY_KEY = queryKeys.investor.autoInvestRulesAll;
 
 export function autoInvestRulesQueryKey(address: string | null) {
-  return [...AUTO_INVEST_RULES_QUERY_KEY, address] as const;
+  return queryKeys.investor.autoInvestRules(address);
 }
 
 export function autoInvestHistoryQueryKey(address: string | null) {
-  return ["auto-invest", "history", address] as const;
+  return queryKeys.investor.autoInvestHistory(address);
 }
 
 export function useAutoInvestRules(address: string | null | undefined) {

@@ -1,4 +1,3 @@
-"use client";
 
 import { AdminToolPage } from "@/components/admin/AdminToolPage";
 import { RiskWeightsEditor } from "@/components/admin/RiskWeightsEditor";

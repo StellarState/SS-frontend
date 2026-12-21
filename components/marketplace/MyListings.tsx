@@ -26,8 +26,9 @@ import {
   DEFAULT_PRICE_FLOOR,
   type MyListing,
 } from "@/lib/myListings";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const MY_LISTINGS_QUERY_KEY = ["secondary-market", "my-listings"] as const;
+export const MY_LISTINGS_QUERY_KEY = queryKeys.secondaryMarket.myListings;
 
 type Tab = "active" | "sold";
 

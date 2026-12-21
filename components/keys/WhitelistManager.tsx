@@ -15,6 +15,8 @@ import {
   useRemoveWhitelistAddressMutation,
   useUpdateWhitelistModeMutation,
 } from "@/hooks/useWhitelist";
+import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 interface WhitelistManagerProps {
   keyId: string;
@@ -199,22 +201,26 @@ export function WhitelistManager({
 
       {isFetchingNextPage && <Skeleton className="h-12 w-full" />}
 
-      {pendingRemoval && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          data-testid="whitelist-remove-dialog"
-        >
+      <ModalDialog
+        open={pendingRemoval !== null}
+        onOpenChange={(next) => {
+          if (!next) setPendingRemoval(null);
+        }}
+        preventClose={removeMutation.isPending}
+        className="sm:max-w-md"
+        data-testid="whitelist-remove-dialog"
+      >
+        {pendingRemoval && (
           <Card className="w-full max-w-md">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
-                <h3 className="text-lg font-semibold">Remove address?</h3>
+                <DialogTitle className="text-lg font-semibold">Remove address?</DialogTitle>
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
                   onClick={() => setPendingRemoval(null)}
+                  disabled={removeMutation.isPending}
                   aria-label="Close remove confirmation"
                 >
                   <X className="h-4 w-4" />
@@ -222,10 +228,10 @@ export function WhitelistManager({
               </div>
             </CardHeader>
             <CardContent className="space-y-5">
-              <p className="text-sm text-muted-foreground">
+              <DialogDescription className="text-sm text-muted-foreground">
                 <span className="font-mono break-all">{pendingRemoval}</span> will no
                 longer be able to buy this key while whitelist mode is on.
-              </p>
+              </DialogDescription>
               <div className="flex justify-end gap-3">
                 <Button
                   type="button"
@@ -250,8 +256,8 @@ export function WhitelistManager({
               </div>
             </CardContent>
           </Card>
-        </div>
-      )}
+        )}
+      </ModalDialog>
     </div>
   );
 }

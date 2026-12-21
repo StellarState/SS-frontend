@@ -1,9 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { screen } from "@testing-library/react";
 import WatchlistPage from "../page";
 import * as api from "@/lib/api";
+import { makeInvoiceDetail, renderWithProviders } from "@/lib/testing";
 
 vi.mock("sonner", () => ({
   toast: { error: vi.fn(), success: vi.fn(), loading: vi.fn() },
@@ -26,35 +25,7 @@ vi.mock("@/hooks/useStellarWallet", () => ({
 }));
 
 function renderPage() {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: { retry: false },
-      mutations: { retry: false },
-    },
-  });
-  const Wrapper = ({ children }: { children: ReactNode }) => (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  );
-  return render(<WatchlistPage />, { wrapper: Wrapper });
-}
-
-function makeInvoice(overrides: Partial<api.InvoiceDetail> = {}): api.InvoiceDetail {
-  return {
-    id: "inv-1",
-    title: "Acme receivable",
-    seller: "GABC",
-    amount: 1000,
-    raised: 250,
-    investor_count: 2,
-    status: "open",
-    due_date: "2030-01-01T00:00:00.000Z",
-    has_more: false,
-    next_cursor: null,
-    description: "A test receivable",
-    investors: [],
-    document_url: "https://example.com/doc.pdf",
-    ...overrides,
-  };
+  return renderWithProviders(<WatchlistPage />);
 }
 
 beforeEach(() => {
@@ -87,7 +58,7 @@ describe("WatchlistPage (#474)", () => {
       ],
     });
     vi.spyOn(api, "fetchInvoiceDetail").mockResolvedValue(
-      makeInvoice({ status: "funded", funded_at: new Date().toISOString() }),
+      makeInvoiceDetail({ status: "funded", funded_at: new Date().toISOString() }),
     );
 
     renderPage();

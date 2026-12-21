@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { commandRegistry, PRESET_COMMANDS, type Command } from "@/lib/commands";
 import { Input } from "@/components/ui/input";
+import { DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 const RECENT_KEY = "command-palette-recent";
 const MAX_RECENT = 5;
@@ -141,15 +143,6 @@ export function CommandPalette() {
         return;
       }
       if (!open) return;
-      if (e.key === "Escape") {
-        if (showShortcuts) {
-          setShowShortcuts(false);
-        } else {
-          setOpen(false);
-          setQuery("");
-        }
-        return;
-      }
       if (!inField && e.key === "?") {
         e.preventDefault();
         setShowShortcuts((prev) => !prev);
@@ -170,34 +163,41 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", handler);
   }, [open, displayed, activeIndex, showShortcuts, run]);
 
-  // Focus input when opened
   useEffect(() => {
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 0);
-      setActiveIndex(0);
-    }
+    if (open) setActiveIndex(0);
   }, [open]);
-
-  if (!open) return null;
 
   const groups = groupByCategory(displayed);
   const hasRecent = !query.trim() && recentCommands.length > 0;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] bg-black/50"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          setOpen(false);
+    <ModalDialog
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (!next) {
           setQuery("");
+          setShowShortcuts(false);
         }
       }}
-      data-testid="command-palette-backdrop"
+      className="top-[15vh] translate-y-0 overflow-hidden"
+      onOpenAutoFocus={(event) => {
+        event.preventDefault();
+        inputRef.current?.focus();
+      }}
+      onEscapeKeyDown={(event) => {
+        // Escape closes the shortcuts panel before the palette itself.
+        if (showShortcuts) {
+          event.preventDefault();
+          setShowShortcuts(false);
+        }
+      }}
     >
       <div
         className="relative w-full max-w-lg rounded-lg border bg-background shadow-2xl overflow-hidden"
         data-testid="command-palette"
       >
+        <DialogTitle className="sr-only">Command palette</DialogTitle>
         {showShortcuts && (
           <ShortcutsOverlay onClose={() => setShowShortcuts(false)} />
         )}
@@ -287,7 +287,7 @@ export function CommandPalette() {
             })}
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 }
 

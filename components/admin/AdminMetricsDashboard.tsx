@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { QueryState } from "@/components/common/QueryState";
 
 interface M { totalInvoices: number; totalFunded: number; activeInvestors: number; settlementRate: number; statusBreakdown: Record<string, number>; recentActivity: { id: string; description: string; timestamp: string }[]; }
 function SC({ title, value }: { title: string; value: string | number }) { return <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">{title}</CardTitle></CardHeader><CardContent><p className="text-2xl font-bold">{value}</p></CardContent></Card>; }
@@ -15,4 +16,21 @@ export function AdminMetricsDashboard() {
   const m = data ?? { totalInvoices: 0, totalFunded: 0, activeInvestors: 0, settlementRate: 0, statusBreakdown: {}, recentActivity: [] };
   const csv = () => { const rows = [["Metric", "Value"], ["Total Invoices", m.totalInvoices], ["Total Funded", m.totalFunded], ["Active Investors", m.activeInvestors], ["Settlement Rate", `${m.settlementRate}%`], [""], ["Status", "Count"], ...Object.entries(m.statusBreakdown)]; const b = new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `metrics-${r}.csv`; a.click(); };
   return (<div className="space-y-6"><div className="flex items-center justify-between"><h2 className="text-lg font-semibold">Platform Metrics</h2><div className="flex items-center gap-2"><div className="flex rounded-md border">{(["7d", "30d", "90d", "all"] as const).map((v) => <Button variant="ghost" key={v} onClick={() => setR(v)} className={`px-3 py-1 text-xs font-medium ${r === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}>{v === "all" ? "All" : v}</Button>)}</div><Button variant="outline" size="sm" onClick={csv}>Export CSV</Button></div></div><div className="grid grid-cols-2 md:grid-cols-4 gap-4"><SC title="Total Invoices" value={m.totalInvoices} /><SC title="Total Funded" value={`${m.totalFunded.toLocaleString()} XLM`} /><SC title="Active Investors" value={m.activeInvestors} /><SC title="Settlement Rate" value={`${m.settlementRate}%`} /></div>{chart(m.statusBreakdown)}<Card><CardHeader><CardTitle className="text-sm">Recent Activity</CardTitle></CardHeader><CardContent>{m.recentActivity.length === 0 ? <p className="text-sm text-muted-foreground">No activity</p> : <ul className="space-y-3">{m.recentActivity.map((e) => <li key={e.id} className="flex gap-3 text-sm"><span className="mt-1 h-2 w-2 rounded-full bg-primary shrink-0" /><div><p>{e.description}</p><p className="text-xs text-muted-foreground">{new Date(e.timestamp).toLocaleString()}</p></div></li>)}</ul>}</CardContent></Card></div>);
+  const query = useQuery<M>({ queryKey: ["admin-metrics", r], queryFn: async () => { const res = await fetch(`/api/admin/metrics?range=${r}`); if (!res.ok) throw new Error(`Platform metrics request failed (${res.status})`); return res.json(); } });
+  const { data } = query;
+  // #858: show a retryable error instead of rendering all-zero metrics when the request fails.
+  if (query.isLoading || (query.isError && data === undefined)) {
+    return (
+      <QueryState
+        query={query}
+        loading={<div className="grid grid-cols-2 md:grid-cols-4 gap-4" aria-busy="true" data-testid="admin-metrics-loading">{[1, 2, 3, 4].map((i) => <Card key={`placeholder-${i}`} className="h-28 animate-pulse bg-muted" />)}</div>}
+        errorTitle="Couldn't load platform metrics"
+      >
+        {() => null}
+      </QueryState>
+    );
+  }
+  const m = data ?? { totalInvoices: 0, totalFunded: 0, activeInvestors: 0, settlementRate: 0, statusBreakdown: {}, recentActivity: [] };
+  const csv = () => { const rows = [["Metric", "Value"], ["Total Invoices", m.totalInvoices], ["Total Funded", m.totalFunded], ["Active Investors", m.activeInvestors], ["Settlement Rate", `${m.settlementRate}%`], [""], ["Status", "Count"], ...Object.entries(m.statusBreakdown)]; const b = new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `metrics-${r}.csv`; a.click(); };
+  return (<div className="space-y-6"><div className="flex items-center justify-between"><h2 className="text-lg font-semibold">Platform Metrics</h2><div className="flex items-center gap-2"><div className="flex rounded-md border">{(["7d", "30d", "90d", "all"] as const).map((v) => <Button variant="ghost" key={v} onClick={() => setR(v)} className={`px-3 py-1 text-xs font-medium ${r === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}>{v === "all" ? "All" : v}</Button>)}</div><Button variant="outline" size="sm" onClick={csv}>Export CSV</Button></div></div><div className="grid grid-cols-2 md:grid-cols-4 gap-4"><SC title="Total Invoices" value={m.totalInvoices} /><SC title="Total Funded" value={`${m.totalFunded.toLocaleString()} XLM`} /><SC title="Active Investors" value={m.activeInvestors} /><SC title="Settlement Rate" value={`${m.settlementRate}%`} /></div>{chart(m.statusBreakdown)}<Card><CardHeader><CardTitle className="text-sm">Recent Activity</CardTitle></CardHeader><CardContent>{m.recentActivity.length === 0 ? <p className="text-sm text-muted-foreground">No activity in this range yet. Try a longer range such as 90d or All.</p> : <ul className="space-y-3">{m.recentActivity.map((e) => <li key={e.id} className="flex gap-3 text-sm"><span className="mt-1 h-2 w-2 rounded-full bg-primary shrink-0" /><div><p>{e.description}</p><p className="text-xs text-muted-foreground">{new Date(e.timestamp).toLocaleString()}</p></div></li>)}</ul>}</CardContent></Card></div>);
 }

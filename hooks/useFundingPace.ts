@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/queryKeys";
 
 interface FundingPaceData {
   cumulativeFunding: Array<{ time: number; amount: number }>;
@@ -22,7 +23,7 @@ async function calculateFundingPace(invoiceId: string): Promise<FundingPaceData>
 
 export function useFundingPace(invoiceId: string | null | undefined) {
   return useQuery({
-    queryKey: ["funding-pace", invoiceId],
+    queryKey: queryKeys.invoice.fundingPace(invoiceId),
     queryFn: () => calculateFundingPace(invoiceId as string),
     enabled: Boolean(invoiceId),
     refetchInterval: FUNDING_PACE_POLL_INTERVAL_MS,

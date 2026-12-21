@@ -123,8 +123,8 @@ export function InvestorReputation({ wallet }: { wallet: string }) {
                       : "",
                   }))}
                 >
-                  <XAxis dataKey="label" tick={{ fontSize: 11 }} />
-                  <YAxis domain={["auto", "auto"]} tick={{ fontSize: 11 }} />
+                  <XAxis dataKey="label" tick={{ fontSize: 12 }} />
+                  <YAxis domain={["auto", "auto"]} tick={{ fontSize: 12 }} />
                   <Tooltip />
                   <Line
                     type="monotone"

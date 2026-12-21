@@ -8,9 +8,10 @@ import {
   unclaimedSnapshots,
   type SnapshotDistribution,
 } from "@/lib/snapshots";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const snapshotsQueryKey = (wallet: string | null) =>
-  ["investor", "snapshots", wallet] as const;
+  queryKeys.investor.snapshots(wallet);
 
 export function useSnapshotDistributions(wallet: string | null) {
   return useQuery({

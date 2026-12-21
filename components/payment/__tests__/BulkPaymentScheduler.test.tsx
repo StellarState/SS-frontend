@@ -109,4 +109,35 @@ describe("BulkPaymentScheduler Component (#660, #816)", () => {
     fireEvent.click(screen.getByTestId("cancel-row-2"));
     expect(screen.getByTestId("status-2")).toHaveTextContent("Cancelled");
   });
+
+  it("runs the batch once on rapid submit clicks and recovers after failure (#880)", async () => {
+    let release!: () => void;
+    const mockSubmit = vi.fn().mockImplementation(
+      () =>
+        new Promise<{ txHash: string }>((resolve) => {
+          release = () => resolve({ txHash: "0x-hash" });
+        }),
+    );
+    render(<BulkPaymentScheduler walletBalance={5000} onSubmitPayment={mockSubmit} />);
+    fillCsv();
+
+    const submit = screen.getByTestId("submit-batch-btn");
+    fireEvent.click(submit);
+    fireEvent.click(submit);
+    fireEvent.click(submit);
+
+    // One batch run: only the first row is in flight, button shows pending.
+    expect(mockSubmit).toHaveBeenCalledTimes(1);
+    expect(submit).toBeDisabled();
+    expect(submit).toHaveTextContent("Executing Batch...");
+
+    release();
+    await waitFor(() => expect(mockSubmit).toHaveBeenCalledTimes(2));
+    release();
+    await waitFor(() => expect(mockSubmit).toHaveBeenCalledTimes(3));
+    release();
+
+    await waitFor(() => expect(submit).not.toBeDisabled());
+    expect(mockSubmit).toHaveBeenCalledTimes(3);
+  });
 });

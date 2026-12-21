@@ -3,8 +3,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchNettingAgreements } from "@/lib/api";
 import { useAuth } from "./useAuth";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const NETTING_AGREEMENTS_QUERY_KEY = ["issuer", "netting", "agreements"] as const;
+export const NETTING_AGREEMENTS_QUERY_KEY = queryKeys.issuer.nettingAgreements;
 
 /** Issuer's netting agreements for issue #595. */
 export function useNettingAgreements() {

@@ -17,8 +17,9 @@ import {
   rejectInvoice,
   type PendingInvoice,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const ADMIN_PENDING_INVOICES_QUERY_KEY = ["admin", "pending-invoices"] as const;
+export const ADMIN_PENDING_INVOICES_QUERY_KEY = queryKeys.admin.pendingInvoices;
 
 interface AdminInvoiceReviewProps {
   isAdmin?: boolean;
@@ -136,8 +137,8 @@ export function AdminInvoiceReview({ isAdmin: propIsAdmin }: AdminInvoiceReviewP
       <h1 className="text-2xl font-bold">Pending Invoice Reviews</h1>
       <div className="space-y-4">
         {invoices.map((invoice) => {
-          const faceValue = invoice.face_value ?? (invoice as any).faceValue ?? (invoice as any).amount ?? 0;
-          const submissionDate = invoice.submission_date ?? (invoice as any).submissionDate ?? (invoice as any).created_at ?? "";
+          const faceValue = invoice.face_value ?? invoice.faceValue ?? invoice.amount ?? 0;
+          const submissionDate = invoice.submission_date ?? invoice.submissionDate ?? invoice.created_at ?? "";
           const isRejectingThis = rejectingInvoiceId === invoice.id;
 
           return (

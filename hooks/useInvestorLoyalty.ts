@@ -2,10 +2,11 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchInvestorLoyalty } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function useInvestorLoyalty(wallet: string | null) {
   return useQuery({
-    queryKey: ["investor", wallet, "loyalty"],
+    queryKey: queryKeys.investor.loyalty(wallet),
     queryFn: () => fetchInvestorLoyalty(wallet as string),
     enabled: Boolean(wallet),
   });

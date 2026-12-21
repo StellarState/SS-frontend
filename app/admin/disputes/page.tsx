@@ -1,4 +1,3 @@
-"use client";
 
 import { AdminDisputesConsole } from "@/components/admin/AdminDisputesConsole";
 import { AdminReviewToolPage } from "@/components/admin/AdminReviewToolPage";

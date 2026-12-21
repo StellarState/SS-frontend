@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchInvoiceNav, type InvoiceNav } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 /** NAV refresh cadence (#546). */
 export const NAV_POLL_INTERVAL_MS = 60_000;
@@ -20,7 +21,7 @@ export const NAV_POLL_INTERVAL_MS = 60_000;
 export function useInvoiceNav(invoiceId: string, options: { enabled?: boolean } = {}) {
   const { enabled = true } = options;
   return useQuery<InvoiceNav | null>({
-    queryKey: ["invoice", invoiceId, "nav"],
+    queryKey: queryKeys.invoice.nav(invoiceId),
     queryFn: () => fetchInvoiceNav(invoiceId),
     enabled: enabled && Boolean(invoiceId),
     staleTime: NAV_POLL_INTERVAL_MS,

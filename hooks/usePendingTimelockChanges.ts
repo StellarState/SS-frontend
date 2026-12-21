@@ -2,8 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchPendingTimelockChanges } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const PENDING_TIMELOCK_QUERY_KEY = ["governance", "timelock", "pending"] as const;
+export const PENDING_TIMELOCK_QUERY_KEY = queryKeys.admin.pendingTimelock;
 
 export function usePendingTimelockChanges() {
   return useQuery({

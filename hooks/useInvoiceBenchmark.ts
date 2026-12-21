@@ -2,10 +2,11 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchInvoiceBenchmark } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function useInvoiceBenchmark(invoiceId: string) {
   return useQuery({
-    queryKey: ["invoice", invoiceId, "benchmark"],
+    queryKey: queryKeys.invoice.benchmark(invoiceId),
     queryFn: () => fetchInvoiceBenchmark(invoiceId),
     enabled: Boolean(invoiceId),
   });

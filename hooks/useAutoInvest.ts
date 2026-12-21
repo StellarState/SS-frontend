@@ -18,6 +18,7 @@ import {
   type AutoInvestRule,
   type AutoInvestRuleInput,
 } from "@/lib/autoInvest";
+import { queryKeys } from "@/lib/queryKeys";
 
 /**
  * Auto-invest settings state (#476).
@@ -28,15 +29,15 @@ import {
  * fails.
  */
 
-export const AUTO_INVEST_RULE_QUERY_KEY = ["auto-invest", "rule"] as const;
-export const AUTO_INVEST_EVENTS_QUERY_KEY = ["auto-invest", "events"] as const;
+export const AUTO_INVEST_RULE_QUERY_KEY = queryKeys.investor.autoInvestRuleAll;
+export const AUTO_INVEST_EVENTS_QUERY_KEY = queryKeys.investor.autoInvestEventsAll;
 
 export function autoInvestRuleQueryKey(address: string | null) {
-  return ["auto-invest", "rule", address] as const;
+  return queryKeys.investor.autoInvestRule(address);
 }
 
 export function autoInvestEventsQueryKey(address: string | null) {
-  return ["auto-invest", "events", address] as const;
+  return queryKeys.investor.autoInvestEvents(address);
 }
 
 export function useAutoInvest() {

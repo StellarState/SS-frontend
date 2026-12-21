@@ -7,9 +7,10 @@ import {
   submitDebtorConfirmation,
   type DebtorDecision,
 } from "@/lib/debtorConfirmation";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const debtorConfirmationQueryKey = (token: string) =>
-  ["debtor-confirmation", token] as const;
+  queryKeys.issuer.debtorConfirmation(token);
 
 /**
  * Loads the invoice summary behind a debtor confirmation link (#574).

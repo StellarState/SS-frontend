@@ -1,4 +1,3 @@
-"use client";
 
 import { KycOnboarding } from "@/components/kyc/KycOnboarding";
 

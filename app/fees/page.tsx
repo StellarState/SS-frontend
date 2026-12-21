@@ -3,7 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { fetchFeeSchedule, type FeeScheduleResponse, type FeeType, INDUSTRY_BENCHMARKS, type IndustryBenchmark, fetchPublicFeeHistory, type FeeChangeLogEntry } from "@/lib/api";
+import { fetchFeeSchedule, type FeeScheduleResponse, INDUSTRY_BENCHMARKS, type IndustryBenchmark, fetchPublicFeeHistory, type FeeChangeLogEntry } from "@/lib/api";
+import {
+  FEE_TYPE_ORDER,
+  SAMPLE_INVESTMENT,
+  computeWorkedFeeExamples,
+  formatFeeCurrency as formatCurrency,
+} from "@/lib/fees";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -11,40 +17,23 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCircle, Calculator, BarChart3, ExternalLink, Info, CheckCircle, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-
-const SAMPLE_INVESTMENT = 10000;
-const FEE_TYPE_ORDER: FeeType[] = ["investment_fee", "secondary_market_fee", "settlement_fee", "early_exit_penalty"];
-
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "XLM",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-}
-
-function calculateFee(amount: number, rate: number): number {
-  return (amount * rate) / 100;
-}
+import { logError } from "@/lib/logger";
 
 function WorkedExamples({ fees }: { fees: FeeScheduleResponse["fees"] }) {
-  const investmentFee = fees.find((f) => f.fee_type === "investment_fee");
-  const secondaryFee = fees.find((f) => f.fee_type === "secondary_market_fee");
-  const settlementFee = fees.find((f) => f.fee_type === "settlement_fee");
-  const earlyExitFee = fees.find((f) => f.fee_type === "early_exit_penalty");
-
-  const investmentFeeAmount = investmentFee ? calculateFee(SAMPLE_INVESTMENT, investmentFee.rate_percentage) : 0;
-  const netAfterInvestment = SAMPLE_INVESTMENT - investmentFeeAmount;
-
-  const secondaryFeeAmount = secondaryFee ? calculateFee(netAfterInvestment, secondaryFee.rate_percentage) : 0;
-  const netAfterSecondary = netAfterInvestment - secondaryFeeAmount;
-
-  const settlementFeeAmount = settlementFee ? calculateFee(SAMPLE_INVESTMENT, settlementFee.rate_percentage) : 0;
-  const netAfterSettlement = SAMPLE_INVESTMENT - settlementFeeAmount;
-
-  const earlyExitAmount = earlyExitFee ? calculateFee(SAMPLE_INVESTMENT, earlyExitFee.rate_percentage) : 0;
-  const netAfterEarlyExit = SAMPLE_INVESTMENT - earlyExitAmount;
+  const {
+    investmentFee,
+    secondaryFee,
+    settlementFee,
+    earlyExitFee,
+    investmentFeeAmount,
+    netAfterInvestment,
+    secondaryFeeAmount,
+    netAfterSecondary,
+    settlementFeeAmount,
+    netAfterSettlement,
+    earlyExitAmount,
+    netAfterEarlyExit,
+  } = computeWorkedFeeExamples(fees);
 
   return (
     <Card>
@@ -566,7 +555,7 @@ export default function FeesPage() {
         setFeeSchedule(data);
       } catch (err) {
         setError("Failed to load fee schedule. Using default rates.");
-        console.error(err);
+        logError("Failed to load fee schedule", err);
       } finally {
         setIsLoading(false);
       }
@@ -581,7 +570,7 @@ export default function FeesPage() {
         setFeeHistory(data);
       } catch (err) {
         setHistoryError("Failed to load fee history.");
-        console.error(err);
+        logError("Failed to load fee history", err);
       } finally {
         setIsHistoryLoading(false);
       }

@@ -1,4 +1,3 @@
-"use client";
 
 import { ActivityFeed } from "@/components/activity/ActivityFeed";
 

@@ -4,8 +4,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { fetchInvoicePool, fetchInvoicePools, investInPool } from "@/lib/api";
 import { PORTFOLIO_QUERY_KEY } from "./usePortfolio";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const POOLS_QUERY_KEY = ["pools"] as const;
+export const POOLS_QUERY_KEY = queryKeys.pools.all;
 
 export function useInvoicePools() {
   return useQuery({ queryKey: POOLS_QUERY_KEY, queryFn: fetchInvoicePools });
@@ -13,7 +14,7 @@ export function useInvoicePools() {
 
 export function useInvoicePool(poolId: string) {
   return useQuery({
-    queryKey: [...POOLS_QUERY_KEY, poolId],
+    queryKey: queryKeys.pools.detail(poolId),
     queryFn: () => fetchInvoicePool(poolId),
     enabled: Boolean(poolId),
   });

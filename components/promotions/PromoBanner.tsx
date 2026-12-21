@@ -7,6 +7,7 @@ import { CampaignCountdown } from "@/components/promotions/CampaignCountdown";
 import { useCampaignEligibility } from "@/hooks/useCampaignEligibility";
 import { useWallet } from "@/context/WalletContext";
 import { dismissCampaign, isDismissed } from "@/lib/promotions";
+import { getBrowserStorage } from "@/lib/storage";
 
 const STATUS_NOTICE = {
   ended: "This fee promotion has ended.",
@@ -23,7 +24,7 @@ export function PromoBanner() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const stored = window.localStorage;
+    const stored = getBrowserStorage();
     setDismissedIds((campaignId ? [campaignId] : []).filter((id) => isDismissed(id, stored)));
   }, [campaignId]);
 
@@ -67,7 +68,7 @@ export function PromoBanner() {
           data-testid="promo-dismiss"
           onClick={() => {
             if (typeof window === "undefined") return;
-            dismissCampaign(campaign.id, window.localStorage);
+            dismissCampaign(campaign.id, getBrowserStorage());
             setDismissedIds((ids) => [...ids, campaign.id]);
           }}
         >

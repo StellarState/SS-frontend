@@ -1,7 +1,11 @@
-"use client";
 
 import { PlatformStatus } from "@/components/status/PlatformStatus";
-import { usePageTitle } from "@/hooks/usePageTitle";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Platform Status — StellarSettle",
+};
 
 /**
  * Public platform status page (issue #425).
@@ -10,7 +14,6 @@ import { usePageTitle } from "@/hooks/usePageTitle";
  * 30-day uptime, an incident log and email subscribe. Refreshes every 60s.
  */
 export default function StatusPage() {
-  usePageTitle("Platform Status");
 
   return (
     <main className="container mx-auto px-4 py-8 pb-24 space-y-6">

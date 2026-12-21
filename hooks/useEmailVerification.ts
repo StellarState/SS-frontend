@@ -18,6 +18,7 @@ import {
   sendVerificationEmail,
   type EmailVerificationStatus,
 } from "@/lib/emailVerification";
+import { queryKeys } from "@/lib/queryKeys";
 
 export interface UseEmailVerificationResult {
   status: EmailVerificationStatus | undefined;
@@ -37,7 +38,7 @@ export function useEmailVerification(): UseEmailVerificationResult {
   const { jwt } = useAuth();
   const queryClient = useQueryClient();
   const token = jwt ?? undefined;
-  const queryKey = ["email-verification", jwt];
+  const queryKey = queryKeys.account.emailVerification(jwt);
 
   const [cooldownSeconds, setCooldownSeconds] = useState(0);
   const cooldownActive = cooldownSeconds > 0;

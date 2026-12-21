@@ -3,6 +3,9 @@
 import { useEffect, useCallback, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { setRawStorageItem } from "@/lib/storage";
+import { rootKey } from "@/lib/queryKeys";
+import { logError, logWarn } from "@/lib/logger";
 
 export type CrossTabEvent =
   | { type: "wallet-connect"; account: string; network: string }
@@ -41,10 +44,12 @@ export function useCrossTabSync(
         broadcastChannel.current.postMessage(payload);
       } catch (e) {
         console.error("BroadcastChannel error:", e);
+        setRawStorageItem(STORAGE_KEY, JSON.stringify(payload));
+        logError("BroadcastChannel error", e);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       }
     } else {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      setRawStorageItem(STORAGE_KEY, JSON.stringify(payload));
     }
   }, []);
 
@@ -63,7 +68,7 @@ export function useCrossTabSync(
           handleCrossTabEvent(event);
         };
       } catch (e) {
-        console.warn("BroadcastChannel not available, using localStorage", e);
+        logWarn("BroadcastChannel not available, using localStorage", e);
       }
     }
 
@@ -77,7 +82,7 @@ export function useCrossTabSync(
         if (event.tabId === tabId.current) return;
         handleCrossTabEvent(event);
       } catch (e) {
-        console.error("Failed to parse storage event:", e);
+        logError("Failed to parse storage event", e);
       }
     };
 
@@ -86,13 +91,13 @@ export function useCrossTabSync(
 
       if (event.type === "account-change") {
         options?.invalidateQueries?.forEach((key) => {
-          queryClient.invalidateQueries({ queryKey: [key] });
+          queryClient.invalidateQueries({ queryKey: rootKey(key) });
         });
         options?.closeModals?.();
         toast.info("Account changed in another tab");
       } else if (event.type === "wallet-disconnect") {
         options?.invalidateQueries?.forEach((key) => {
-          queryClient.invalidateQueries({ queryKey: [key] });
+          queryClient.invalidateQueries({ queryKey: rootKey(key) });
         });
         options?.closeModals?.();
         toast.info("Wallet disconnected in another tab");

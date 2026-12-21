@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 
 const EVENT_LABELS: Record<NotificationEventType, string> = {
   new_invoice: "New invoice",
@@ -59,14 +60,14 @@ export function NotificationPreferences() {
   const [emailVerified, setEmailVerified] = useState(true);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("notification-email-digest");
+    const saved = getRawStorageItem("notification-email-digest");
     if (saved === "daily" || saved === "weekly" || saved === "off") setDigest(saved);
-    setEmailVerified(window.localStorage.getItem("notification-email-verified") !== "false");
+    setEmailVerified(getRawStorageItem("notification-email-verified") !== "false");
   }, []);
 
   function saveDigest(value: "daily" | "weekly" | "off") {
     setDigest(value);
-    window.localStorage.setItem("notification-email-digest", value);
+    setRawStorageItem("notification-email-digest", value);
     toast.success("Email digest preference saved");
   }
 

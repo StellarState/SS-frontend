@@ -17,6 +17,7 @@ import {
   type RolloverConfig,
   type RolloverConfigInput,
 } from "@/lib/rollover";
+import { queryKeys } from "@/lib/queryKeys";
 
 /**
  * Auto-rollover settings state (#545).
@@ -27,11 +28,11 @@ import {
  */
 
 export function rolloverConfigQueryKey(address: string | null) {
-  return ["rollover", "config", address] as const;
+  return queryKeys.investor.rolloverConfig(address);
 }
 
 export function rolloverEventsQueryKey(address: string | null) {
-  return ["rollover", "events", address] as const;
+  return queryKeys.investor.rolloverEvents(address);
 }
 
 export function useRollover() {

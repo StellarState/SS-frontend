@@ -20,6 +20,8 @@ import {
   type GovernanceDelegation,
 } from "@/lib/governanceDelegation";
 import type { SubmitDelegationInput } from "@/lib/api/governanceDelegation";
+import { DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 interface GovernanceDelegationModalProps {
   keyId: string;
@@ -51,8 +53,6 @@ export function GovernanceDelegationModal({
   const [customExpiry, setCustomExpiry] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  if (!open) return null;
 
   const numWeight = parseFloat(weight) || 0;
   const expiryTimestamp = customExpiry
@@ -100,10 +100,10 @@ export function GovernanceDelegationModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
+    <ModalDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      preventClose={isSubmitting}
       data-testid="governance-delegation-modal"
     >
       <Card className="w-full max-w-lg">
@@ -114,13 +114,14 @@ export function GovernanceDelegationModal({
                 <ShieldCheck className="h-4 w-4" />
                 Custody-Safe Voting Delegation
               </p>
-              <h2 className="text-xl font-semibold">Delegate Creator Key Votes</h2>
+              <DialogTitle className="text-xl font-semibold">Delegate Creator Key Votes</DialogTitle>
             </div>
             <Button
               type="button"
               variant="ghost"
               size="icon"
               onClick={() => onOpenChange(false)}
+              disabled={isSubmitting}
               aria-label="Close delegation modal"
             >
               <X className="h-4 w-4" />
@@ -226,6 +227,7 @@ export function GovernanceDelegationModal({
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
+              disabled={isSubmitting}
             >
               Cancel
             </Button>
@@ -247,6 +249,6 @@ export function GovernanceDelegationModal({
           </div>
         </CardContent>
       </Card>
-    </div>
+    </ModalDialog>
   );
 }

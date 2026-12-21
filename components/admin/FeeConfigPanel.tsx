@@ -50,9 +50,10 @@ import {
 } from "@/lib/feeConfig";
 import { truncateAddress } from "@/lib/stellar";
 import { Checkbox } from "@/components/ui/checkbox";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const FEE_SCHEDULE_QUERY_KEY = ["admin", "fee-schedule"] as const;
-export const FEE_HISTORY_QUERY_KEY = ["admin", "fee-history"] as const;
+export const FEE_SCHEDULE_QUERY_KEY = queryKeys.admin.feeSchedule;
+export const FEE_HISTORY_QUERY_KEY = queryKeys.admin.feeHistory;
 
 interface FeeConfigPanelProps {
   token: string;

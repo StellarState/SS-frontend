@@ -39,9 +39,16 @@ function roundXlm(value: number): number {
 function distribute(amount: number, weights: readonly number[]): number[] {
   const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
   if (weights.length === 0 || totalWeight <= 0) return weights.map(() => 0);
+  // The rounding remainder goes to the last position that is owed anything,
+  // so a zero-weight position never receives dust.
+  let lastWeighted = -1;
+  weights.forEach((weight, index) => {
+    if (weight > 0) lastWeighted = index;
+  });
   let assigned = 0;
   return weights.map((weight, index) => {
-    if (index === weights.length - 1) return roundXlm(amount - assigned);
+    if (weight <= 0) return 0;
+    if (index === lastWeighted) return roundXlm(amount - assigned);
     const share = roundXlm(amount * weight / totalWeight);
     assigned += share;
     return share;

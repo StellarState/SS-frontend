@@ -1,10 +1,12 @@
 "use client";
 
+import { useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { API_BASE, readApiJson } from "@/lib/api/shared";
-import { PORTFOLIO_QUERY_KEY } from "./usePortfolio";
 import { stellarExplorerTxUrl } from "@/components/ui/tx-hash";
+import { IdempotentAction, idempotencyHeaders } from "@/lib/idempotency";
+import { invalidateTargets, invalidationTargets, queryKeys } from "@/lib/queryKeys";
 
 export type SettleIneligibleReason =
   | "unpaid"
@@ -37,10 +39,10 @@ export interface SettleInvoiceResult {
 }
 
 export function settleableQueryKey(invoiceId: string) {
-  return ["settleable", invoiceId] as const;
+  return queryKeys.invoice.settleable(invoiceId);
 }
 
-export const SETTLEABLE_LIST_QUERY_KEY = ["settleable-invoices"] as const;
+export const SETTLEABLE_LIST_QUERY_KEY = queryKeys.invoices.settleable;
 
 async function fetchSettleableStatus(invoiceId: string): Promise<SettleableStatus> {
   const res = await fetch(`${API_BASE}/invoices/${encodeURIComponent(invoiceId)}/settleable`);
@@ -61,9 +63,14 @@ async function fetchSettleableInvoices(): Promise<SettleableInvoiceItem[]> {
   return Array.isArray(data) ? data : (data.invoices ?? []);
 }
 
-async function triggerInvoiceSettlement(invoiceId: string): Promise<SettleInvoiceResult> {
+async function triggerInvoiceSettlement(
+  invoiceId: string,
+  idempotencyKey: string,
+): Promise<SettleInvoiceResult> {
   const res = await fetch(`${API_BASE}/invoices/${encodeURIComponent(invoiceId)}/settle`, {
     method: "POST",
+    // One key per settle intent, reused on retry (#880, docs/IDEMPOTENCY.md).
+    headers: idempotencyHeaders(idempotencyKey),
   });
   const data = await readApiJson<SettleInvoiceResult & { message?: string; error?: string }>(res);
   if (!res.ok) {
@@ -94,9 +101,16 @@ export function useSettleableInvoices() {
 /** Triggers permissionless settlement and refreshes invoice & payout queries (#617). */
 export function useTriggerSettlement(invoiceId: string) {
   const queryClient = useQueryClient();
+  // Duplicate-submission guard (#880): rapid confirm clicks send one
+  // request; a retry after failure reuses the same idempotency key.
+  const actionRef = useRef<IdempotentAction | null>(null);
+  if (!actionRef.current) actionRef.current = new IdempotentAction();
 
   return useMutation({
-    mutationFn: () => triggerInvoiceSettlement(invoiceId),
+    mutationFn: () =>
+      actionRef.current!.run(`settle:${invoiceId}`, (idempotencyKey) =>
+        triggerInvoiceSettlement(invoiceId, idempotencyKey),
+      ),
     onSuccess: (result) => {
       const txUrl = result.tx_hash ? stellarExplorerTxUrl(result.tx_hash) : null;
       toast.success("Invoice settled successfully", {
@@ -113,12 +127,8 @@ export function useTriggerSettlement(invoiceId: string) {
           : undefined,
       });
 
-      queryClient.invalidateQueries({ queryKey: settleableQueryKey(invoiceId) });
-      queryClient.invalidateQueries({ queryKey: SETTLEABLE_LIST_QUERY_KEY });
-      queryClient.invalidateQueries({ queryKey: ["invoice", invoiceId] });
-      queryClient.invalidateQueries({ queryKey: ["settlements"] });
-      queryClient.invalidateQueries({ queryKey: PORTFOLIO_QUERY_KEY });
-      queryClient.invalidateQueries({ queryKey: ["issuer-earnings"] });
+      // #852: shared target also refreshes operator settlement queues.
+      invalidateTargets(queryClient, invalidationTargets.settlement(invoiceId));
     },
     onError: (err: Error) => {
       toast.error(err.message || "Failed to settle invoice");

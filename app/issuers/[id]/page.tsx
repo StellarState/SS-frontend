@@ -1,10 +1,8 @@
-"use client";
 
-import { useParams } from "next/navigation";
 import { IssuerProfile } from "@/components/issuers";
 
-export default function IssuerProfilePage() {
-  const params = useParams<{ id: string }>();
+export default async function IssuerProfilePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const issuerId = Array.isArray(params?.id) ? params.id[0] : params?.id;
 
   if (!issuerId) {

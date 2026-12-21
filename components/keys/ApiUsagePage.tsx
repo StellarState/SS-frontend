@@ -88,7 +88,7 @@ export function ApiUsagePage({ apiKeys = [] }: ApiUsagePageProps) {
   const { data, isLoading, isError } = useApiUsage(selectedKeyId, from, to);
 
   const topEndpoints: TopEndpoint[] = data
-    ? [...(data as any).topEndpoints ?? []].sort(
+    ? [...(data.topEndpoints ?? [])].sort(
         (a: TopEndpoint, b: TopEndpoint) => b.count - a.count
       )
     : [];
@@ -185,7 +185,7 @@ export function ApiUsagePage({ apiKeys = [] }: ApiUsagePageProps) {
                       <CartesianGrid strokeDasharray="3 3" vertical={false} />
                       <XAxis
                         dataKey="date"
-                        tick={{ fontSize: 11 }}
+                        tick={{ fontSize: 12 }}
                         tickFormatter={(v) =>
                           new Date(v).toLocaleDateString(undefined, {
                             month: "short",
@@ -193,7 +193,7 @@ export function ApiUsagePage({ apiKeys = [] }: ApiUsagePageProps) {
                           })
                         }
                       />
-                      <YAxis tick={{ fontSize: 11 }} />
+                      <YAxis tick={{ fontSize: 12 }} />
                       <Tooltip
                         formatter={(value: number) => [
                           value.toLocaleString(),
@@ -216,7 +216,7 @@ export function ApiUsagePage({ apiKeys = [] }: ApiUsagePageProps) {
                       <CartesianGrid strokeDasharray="3 3" vertical={false} />
                       <XAxis
                         dataKey="date"
-                        tick={{ fontSize: 11 }}
+                        tick={{ fontSize: 12 }}
                         tickFormatter={(v) =>
                           new Date(v).toLocaleDateString(undefined, {
                             month: "short",
@@ -224,7 +224,7 @@ export function ApiUsagePage({ apiKeys = [] }: ApiUsagePageProps) {
                           })
                         }
                       />
-                      <YAxis tick={{ fontSize: 11 }} />
+                      <YAxis tick={{ fontSize: 12 }} />
                       <Tooltip />
                       <Line
                         type="monotone"

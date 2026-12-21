@@ -8,9 +8,10 @@ import {
   submitInvoiceRating,
   type InvoiceRatingSummary,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const invoiceRatingQueryKey = (invoiceId: string) =>
-  ["invoice", invoiceId, "rating"] as const;
+  queryKeys.invoice.rating(invoiceId);
 
 export function useInvoiceRating(invoiceId: string, walletAddress?: string | null) {
   return useQuery({

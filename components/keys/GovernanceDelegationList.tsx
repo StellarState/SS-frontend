@@ -191,7 +191,7 @@ export function GovernanceDelegationList({
                   </span>
                   <span>({del.votingWeight} votes)</span>
                 </div>
-                <Badge variant={active ? "default" : "secondary"} className="text-[10px]">
+                <Badge variant={active ? "default" : "secondary"} className="text-xs">
                   {active ? "Active" : "Expired / Revoked"}
                 </Badge>
               </div>

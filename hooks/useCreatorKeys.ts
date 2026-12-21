@@ -17,14 +17,15 @@ import {
   type CreateProposalInput,
 } from "@/lib/api";
 import { PORTFOLIO_QUERY_KEY } from "@/hooks/usePortfolio";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const creatorKeyQueryKey = (keyId: string) => ["creator-key", keyId] as const;
+export const creatorKeyQueryKey = (keyId: string) => queryKeys.creatorKeys.detail(keyId);
 export const keySupplyQueryKey = (keyId: string) =>
-  ["creator-key", keyId, "supply"] as const;
+  queryKeys.creatorKeys.supply(keyId);
 export const keyProposalsQueryKey = (
   keyId: string,
   status: "active" | "closed"
-) => ["creator-key", keyId, "proposals", status] as const;
+) => queryKeys.creatorKeys.proposals(keyId, status);
 
 export function useCreatorKey(keyId: string, token?: string | null) {
   return useQuery({
@@ -50,7 +51,7 @@ export function useKeyWhitelistStatus(
   token?: string | null
 ) {
   return useQuery({
-    queryKey: ["creator-key", keyId, "whitelist", walletAddress],
+    queryKey: queryKeys.creatorKeys.whitelist(keyId, walletAddress),
     queryFn: () =>
       fetchKeyWhitelistStatus(keyId, walletAddress ?? "", token ?? undefined),
     enabled: Boolean(walletAddress),

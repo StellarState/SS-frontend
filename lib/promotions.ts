@@ -1,3 +1,4 @@
+import type { StorageLike } from "@/lib/storage";
 /**
  * Fee promotion rules (#600).
  *
@@ -34,7 +35,7 @@ export function dismissalKey(campaignId: string): string {
   return `${PROMO_DISMISSAL_PREFIX}${campaignId}`;
 }
 
-export function isDismissed(campaignId: string, storage: Storage): boolean {
+export function isDismissed(campaignId: string, storage: StorageLike): boolean {
   try {
     return storage.getItem(dismissalKey(campaignId)) === "1";
   } catch {
@@ -42,7 +43,7 @@ export function isDismissed(campaignId: string, storage: Storage): boolean {
   }
 }
 
-export function dismissCampaign(campaignId: string, storage: Storage): void {
+export function dismissCampaign(campaignId: string, storage: StorageLike): void {
   try {
     storage.setItem(dismissalKey(campaignId), "1");
   } catch {

@@ -14,11 +14,13 @@ import {
   pendingPushes,
   toTimestamp,
 } from "@/lib/accountSync";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const MAX_VIEWS = 20;
 const LS_KEY = "tipz_saved_views";
 const DELETED_KEY = "tipz_saved_views_deleted";
-const VIEWS_QUERY_KEY = ["saved-views"] as const;
+const VIEWS_QUERY_KEY = queryKeys.account.savedViews;
 
 export type { SavedView };
 
@@ -29,7 +31,7 @@ export type { SavedView };
 function readLocalViews(): SavedView[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = localStorage.getItem(LS_KEY);
+    const raw = getRawStorageItem(LS_KEY);
     return raw ? (JSON.parse(raw) as SavedView[]) : [];
   } catch {
     return [];
@@ -38,7 +40,7 @@ function readLocalViews(): SavedView[] {
 
 function writeLocalViews(views: SavedView[]): void {
   try {
-    localStorage.setItem(LS_KEY, JSON.stringify(views));
+    setRawStorageItem(LS_KEY, JSON.stringify(views));
   } catch {
     // Cache unavailable; the account copy still stands.
   }
@@ -46,7 +48,7 @@ function writeLocalViews(views: SavedView[]): void {
 
 function readDeletedIds(): string[] {
   try {
-    const raw = localStorage.getItem(DELETED_KEY);
+    const raw = getRawStorageItem(DELETED_KEY);
     return raw ? (JSON.parse(raw) as string[]) : [];
   } catch {
     return [];
@@ -55,7 +57,7 @@ function readDeletedIds(): string[] {
 
 function writeDeletedIds(ids: string[]): void {
   try {
-    localStorage.setItem(DELETED_KEY, JSON.stringify(ids));
+    setRawStorageItem(DELETED_KEY, JSON.stringify(ids));
   } catch {
     // Best effort.
   }

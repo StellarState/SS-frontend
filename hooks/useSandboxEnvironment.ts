@@ -11,11 +11,12 @@ import {
 } from "@/lib/sandbox/engine";
 import { isSandboxKey } from "@/lib/sandbox/credentials";
 import type { SandboxEventType } from "@/lib/sandbox/fixtures";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 
 function load(): SandboxState {
   if (typeof window === "undefined") return createInitialState();
   try {
-    const raw = window.localStorage.getItem(SANDBOX_STORAGE_KEY);
+    const raw = getRawStorageItem(SANDBOX_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as SandboxState;
       // Anything that is not a well-formed sandbox state is discarded.
@@ -29,7 +30,7 @@ function load(): SandboxState {
 
 function persist(state: SandboxState) {
   try {
-    window.localStorage.setItem(SANDBOX_STORAGE_KEY, JSON.stringify(state));
+    setRawStorageItem(SANDBOX_STORAGE_KEY, JSON.stringify(state));
   } catch {
     /* storage full or unavailable: keep working in memory */
   }

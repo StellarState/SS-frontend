@@ -1,4 +1,3 @@
-"use client";
 
 import { AdminToolPage } from "@/components/admin/AdminToolPage";
 import { DiscountRatesEditor } from "@/components/admin/DiscountRatesEditor";

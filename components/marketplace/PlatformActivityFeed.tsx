@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlatformActivity } from "@/hooks/usePlatformActivity";
 import type { PlatformActivityEventType } from "@/lib/api";
+import { QueryState, QueryStateEmpty, QueryStateError } from "@/components/common/QueryState";
 
 const EVENT_STYLES: Record<
   PlatformActivityEventType,
@@ -63,7 +64,8 @@ export function describePlatformEvent(event: {
 }
 
 export function PlatformActivityFeed({ limit = 20 }: { limit?: number }) {
-  const { data, isLoading } = usePlatformActivity(limit);
+  const query = usePlatformActivity(limit);
+  const { data } = query;
   const previousIdsRef = useRef<Set<string>>(new Set());
 
   const events = useMemo(() => {
@@ -89,7 +91,21 @@ export function PlatformActivityFeed({ limit = 20 }: { limit?: number }) {
     return fresh;
   }, [events]);
 
-  if (isLoading) {
+  const skeleton = (
+    <Card data-testid="platform-activity-loading" aria-busy="true">
+      <CardHeader>
+        <CardTitle>Platform Activity</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Skeleton key={`placeholder-${i}`} className="h-14 w-full" />
+        ))}
+      </CardContent>
+    </Card>
+  );
+
+  // #858: a failed request shows a retry instead of silently disappearing.
+  if (query.isLoading || (query.isError && data === undefined) || events.length === 0) {
     return (
       <Card data-testid="platform-activity-loading" aria-busy="true">
         <CardHeader>
@@ -101,10 +117,38 @@ export function PlatformActivityFeed({ limit = 20 }: { limit?: number }) {
           ))}
         </CardContent>
       </Card>
+      <QueryState
+        query={query}
+        loading={skeleton}
+        isEmpty={() => events.length === 0}
+        error={(props) => (
+          <Card data-testid="platform-activity-error">
+            <CardHeader>
+              <CardTitle>Platform Activity</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <QueryStateError {...props} title="Couldn't load platform activity" />
+            </CardContent>
+          </Card>
+        )}
+        empty={
+          <Card data-testid="platform-activity-empty">
+            <CardHeader>
+              <CardTitle>Platform Activity</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <QueryStateEmpty
+                title="No recent activity"
+                description="New listings, investments and settlements will appear here as they happen."
+              />
+            </CardContent>
+          </Card>
+        }
+      >
+        {() => null}
+      </QueryState>
     );
   }
-
-  if (!events || events.length === 0) return null;
 
   return (
     <Card data-testid="platform-activity-feed">

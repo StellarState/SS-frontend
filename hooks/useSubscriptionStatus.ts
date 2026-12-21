@@ -2,9 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchSubscriptionStatus, type SubscriptionStatus } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const subscriptionStatusQueryKey = (keyId: string, walletAddress: string) =>
-  ["subscription-status", keyId, walletAddress] as const;
+  queryKeys.creatorKeys.subscriptionStatus(keyId, walletAddress);
 
 /**
  * Fetches subscription status for a wallet against a specific key.

@@ -200,7 +200,7 @@ export function RestructureProposalCard({
                 : "—"}
             </dd>
             {isInvestor && (
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 From {investorClaim.toLocaleString()} XLM claim
               </p>
             )}

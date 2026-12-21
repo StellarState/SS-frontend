@@ -10,30 +10,30 @@ import {
   type ReserveObligationRecord,
   type ScheduledContributionRecord,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function reservePlanQueryKey(issuerId: string | null) {
-  return ["reserve-plan", issuerId] as const;
+  return queryKeys.issuer.reservePlan(issuerId);
 }
 
 export function useReservePlan(issuerId: string | null | undefined) {
   const queryClient = useQueryClient();
-  const key = reservePlanQueryKey(issuerId ?? null);
 
   const obligationsQuery = useQuery<ReserveObligationRecord[]>({
-    queryKey: [...key, "obligations"],
+    queryKey: queryKeys.issuer.reserveObligations(issuerId),
     queryFn: () => fetchIssuerObligations(issuerId as string),
     enabled: Boolean(issuerId),
     staleTime: 30 * 1000,
   });
 
   const contributionsQuery = useQuery<ScheduledContributionRecord[]>({
-    queryKey: [...key, "contributions"],
+    queryKey: queryKeys.issuer.reserveContributions(issuerId),
     queryFn: () => fetchScheduledContributions(issuerId as string),
     enabled: Boolean(issuerId),
     staleTime: 30 * 1000,
   });
 
-  const contributionsKey = [...key, "contributions"] as const;
+  const contributionsKey = queryKeys.issuer.reserveContributions(issuerId);
 
   const saveMutation = useMutation({
     mutationFn: (input: Omit<ScheduledContributionRecord, "id">) => {

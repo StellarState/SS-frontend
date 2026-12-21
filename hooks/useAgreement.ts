@@ -6,6 +6,7 @@ import {
   submitAgreementAcceptance,
   type AcceptedAgreementRecord,
 } from "@/lib/api/agreements";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 
 export const CURRENT_TERMS_VERSION = "2.1.0";
 
@@ -32,13 +33,13 @@ export function recordInvestmentTermsAcceptance(
   if (typeof window === "undefined") return null;
 
   try {
-    const acceptedRaw = localStorage.getItem(STORAGE_KEY_AGREEMENTS);
+    const acceptedRaw = getRawStorageItem(STORAGE_KEY_AGREEMENTS);
     const accepted: AcceptedAgreementRecord[] = acceptedRaw ? JSON.parse(acceptedRaw) : [];
     if (!Array.isArray(accepted)) return null;
     const agreement = accepted.find((record) => record.version === input.version);
     if (!agreement) return null;
 
-    const historyRaw = localStorage.getItem(STORAGE_KEY_INVESTMENT_TERMS);
+    const historyRaw = getRawStorageItem(STORAGE_KEY_INVESTMENT_TERMS);
     const history: InvestmentTermsAcceptanceRecord[] = historyRaw ? JSON.parse(historyRaw) : [];
     if (!Array.isArray(history)) return null;
 
@@ -50,7 +51,7 @@ export function recordInvestmentTermsAcceptance(
     if (history.some((entry) => entry.transactionHash === record.transactionHash)) {
       return history.find((entry) => entry.transactionHash === record.transactionHash) ?? null;
     }
-    localStorage.setItem(STORAGE_KEY_INVESTMENT_TERMS, JSON.stringify([...history, record]));
+    setRawStorageItem(STORAGE_KEY_INVESTMENT_TERMS, JSON.stringify([...history, record]));
     return record;
   } catch {
     return null;

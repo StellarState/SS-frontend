@@ -8,6 +8,8 @@ import type { GovernanceProposal } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useCastGovernanceVoteMutation } from "@/hooks/useCreatorKeys";
 import { Radio } from "@/components/ui/radio";
+import { DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 interface VoteModalProps {
   keyId: string;
@@ -36,12 +38,10 @@ export function VoteModal({
     }
   }, [open, proposal]);
 
-  if (!open || !proposal) return null;
-
   const votingWeight =
     effectiveWeightOverride !== undefined
       ? effectiveWeightOverride
-      : proposal.user_voting_weight ?? 0;
+      : proposal?.user_voting_weight ?? 0;
   const canSubmit =
     selectedOption !== null &&
     Boolean(address) &&
@@ -50,7 +50,7 @@ export function VoteModal({
     votingWeight > 0;
 
   const handleSubmit = async () => {
-    if (!address || selectedOption === null) return;
+    if (!address || selectedOption === null || !proposal) return;
     try {
       await voteMutation.mutateAsync({
         proposalId: proposal.id,
@@ -66,23 +66,25 @@ export function VoteModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
+    <ModalDialog
+      open={open && proposal !== null}
+      onOpenChange={onOpenChange}
+      preventClose={voteMutation.isPending}
     >
+      {proposal && (
       <Card className="w-full max-w-lg">
         <CardHeader>
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-medium text-muted-foreground">Cast Vote</p>
-              <h2 className="text-xl font-semibold">{proposal.title}</h2>
+              <DialogTitle className="text-xl font-semibold">{proposal.title}</DialogTitle>
             </div>
             <Button
               type="button"
               variant="ghost"
               size="icon"
               onClick={() => onOpenChange(false)}
+              disabled={voteMutation.isPending}
               aria-label="Close vote modal"
             >
               <X className="h-4 w-4" />
@@ -149,6 +151,7 @@ export function VoteModal({
           </div>
         </CardContent>
       </Card>
-    </div>
+      )}
+    </ModalDialog>
   );
 }

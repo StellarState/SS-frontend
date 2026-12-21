@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchInvoiceDetail, fetchPortfolio, type InvoiceDetail } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export type CashFlowRange = "3m" | "6m" | "12m";
 
@@ -23,7 +24,7 @@ export interface CashFlowDay {
 
 export function useExpectedCashFlow(range: CashFlowRange) {
   return useQuery({
-    queryKey: ["expected-cash-flow", range],
+    queryKey: queryKeys.investor.expectedCashFlow(range),
     queryFn: async () => {
       const portfolio = await fetchPortfolio();
       const active = portfolio.positions.filter((position) => position.status === "active");

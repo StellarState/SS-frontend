@@ -1,4 +1,3 @@
-"use client";
 
 import { ReferralProgramme } from "@/components/referrals/ReferralProgramme";
 

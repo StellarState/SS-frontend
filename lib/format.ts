@@ -5,7 +5,7 @@
  */
 export function formatXLM(amount: number | string | bigint): string {
   const num = typeof amount === "string" ? Number(amount) : Number(amount);
-  if (isNaN(num)) {
+  if (!Number.isFinite(num)) {
     return "0.00 XLM";
   }
 
@@ -24,7 +24,7 @@ export function formatXLM(amount: number | string | bigint): string {
  */
 export function formatUsdc(amount: number | string | null | undefined): string {
   const num = typeof amount === "string" ? Number(amount) : Number(amount ?? 0);
-  if (isNaN(num)) {
+  if (!Number.isFinite(num)) {
     return "0.00 USDC";
   }
 
@@ -40,7 +40,7 @@ export { formatStellarAmount, roundStellar, STELLAR_DECIMALS } from "./withholdi
 
 /** Formats a percentage rate (e.g. 8.25) as "8.25%". */
 export function formatPercent(value: number | null | undefined): string {
-  if (value === null || value === undefined || isNaN(value)) {
+  if (value === null || value === undefined || !Number.isFinite(value)) {
     return "N/A";
   }
   return `${value.toFixed(2)}%`;

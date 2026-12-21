@@ -1,4 +1,3 @@
-"use client";
 
 import { InvestorDashboard } from "@/components/dashboard/InvestorDashboard";
 import { SavingsGoalsDashboard } from "@/components/investor/SavingsGoalsDashboard";

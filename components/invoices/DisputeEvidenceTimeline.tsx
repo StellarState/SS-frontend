@@ -57,6 +57,7 @@ import {
   type UploadedEvidenceFile,
 } from "@/lib/api/disputeEvidence";
 import type { DisputeTimelineEvent } from "@/lib/disputeEvidence";
+import { Checkbox } from "@/components/ui/checkbox";
 
 interface DisputeEvidenceTimelineProps {
   invoiceId: string;
@@ -373,7 +374,7 @@ export function DisputeEvidenceTimeline({
             <div className="flex-1">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-medium text-muted-foreground">Required Action & Deadline</p>
-                <Badge variant="outline" className="text-[10px] uppercase font-mono">
+                <Badge variant="outline" className="text-xs uppercase font-mono">
                   {dispute.sla.requiredAction.targetRole}
                 </Badge>
               </div>
@@ -500,7 +501,7 @@ export function DisputeEvidenceTimeline({
                         {evt.evidenceType}
                       </Badge>
                       {evt.isConfidential && (
-                        <Badge variant="destructive" className="text-[10px]">
+                        <Badge variant="destructive" className="text-xs">
                           Confidential
                         </Badge>
                       )}
@@ -524,7 +525,7 @@ export function DisputeEvidenceTimeline({
                       <FileText className="h-5 w-5 text-primary" />
                       <div>
                         <div className="font-medium">{evt.payload.fileName}</div>
-                        <div className="font-mono text-[10px] text-muted-foreground">
+                        <div className="font-mono text-xs text-muted-foreground">
                           IPFS CID: {evt.payload.fileCid}
                         </div>
                       </div>
@@ -538,13 +539,13 @@ export function DisputeEvidenceTimeline({
                         Cryptographic Attestation
                       </div>
                       <p className="text-muted-foreground">{evt.payload.attestationClaim}</p>
-                      <div className="font-mono text-[10px] text-muted-foreground truncate">
+                      <div className="font-mono text-xs text-muted-foreground truncate">
                         Signature: {evt.payload.attestationSignature}
                       </div>
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between pt-1 border-t text-[11px] text-muted-foreground">
+                  <div className="flex items-center justify-between pt-1 border-t text-xs text-muted-foreground">
                     <span className="font-mono truncate max-w-xs">
                       Signer: {evt.actorAddress}
                     </span>

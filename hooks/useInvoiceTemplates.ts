@@ -6,19 +6,19 @@ import {
   listInvoiceTemplates,
   saveInvoiceTemplate,
 } from "@/lib/api/invoiceTemplates";
-import { somaQueryKeys } from "@/lib/somaQueryKeys";
+import { queryKeys } from "@/lib/queryKeys";
 import type { InvoiceTemplate } from "@/lib/invoiceTemplates";
 
 export function useInvoiceTemplates() {
   const queryClient = useQueryClient();
   const templates = useQuery({
-    queryKey: somaQueryKeys.invoiceTemplates,
+    queryKey: queryKeys.invoiceTemplates,
     queryFn: listInvoiceTemplates,
     staleTime: 30_000,
   });
 
   const setTemplates = (next: InvoiceTemplate[]) => {
-    queryClient.setQueryData(somaQueryKeys.invoiceTemplates, next);
+    queryClient.setQueryData(queryKeys.invoiceTemplates, next);
   };
 
   const save = useMutation({

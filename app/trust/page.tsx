@@ -1,11 +1,14 @@
-"use client";
 
 import { TrustPage } from "@/components/trust/TrustPage";
-import { usePageTitle } from "@/hooks/usePageTitle";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Trust and Security — StellarSettle",
+};
 
 /** Public trust and security page, reachable without signing in (issue #655). */
 export default function TrustRoute() {
-  usePageTitle("Trust and Security");
 
   return (
     <main className="container mx-auto px-4 py-8 pb-24 space-y-6">

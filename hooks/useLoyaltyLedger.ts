@@ -2,9 +2,10 @@
 
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchLoyaltyLedger } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function loyaltyLedgerQueryKey(wallet: string | null) {
-  return ["loyalty", "ledger", wallet] as const;
+  return queryKeys.investor.loyaltyLedger(wallet);
 }
 
 export function useLoyaltyLedger(wallet: string | null | undefined) {

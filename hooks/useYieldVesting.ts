@@ -8,12 +8,13 @@ import {
   fetchYieldVesting,
   type InvoiceYieldVesting,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const YIELD_VESTING_QUERY_KEY = ["yield-vesting"] as const;
+export const YIELD_VESTING_QUERY_KEY = queryKeys.investor.yieldVestingAll;
 
 export function useYieldVesting(walletAddress: string | null | undefined) {
   return useQuery({
-    queryKey: [...YIELD_VESTING_QUERY_KEY, walletAddress],
+    queryKey: queryKeys.investor.yieldVesting(walletAddress),
     queryFn: () => fetchYieldVesting(walletAddress!),
     enabled: Boolean(walletAddress),
     staleTime: 60 * 1000,

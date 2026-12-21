@@ -146,6 +146,10 @@ export function PlatformOnboardingTour() {
     else setCurrentStep((s) => s + 1);
   };
 
+  // Not a Dialog (#844): the tour spotlights a live page element through a
+  // cut-out in the dim layer and positions its card next to that element.
+  // A modal Dialog would aria-hide and dim the very element being pointed
+  // at, so this overlay stays custom; Escape still skips the tour.
   return (
     <div
       className="fixed inset-0 z-[100]"

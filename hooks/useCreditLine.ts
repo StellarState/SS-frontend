@@ -8,8 +8,9 @@ import {
   repayCreditLine,
 } from "@/lib/api/creditLine";
 import type { CreditLine } from "@/lib/creditLine";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const CREDIT_LINE_QUERY_KEY = ["issuer", "credit-line"] as const;
+export const CREDIT_LINE_QUERY_KEY = queryKeys.issuer.creditLine;
 
 export function useCreditLine() {
   return useQuery({

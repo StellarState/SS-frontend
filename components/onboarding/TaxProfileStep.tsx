@@ -145,7 +145,7 @@ export function TaxProfileStep({ onSuccess, onCancel }: TaxProfileStepProps) {
             className="w-full font-mono"
             required
           />
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Your TIN is encrypted and masked. Only the last four characters will be shown once saved.
           </p>
         </div>

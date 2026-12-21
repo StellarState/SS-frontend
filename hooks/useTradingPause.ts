@@ -7,8 +7,9 @@ import {
   fetchAdminKeyControls,
   proposeKeyPause,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const adminKeyControlsQueryKey = ["admin-key-controls"] as const;
+export const adminKeyControlsQueryKey = queryKeys.admin.keyControls;
 
 export function useAdminKeyControls(token?: string | null) {
   return useQuery({

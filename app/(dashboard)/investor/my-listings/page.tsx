@@ -1,7 +1,11 @@
-"use client";
 
 import { MyListings } from "@/components/marketplace/MyListings";
-import { usePageTitle } from "@/hooks/usePageTitle";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "My Listings — StellarSettle",
+};
 
 /**
  * Investor's secondary-market listings (issue #428).
@@ -10,7 +14,6 @@ import { usePageTitle } from "@/hooks/usePageTitle";
  * edit-price / cancel actions, a sold archive, and total pending proceeds.
  */
 export default function MyListingsPage() {
-  usePageTitle("My Listings");
 
   return (
     <main className="container mx-auto px-4 py-8 pb-24">

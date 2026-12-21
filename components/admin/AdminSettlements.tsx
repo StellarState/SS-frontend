@@ -16,8 +16,9 @@ import {
   approveSettlement,
   type SettlementInvoiceRow,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const ADMIN_SETTLEMENTS_QUERY_KEY = ["admin", "settlements"] as const;
+export const ADMIN_SETTLEMENTS_QUERY_KEY = queryKeys.admin.settlements;
 
 interface AdminSettlementsProps {
   isAdmin?: boolean;

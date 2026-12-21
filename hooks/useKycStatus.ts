@@ -11,15 +11,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchSellerKycStatus, type SellerKycStatus } from "@/lib/api";
 import { useWallet } from "@/context/WalletContext";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const KYC_STATUS_QUERY_KEY = ["kyc", "status"] as const;
+export const KYC_STATUS_QUERY_KEY = queryKeys.kyc.statusAll;
 
 export function useKycStatus(options: { enabled?: boolean } = {}) {
   const { address } = useWallet();
   const { enabled = true } = options;
 
   return useQuery<SellerKycStatus>({
-    queryKey: [...KYC_STATUS_QUERY_KEY, address],
+    queryKey: queryKeys.kyc.status(address),
     queryFn: () => fetchSellerKycStatus(),
     // KYC is scoped to the connected wallet, so never cache across wallets.
     enabled: enabled && Boolean(address),

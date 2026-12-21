@@ -1,10 +1,13 @@
-"use client";
 
 import { HelpCentre } from "@/components/help/HelpCentre";
-import { usePageTitle } from "@/hooks/usePageTitle";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Help Centre — StellarSettle",
+};
 
 export default function HelpCentrePage() {
-  usePageTitle("Help Centre");
 
   return <HelpCentre />;
 }

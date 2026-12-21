@@ -3,16 +3,17 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchAccreditationStatus, isAccreditedForInvoice, type AccreditationStatus, type AccreditationTier } from "@/lib/api";
 import { useWallet } from "@/context/WalletContext";
+import { queryKeys } from "@/lib/queryKeys";
 export { isAccreditationExpired } from "@/lib/accreditation";
 
-export const ACCREDITATION_QUERY_KEY = ["accreditation"] as const;
+export const ACCREDITATION_QUERY_KEY = queryKeys.kyc.accreditationAll;
 
 export function useAccreditationStatus(options: { enabled?: boolean } = {}) {
   const { address } = useWallet();
   const { enabled = true } = options;
 
   return useQuery<AccreditationStatus>({
-    queryKey: [...ACCREDITATION_QUERY_KEY, address],
+    queryKey: queryKeys.kyc.accreditation(address),
     queryFn: () => fetchAccreditationStatus(address!),
     enabled: enabled && Boolean(address),
     staleTime: Infinity,

@@ -1,3 +1,4 @@
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 /**
  * Multi-currency display (#437)
  *
@@ -100,7 +101,7 @@ function isValidRate(value: unknown): value is number {
 export function readStoredCurrency(): Currency | null {
   try {
     if (typeof window === "undefined") return null;
-    const value = window.localStorage.getItem(CURRENCY_STORAGE_KEY);
+    const value = getRawStorageItem(CURRENCY_STORAGE_KEY);
     // Ignore anything that is not a known currency (tampered or old values).
     return isCurrency(value) ? value : null;
   } catch {
@@ -111,7 +112,7 @@ export function readStoredCurrency(): Currency | null {
 export function writeStoredCurrency(currency: Currency): void {
   try {
     if (typeof window === "undefined") return;
-    window.localStorage.setItem(CURRENCY_STORAGE_KEY, currency);
+    setRawStorageItem(CURRENCY_STORAGE_KEY, currency);
   } catch {
     // Preference simply won't persist; the in-memory choice still applies.
   }
@@ -120,7 +121,7 @@ export function writeStoredCurrency(currency: Currency): void {
 export function readStoredRate(): ExchangeRate | null {
   try {
     if (typeof window === "undefined") return null;
-    const raw = window.localStorage.getItem(RATE_STORAGE_KEY);
+    const raw = getRawStorageItem(RATE_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<ExchangeRate>;
     if (!isValidRate(parsed?.rate) || typeof parsed.fetchedAt !== "number") return null;
@@ -145,7 +146,7 @@ export function readStoredRate(): ExchangeRate | null {
 export function writeStoredRate(rate: ExchangeRate): void {
   try {
     if (typeof window === "undefined") return;
-    window.localStorage.setItem(RATE_STORAGE_KEY, JSON.stringify(rate));
+    setRawStorageItem(RATE_STORAGE_KEY, JSON.stringify(rate));
   } catch {
     // Cache is best-effort only.
   }

@@ -76,9 +76,9 @@ export function IssuerEarningsDashboard() {
       toast.success(result.transaction_hash ? `Withdrawal submitted — tx ${result.transaction_hash.slice(0, 10)}…` : "Withdrawal submitted");
       queryClient.invalidateQueries({ queryKey: ["issuer-earnings", jwt] });
     },
-    onError: (err: any) => {
+    onError: (err) => {
       setWithdrawingId(null);
-      toast.error(err?.message ?? "Withdrawal failed");
+      toast.error(err.message || "Withdrawal failed");
     },
   });
 

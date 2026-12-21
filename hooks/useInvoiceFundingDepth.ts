@@ -2,12 +2,13 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchInvoiceFundingDepth } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const FUNDING_DEPTH_POLL_INTERVAL_MS = 30_000;
 
 export function useInvoiceFundingDepth(invoiceId: string | null | undefined) {
   return useQuery({
-    queryKey: ["invoice-funding-depth", invoiceId],
+    queryKey: queryKeys.invoice.fundingDepth(invoiceId),
     queryFn: ({ signal }) => fetchInvoiceFundingDepth(invoiceId as string, signal),
     enabled: Boolean(invoiceId),
     refetchInterval: FUNDING_DEPTH_POLL_INTERVAL_MS,

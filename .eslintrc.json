@@ -1,15 +1,26 @@
 {
   "extends": "next/core-web-vitals",
+  "plugins": [
+    "@typescript-eslint"
+  ],
   "overrides": [
     {
-      "files": ["components/ui/**/*.tsx"],
+      "files": [
+        "components/ui/**/*.tsx"
+      ],
       "rules": {
         "no-restricted-syntax": "off"
       }
     },
     {
-      "files": ["lib/api/**/*.ts"],
-      "excludedFiles": ["lib/api/shared.ts", "lib/api/**/*.test.ts", "lib/api/__tests__/**"],
+      "files": [
+        "lib/api/**/*.ts"
+      ],
+      "excludedFiles": [
+        "lib/api/shared.ts",
+        "lib/api/**/*.test.ts",
+        "lib/api/__tests__/**"
+      ],
       "rules": {
         "no-restricted-syntax": [
           "error",
@@ -25,16 +36,68 @@
       }
     },
     {
-      "files": ["lib/api/shared.ts"],
+      "files": [
+        "lib/api/shared.ts"
+      ],
       "rules": {
         "no-restricted-syntax": "off"
       }
     },
     {
-      "files": ["**/__tests__/**/*.{ts,tsx}", "**/*.test.{ts,tsx}"],
+      "files": [
+        "hooks/**/*.ts",
+        "hooks/**/*.tsx"
+      ],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "message": "Use the shared UI controls (Button, Input, NativeSelect/Select, Textarea, Checkbox, Radio, Slider from @/components/ui) instead of raw form elements.",
+            "selector": "JSXOpeningElement[name.name=/^(input|select|button|textarea)$/]"
+          },
+          {
+            "message": "Use a stable record ID as the React key instead of the array index. Static placeholder lists may use a descriptive string key.",
+            "selector": "JSXAttribute[name.name='key'] > JSXExpressionContainer > Identifier[name=/^(index|idx|i)$/]"
+          },
+          {
+            "message": "Build query keys with the factory in @/lib/queryKeys instead of an inline array (#852).",
+            "selector": "Property[key.name=/^(queryKey|mutationKey)$/] > ArrayExpression"
+          },
+          {
+            "message": "Build query keys with the factory in @/lib/queryKeys instead of an inline array (#852).",
+            "selector": "CallExpression[callee.property.name=/^(setQueryData|getQueryData|setQueriesData)$/] > ArrayExpression.arguments:first-child"
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/__tests__/**/*.{ts,tsx}",
+        "**/*.test.{ts,tsx}",
+        "**/*.spec.{ts,tsx}",
+        "tests/**/*.{ts,tsx}",
+        "test/**/*.{ts,tsx}"
+      ],
       "rules": {
         "no-restricted-properties": "off",
-        "no-restricted-syntax": "off"
+        "no-restricted-syntax": "off",
+        "@typescript-eslint/no-explicit-any": "off"
+      }
+    },
+    {
+      "files": [
+        "lib/logger.ts",
+        "scripts/**/*",
+        "**/__tests__/**/*.{ts,tsx}",
+        "**/*.test.{ts,tsx}",
+        "**/*.spec.{ts,tsx}",
+        "tests/**/*.{ts,tsx}",
+        "test/**/*.{ts,tsx}",
+        "*.config.{ts,mjs,js}",
+        "vitest.setup.ts"
+      ],
+      "rules": {
+        "no-console": "off"
       }
     }
   ],
@@ -78,6 +141,8 @@
         "message": "Import API_BASE or use apiClient from @/lib/api/shared instead of reading NEXT_PUBLIC_API_URL directly.",
         "selector": "MemberExpression[object.object.name='process'][object.property.name='env'][property.name='NEXT_PUBLIC_API_URL']"
       }
-    ]
+    ],
+    "@typescript-eslint/no-explicit-any": "error",
+    "no-console": "error"
   }
 }

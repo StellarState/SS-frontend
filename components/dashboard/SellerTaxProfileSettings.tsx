@@ -7,8 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { fetchSellerTaxProfile, saveSellerTaxProfile } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-const PROFILE_KEY = ["seller-tax-profile"] as const;
+const PROFILE_KEY = queryKeys.issuer.sellerTaxProfile;
 
 export function SellerTaxProfileSettings({ previewAmount = 0 }: { previewAmount?: number }) {
   const queryClient = useQueryClient();

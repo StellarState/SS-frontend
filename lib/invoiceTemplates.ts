@@ -1,3 +1,4 @@
+import type { StorageLike } from "@/lib/storage";
 /** Reusable invoice template helpers (#609). */
 
 export interface InvoiceTemplate {
@@ -65,7 +66,7 @@ export function duplicateInvoice<T extends Record<string, unknown>>(invoice: T):
 
 export const TEMPLATE_STORAGE_KEY = "ss:invoice-templates:v1";
 
-export function readTemplates(storage: Storage): InvoiceTemplate[] {
+export function readTemplates(storage: StorageLike): InvoiceTemplate[] {
   try {
     const raw = storage.getItem(TEMPLATE_STORAGE_KEY);
     if (!raw) return [];
@@ -82,7 +83,7 @@ export function readTemplates(storage: Storage): InvoiceTemplate[] {
   }
 }
 
-export function writeTemplates(storage: Storage, templates: readonly InvoiceTemplate[]): void {
+export function writeTemplates(storage: StorageLike, templates: readonly InvoiceTemplate[]): void {
   try {
     storage.setItem(TEMPLATE_STORAGE_KEY, JSON.stringify(templates));
   } catch {

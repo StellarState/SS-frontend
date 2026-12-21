@@ -14,6 +14,7 @@ import {
 } from "@/lib/api";
 import { detectStateChange, type WatchlistStateChange } from "@/lib/watchlist";
 import { useStellarWallet } from "./useStellarWallet";
+import { queryKeys } from "@/lib/queryKeys";
 
 /**
  * Investor watchlist (#474).
@@ -24,10 +25,10 @@ import { useStellarWallet } from "./useStellarWallet";
  * immediately and rolls back if the registry call fails.
  */
 
-export const WATCHLIST_QUERY_KEY = ["watchlist"] as const;
+export const WATCHLIST_QUERY_KEY = queryKeys.investor.watchlistAll;
 
 export function watchlistQueryKey(address: string | null) {
-  return ["watchlist", address] as const;
+  return queryKeys.investor.watchlist(address);
 }
 
 export function watchlistInvoicesQueryKey(
@@ -36,7 +37,7 @@ export function watchlistInvoicesQueryKey(
 ) {
   // Sorted so the key is stable regardless of the order the registry returned
   // its entries in.
-  return ["watchlist-invoices", address, [...ids].sort().join(",")] as const;
+  return queryKeys.investor.watchlistInvoices(address, [...ids].sort().join(","));
 }
 
 export interface WatchedInvoice {

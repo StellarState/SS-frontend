@@ -279,7 +279,7 @@ export function InvoiceDiscussionThread({
                   Details
                 </Label>
                 <span
-                  className="text-[11px] text-muted-foreground"
+                  className="text-xs text-muted-foreground"
                   data-testid="char-countdown"
                 >
                   {MAX_COMMENT_LENGTH - newContent.length} characters left
@@ -388,14 +388,14 @@ export function InvoiceDiscussionThread({
                       {thread.isResolved && (
                         <Badge
                           variant="outline"
-                          className="text-green-600 border-green-600 text-[10px] gap-1"
+                          className="text-green-600 border-green-600 text-xs gap-1"
                           data-testid="resolved-badge"
                         >
                           <CheckCircle2 className="h-3 w-3" /> Resolved
                         </Badge>
                       )}
                     </h3>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       Started by {truncateAddress(thread.authorAddress)} ·{" "}
                       {new Date(thread.createdAt).toLocaleDateString()}
                     </p>
@@ -424,18 +424,18 @@ export function InvoiceDiscussionThread({
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[11px] font-medium">
+                          <span className="font-mono text-xs font-medium">
                             {truncateAddress(comment.authorAddress)}
                           </span>
                           {comment.isIssuer && (
                             <Badge
-                              className="bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 text-[10px] gap-1 px-1.5 py-0"
+                              className="bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 text-xs gap-1 px-1.5 py-0"
                               data-testid="issuer-verified-badge"
                             >
                               <BadgeCheck className="h-3 w-3" /> Verified Issuer
                             </Badge>
                           )}
-                          <span className="text-[10px] text-muted-foreground">
+                          <span className="text-xs text-muted-foreground">
                             {new Date(comment.createdAt).toLocaleTimeString([], {
                               hour: "2-digit",
                               minute: "2-digit",
@@ -453,7 +453,7 @@ export function InvoiceDiscussionThread({
                                 );
                                 setEditContent(comment.content);
                               }}
-                              className="text-muted-foreground hover:text-foreground flex items-center gap-0.5 text-[10px]"
+                              className="text-muted-foreground hover:text-foreground flex items-center gap-0.5 text-xs"
                               data-testid={`edit-btn-${comment.id}`}
                             >
                               <Pencil className="h-2.5 w-2.5" /> Edit
@@ -463,7 +463,7 @@ export function InvoiceDiscussionThread({
                             <Button variant="ghost"
                               type="button"
                               onClick={() => void handleDeleteComment(thread.id, comment.id)}
-                              className="text-muted-foreground hover:text-destructive flex items-center gap-0.5 text-[10px]"
+                              className="text-muted-foreground hover:text-destructive flex items-center gap-0.5 text-xs"
                               data-testid={`delete-btn-${comment.id}`}
                             >
                               <Trash2 className="h-2.5 w-2.5" /> Delete
@@ -477,7 +477,7 @@ export function InvoiceDiscussionThread({
                                   reportingCommentId === comment.id ? null : comment.id,
                                 )
                               }
-                              className="text-muted-foreground hover:text-destructive flex items-center gap-0.5 text-[10px]"
+                              className="text-muted-foreground hover:text-destructive flex items-center gap-0.5 text-xs"
                               data-testid={`report-btn-${comment.id}`}
                             >
                               <Flag className="h-2.5 w-2.5" /> Report
@@ -509,7 +509,7 @@ export function InvoiceDiscussionThread({
                           />
                           <Button
                             size="sm"
-                            className="h-7 text-[10px]"
+                            className="h-7 text-xs"
                             onClick={() => void handleEditComment(thread.id, comment.id)}
                             data-testid={`save-edit-${comment.id}`}
                           >
@@ -518,7 +518,7 @@ export function InvoiceDiscussionThread({
                           <Button
                             size="sm"
                             variant="ghost"
-                            className="h-7 text-[10px]"
+                            className="h-7 text-xs"
                             onClick={() => setEditingCommentId(null)}
                           >
                             Cancel
@@ -529,7 +529,7 @@ export function InvoiceDiscussionThread({
                       {/* Moderation report form */}
                       {reportingCommentId === comment.id && (
                         <div className="mt-2 rounded border border-destructive/30 bg-destructive/5 p-2 space-y-2">
-                          <p className="font-semibold text-destructive text-[11px] flex items-center gap-1">
+                          <p className="font-semibold text-destructive text-xs flex items-center gap-1">
                             <AlertTriangle className="h-3 w-3" /> Report Comment to Moderators
                           </p>
                           <Input
@@ -545,7 +545,7 @@ export function InvoiceDiscussionThread({
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-6 text-[10px]"
+                              className="h-6 text-xs"
                               onClick={() => setReportingCommentId(null)}
                             >
                               Cancel
@@ -553,7 +553,7 @@ export function InvoiceDiscussionThread({
                             <Button
                               variant="destructive"
                               size="sm"
-                              className="h-6 text-[10px]"
+                              className="h-6 text-xs"
                               onClick={() => handleReportComment(thread.id, comment.id)}
                               data-testid={`confirm-report-${comment.id}`}
                             >

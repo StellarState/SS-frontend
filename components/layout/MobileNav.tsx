@@ -7,6 +7,8 @@ import { useState } from "react";
 import { useUnreadCount } from "@/hooks/useNotifications";
 import { useStellarWallet } from "@/hooks/useStellarWallet";
 import { Button } from "@/components/ui/button";
+import { ModalSheet } from "@/components/ui/modal-dialog";
+import { SheetTitle } from "@/components/ui/sheet";
 
 const TABS = [
   { href: "/marketplace", label: "Marketplace", icon: Home },
@@ -41,35 +43,35 @@ export function MobileNav() {
         className="fixed top-3 left-3 z-50 flex h-10 w-10 items-center justify-center rounded-lg border bg-background/95 backdrop-blur md:hidden"
         onClick={() => setDrawerOpen(!drawerOpen)}
         aria-label="Toggle menu"
+        aria-expanded={drawerOpen}
+        aria-haspopup="dialog"
         data-testid="mobile-menu-toggle"
       >
         {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </Button>
 
       {/* Slide-in drawer for secondary links */}
-      {drawerOpen && (
-        <div className="fixed inset-0 z-40 md:hidden" onClick={() => setDrawerOpen(false)}>
-          <div className="absolute inset-0 bg-black/40" />
-          <div
-            className="absolute top-0 left-0 h-full w-64 bg-background border-r p-4 pt-16 space-y-2"
-            onClick={(e) => e.stopPropagation()}
+      <ModalSheet
+        open={drawerOpen}
+        onOpenChange={setDrawerOpen}
+        side="left"
+        showCloseButton
+        className="w-64 gap-0 border-r p-4 pt-16 md:hidden"
+      >
+        <SheetTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+          More
+        </SheetTitle>
+        {SECONDARY_LINKS.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+            onClick={() => setDrawerOpen(false)}
           >
-            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-              More
-            </p>
-            {SECONDARY_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
-                onClick={() => setDrawerOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
+            {link.label}
+          </Link>
+        ))}
+      </ModalSheet>
 
       {/* Bottom tab bar */}
       <nav
@@ -91,7 +93,7 @@ export function MobileNav() {
               <Link
                 key={tab.href}
                 href={tab.href}
-                className={`flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] transition-colors ${
+                className={`flex flex-col items-center gap-0.5 px-3 py-1 text-xs transition-colors ${
                   isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                 }`}
                 data-testid={`mobile-tab-${tab.label.toLowerCase()}`}
@@ -99,7 +101,7 @@ export function MobileNav() {
                 <div className="relative">
                   <Icon className="h-5 w-5" />
                   {showBadge && (
-                    <span className="absolute -top-1 -right-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-destructive px-0.5 text-[8px] font-bold text-destructive-foreground">
+                    <span className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-xs font-bold text-destructive-foreground">
                       {unreadCount > 99 ? "99+" : unreadCount}
                     </span>
                   )}

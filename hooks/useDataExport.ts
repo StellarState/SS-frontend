@@ -9,8 +9,9 @@ import {
 } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const DATA_EXPORT_QUERY_KEY = ["data-export", "status"] as const;
+export const DATA_EXPORT_QUERY_KEY = queryKeys.account.dataExport;
 
 export function useDataExport() {
   const { jwt } = useAuth();

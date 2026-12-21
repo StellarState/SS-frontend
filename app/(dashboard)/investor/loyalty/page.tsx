@@ -1,4 +1,3 @@
-"use client";
 
 import { LoyaltyTierPage } from "@/components/investor/LoyaltyTierPage";
 

@@ -13,9 +13,10 @@ import {
   normalizeAlertPreferences,
   normalizeMaturityReminderDays,
 } from "@/lib/alertPreferences";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function alertPreferencesQueryKey(address: string | null) {
-  return ["alert-preferences", address] as const;
+  return queryKeys.account.alertPreferences(address);
 }
 
 /**

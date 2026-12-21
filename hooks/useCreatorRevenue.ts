@@ -2,9 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchCreatorRevenue } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const creatorRevenueQueryKey = (keyId: string) =>
-  ["creator-key", keyId, "revenue"] as const;
+  queryKeys.creatorKeys.revenue(keyId);
 
 export function useCreatorRevenue(keyId: string, token?: string | null) {
   return useQuery({

@@ -37,9 +37,10 @@ import {
 } from "@/lib/api";
 import { NETWORK_LABELS } from "@/lib/stellar/network";
 import { NativeSelect } from "@/components/ui/native-select";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const ACCOUNT_PROFILE_QUERY_KEY = ["account-profile"] as const;
-export const ACCOUNT_SESSIONS_QUERY_KEY = ["account-sessions"] as const;
+export const ACCOUNT_PROFILE_QUERY_KEY = queryKeys.account.profile;
+export const ACCOUNT_SESSIONS_QUERY_KEY = queryKeys.account.sessions;
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 

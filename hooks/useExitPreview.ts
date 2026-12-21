@@ -4,9 +4,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { fetchExitPreview, withdrawCommitment } from "@/lib/api";
 import { EXIT_PREVIEW_REFETCH_MS } from "@/lib/exitFee";
+import { invalidateTargets, invalidationTargets, queryKeys } from "@/lib/queryKeys";
 
 export const exitPreviewQueryKey = (invoiceId: string, wallet: string | null | undefined) =>
-  ["invoice", invoiceId, "exit-preview", wallet ?? null] as const;
+  queryKeys.invoice.exitPreview(invoiceId, wallet);
 
 /**
  * Contract preview of the early-exit fee and refund (#593). Refetched every
@@ -34,8 +35,8 @@ export function useWithdrawCommitmentMutation(invoiceId: string) {
     mutationFn: ({ wallet }: { wallet: string }) => withdrawCommitment(invoiceId, wallet),
     onSuccess: () => {
       toast.success("Commitment withdrawn");
-      queryClient.invalidateQueries({ queryKey: ["invoice", invoiceId] });
-      queryClient.invalidateQueries({ queryKey: ["portfolio"] });
+      // #852: withdrawing reverses an investment, so refresh the same views.
+      invalidateTargets(queryClient, invalidationTargets.investment(invoiceId));
     },
   });
 }

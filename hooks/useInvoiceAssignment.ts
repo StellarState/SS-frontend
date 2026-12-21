@@ -12,13 +12,14 @@ import {
   type InvoiceAssignmentConsents,
   type InvoiceAssignmentParty,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 const fallbackQueryClient = new QueryClient({
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
 });
 
 export function invoiceAssignmentQueryKey(invoiceId: string) {
-  return ["invoice-assignment", invoiceId] as const;
+  return queryKeys.invoice.assignment(invoiceId);
 }
 
 const DEFAULT_CONSENTS: InvoiceAssignmentConsents = {
@@ -77,7 +78,7 @@ export function useInvoiceAssignment(invoiceId: string) {
       }) => consentInvoiceAssignment(invoiceId, { party, wallet }),
       onSuccess: (updated) => {
         queryClient.setQueryData(key, updated);
-        queryClient.invalidateQueries({ queryKey: ["invoice", invoiceId] });
+        queryClient.invalidateQueries({ queryKey: queryKeys.invoice.detail(invoiceId) });
         toast.success("Assignment consent recorded");
       },
       onError: () => {

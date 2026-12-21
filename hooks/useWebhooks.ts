@@ -1,6 +1,7 @@
 "use client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { queryKeys } from "@/lib/queryKeys";
 
 export interface WebhookDelivery {
   id: string;
@@ -24,7 +25,7 @@ export interface CreateWebhookInput {
   events: string[];
 }
 
-const WEBHOOKS_QUERY_KEY = ["webhooks"] as const;
+const WEBHOOKS_QUERY_KEY = queryKeys.account.webhooks;
 
 async function fetchWebhooks(): Promise<Webhook[]> {
   const res = await fetch("/api/webhooks");

@@ -7,10 +7,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "lint:design": "node scripts/check-design-tokens.mjs",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "perf:lighthouse": "npx --yes @lhci/cli@0.14.0 collect && npx --yes @lhci/cli@0.14.0 assert",
+    "perf:report": "node scripts/lighthouse-report.mjs",
+    "perf:baseline": "node scripts/lighthouse-report.mjs --write-baseline",
+    "audit:deps": "npm audit --audit-level=high",
+    "lockfile:check": "npm ci --dry-run",
     "shadcn:add": "npx shadcn@latest add button input textarea label card select checkbox radio-group table dialog sheet alert badge avatar skeleton separator tabs dropdown-menu popover form tooltip sonner -y"
   },
   "dependencies": {
@@ -53,14 +59,16 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@vitest/coverage-v8": "^4.1.10",
+    "@typescript-eslint/eslint-plugin": "^8.57.0",
     "eslint": "^8.57.0",
     "eslint-config-next": "^15.0.0",
     "jsdom": "^29.1.1",
+    "msw": "^3.0.12",
     "postcss": "^8.4.47",
     "tailwindcss": "^4.0.0",
     "tw-animate-css": "^1.0.0",
     "typescript": "^5.7.0",
-    "vitest": "^4.1.10",
-    "@vitest/coverage-v8": "^4.1.10"
+    "vitest": "^4.1.10"
   }
 }

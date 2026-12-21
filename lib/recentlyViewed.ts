@@ -1,3 +1,4 @@
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 const STORAGE_KEY = "recently_viewed";
 const MAX_ENTRIES = 5;
 const STALE_DAYS = 7;
@@ -12,7 +13,7 @@ export interface RecentlyViewedInvoice {
 
 function getEntries(): RecentlyViewedInvoice[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = getRawStorageItem(STORAGE_KEY);
     if (!raw) return [];
     return JSON.parse(raw) as RecentlyViewedInvoice[];
   } catch {
@@ -28,7 +29,7 @@ export function recordView(invoice: Omit<RecentlyViewedInvoice, "viewedAt">) {
       { ...invoice, viewedAt: new Date().toISOString() },
       ...filtered,
     ].slice(0, MAX_ENTRIES);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    setRawStorageItem(STORAGE_KEY, JSON.stringify(updated));
   } catch {
     // localStorage unavailable
   }
@@ -40,7 +41,7 @@ export function getRecentViews(): RecentlyViewedInvoice[] {
     const cutoff = Date.now() - STALE_DAYS * 24 * 60 * 60 * 1000;
     const fresh = all.filter((e) => new Date(e.viewedAt).getTime() > cutoff);
     if (fresh.length < all.length) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+      setRawStorageItem(STORAGE_KEY, JSON.stringify(fresh));
     }
     return fresh.slice(0, 3);
   } catch {

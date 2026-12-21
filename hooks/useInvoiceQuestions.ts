@@ -9,6 +9,7 @@ import { API_BASE } from "@/lib/api/shared";
  */
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { queryKeys } from "@/lib/queryKeys";
 
 
 export interface InvoiceQuestion {
@@ -32,7 +33,7 @@ export interface QuestionsPage {
 }
 
 export const questionsQueryKey = (invoiceId: string) =>
-  ["invoice", invoiceId, "questions"] as const;
+  queryKeys.invoice.questions(invoiceId);
 
 /** Fetches one page of questions for an invoice. */
 async function fetchInvoiceQuestions(

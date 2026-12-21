@@ -2,9 +2,10 @@
 
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchLimitOrderHistory } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export function limitOrderHistoryQueryKey(walletAddress: string | null) {
-  return ["limit-orders", "history", walletAddress] as const;
+  return queryKeys.limitOrders.history(walletAddress);
 }
 
 export function useLimitOrderHistory(

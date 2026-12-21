@@ -2,10 +2,11 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { ApiNotFoundError, fetchIssuerProfile } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const ISSUER_PROFILE_STALE_TIME = 5 * 60 * 1000;
 
-export const issuerProfileQueryKey = (id: string) => ["issuer", id] as const;
+export const issuerProfileQueryKey = (id: string) => queryKeys.issuers.detail(id);
 
 /**
  * Loads a public issuer profile. A 404 is a real answer ("no such issuer"), so

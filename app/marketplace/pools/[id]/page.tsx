@@ -1,10 +1,8 @@
-"use client";
 
-import { useParams } from "next/navigation";
 import { PoolDetail } from "@/components/pools/PoolDetail";
 
-export default function PoolDetailPage() {
-  const params = useParams<{ id: string }>();
+export default async function PoolDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
 
   return (
     <main className="container mx-auto px-4 py-8 pb-24">

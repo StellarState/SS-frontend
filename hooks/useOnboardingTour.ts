@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { getRawStorageItem, setRawStorageItem, removeRawStorageItem } from "@/lib/storage";
 
 export const ONBOARDING_TOUR_STORAGE_KEY = "stellarsettle.onboarding-tour-completed";
 export const ONBOARDING_TOUR_REPLAY_EVENT = "stellarsettle:replay-onboarding-tour";
 
 export function isOnboardingTourCompleted(): boolean {
   try {
-    return window.localStorage.getItem(ONBOARDING_TOUR_STORAGE_KEY) === "true";
+    return getRawStorageItem(ONBOARDING_TOUR_STORAGE_KEY) === "true";
   } catch {
     return false;
   }
@@ -15,7 +16,7 @@ export function isOnboardingTourCompleted(): boolean {
 
 export function markOnboardingTourCompleted(): void {
   try {
-    window.localStorage.setItem(ONBOARDING_TOUR_STORAGE_KEY, "true");
+    setRawStorageItem(ONBOARDING_TOUR_STORAGE_KEY, "true");
   } catch {
     // Storage unavailable — tour will simply show again.
   }
@@ -23,7 +24,7 @@ export function markOnboardingTourCompleted(): void {
 
 export function clearOnboardingTourCompleted(): void {
   try {
-    window.localStorage.removeItem(ONBOARDING_TOUR_STORAGE_KEY);
+    removeRawStorageItem(ONBOARDING_TOUR_STORAGE_KEY);
   } catch {
     // ignore
   }

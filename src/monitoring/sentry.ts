@@ -1,5 +1,6 @@
 import * as Sentry from "@sentry/react";
 import type { ErrorEvent, EventHint } from "@sentry/react";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 
 export const CONSENT_STORAGE_KEY = "ss-error-reporting-consent";
 
@@ -25,10 +26,10 @@ export function getSentryDsn(): string {
 export function hasErrorReportingConsent(): boolean {
   if (typeof window === "undefined") return true;
   try {
-    const val = localStorage.getItem(CONSENT_STORAGE_KEY);
+    const val = getRawStorageItem(CONSENT_STORAGE_KEY);
     if (val === "false") return false;
     // Also support underscore variant
-    const valUnderscore = localStorage.getItem("ss_error_reporting_consent");
+    const valUnderscore = getRawStorageItem("ss_error_reporting_consent");
     if (valUnderscore === "false") return false;
     return true;
   } catch {
@@ -39,7 +40,7 @@ export function hasErrorReportingConsent(): boolean {
 export function setErrorReportingConsent(consent: boolean): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(CONSENT_STORAGE_KEY, consent ? "true" : "false");
+    setRawStorageItem(CONSENT_STORAGE_KEY, consent ? "true" : "false");
   } catch {
     // ignore
   }

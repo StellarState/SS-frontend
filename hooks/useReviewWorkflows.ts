@@ -24,16 +24,17 @@ import {
   type NegotiatedOfferStatus,
   type ScreeningStatus,
 } from "@/lib/api/reviewWorkflows";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const SCREENING_QUERY_KEY = ["admin", "screening"] as const;
-export const ADMIN_DISPUTES_QUERY_KEY = ["admin", "disputes"] as const;
-export const NEGOTIATED_OFFERS_QUERY_KEY = ["marketplace", "negotiated-offers"] as const;
-export const underwriterProfileQueryKey = (address: string, viewer?: string | null) => ["underwriter-profile", address, viewer ?? null] as const;
+export const SCREENING_QUERY_KEY = queryKeys.admin.screeningAll;
+export const ADMIN_DISPUTES_QUERY_KEY = queryKeys.admin.disputesAll;
+export const NEGOTIATED_OFFERS_QUERY_KEY = queryKeys.secondaryMarket.negotiatedOffersAll;
+export const underwriterProfileQueryKey = (address: string, viewer?: string | null) => queryKeys.account.underwriterProfile(address, viewer);
 
 export function useScreeningQueue(filters: { status: ScreeningStatus }) {
   const { address, jwt } = useAuth();
   return useInfiniteQuery({
-    queryKey: [...SCREENING_QUERY_KEY, filters.status, address],
+    queryKey: queryKeys.admin.screening(filters.status, address),
     queryFn: ({ pageParam }) => fetchScreeningQueue({ ...filters, cursor: pageParam as string | undefined }, jwt ?? ""),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (lastPage) => lastPage.has_more ? lastPage.next_cursor ?? undefined : undefined,
@@ -49,8 +50,8 @@ export function useReviewScreeningMatch(status: ScreeningStatus) {
     mutationFn: ({ id, decision, note }: { id: string; decision: "clear" | "confirm"; note: string }) => reviewScreeningMatch(id, decision, note, jwt ?? ""),
     onSuccess: () => {
       toast.success("Screening decision recorded");
-      queryClient.invalidateQueries({ queryKey: [...SCREENING_QUERY_KEY, status] });
-      queryClient.invalidateQueries({ queryKey: ["admin", "audit-log"] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.admin.screeningByStatus(status) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.admin.auditLog });
     },
     onError: (error: Error) => toast.error(error.message || "Could not record screening decision"),
   });
@@ -59,7 +60,7 @@ export function useReviewScreeningMatch(status: ScreeningStatus) {
 export function useAdminDisputes(filters: { status?: DisputeStatus; age?: "under_sla" | "over_sla"; invoice_id?: string }) {
   const { address, jwt } = useAuth();
   return useInfiniteQuery({
-    queryKey: [...ADMIN_DISPUTES_QUERY_KEY, filters.status ?? "all", filters.age ?? "all", filters.invoice_id ?? "", address],
+    queryKey: queryKeys.admin.disputes(filters.status ?? "all", filters.age ?? "all", filters.invoice_id ?? "", address),
     queryFn: ({ pageParam }) => fetchAdminDisputes({ ...filters, cursor: pageParam as string | undefined }, jwt ?? ""),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (lastPage) => lastPage.has_more ? lastPage.next_cursor ?? undefined : undefined,
@@ -95,7 +96,7 @@ async function signOfferIntent(intent: { offer_id: string; unsigned_xdr: string;
 export function useNegotiatedOffers(filters: { direction: "incoming" | "outgoing"; status?: NegotiatedOfferStatus }) {
   const { jwt, address } = useAuth();
   return useQuery({
-    queryKey: [...NEGOTIATED_OFFERS_QUERY_KEY, filters.direction, filters.status ?? "all", address],
+    queryKey: queryKeys.secondaryMarket.negotiatedOffers(filters.direction, filters.status ?? "all", address),
     queryFn: () => fetchNegotiatedOffers(filters, jwt ?? undefined),
     enabled: Boolean(jwt),
     retry: false,
@@ -105,7 +106,7 @@ export function useNegotiatedOffers(filters: { direction: "incoming" | "outgoing
 export function useOfferQuote(invoiceId: string) {
   const { jwt } = useAuth();
   return useQuery({
-    queryKey: ["negotiated-offer-quote", invoiceId],
+    queryKey: queryKeys.invoice.negotiatedOfferQuote(invoiceId),
     queryFn: () => fetchOfferQuote(invoiceId, jwt ?? undefined),
     enabled: Boolean(invoiceId),
     retry: false,
@@ -188,7 +189,7 @@ export function useFollowUnderwriter(address: string) {
     mutationFn: (input: { followed: boolean; alerts_enabled: boolean }) => updateUnderwriterFollow(address, input, jwt ?? ""),
     onSuccess: () => {
       toast.success("Underwriter follow settings updated");
-      queryClient.invalidateQueries({ queryKey: ["underwriter-profile", address] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.account.underwriterProfileFor(address) });
     },
     onError: (error: Error) => toast.error(error.message || "Could not update follow settings"),
   });

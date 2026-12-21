@@ -13,7 +13,7 @@ export function NotificationBellBadge({ unreadCount }: NotificationBellBadgeProp
       {unreadCount !== null && unreadCount > 0 && (
         <span
           data-testid="notification-badge"
-          className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium text-destructive-foreground"
+          className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-xs font-medium text-destructive-foreground"
         >
           {unreadCount > 99 ? "99+" : unreadCount}
         </span>

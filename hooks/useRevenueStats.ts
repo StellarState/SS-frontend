@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/queryKeys";
 
 interface FeeBreakdown {
   type: string;
@@ -45,7 +46,7 @@ async function fetchRevenueStats(range: DateRange): Promise<RevenueStats> {
 
 export function useRevenueStats(range: DateRange) {
   return useQuery({
-    queryKey: ["revenue-stats", range.startDate.getTime(), range.endDate.getTime()],
+    queryKey: queryKeys.issuer.revenueStats(range.startDate.getTime(), range.endDate.getTime()),
     queryFn: () => fetchRevenueStats(range),
     refetchInterval: 60000,
     placeholderData: (previous) => previous,

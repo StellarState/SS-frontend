@@ -16,7 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { DocumentUpload } from "@/components/invoices/DocumentUpload";
 import { CancelListingDialog } from "@/components/invoices/CancelListingDialog";
 import { RelistInvoiceForm } from "@/components/invoices/RelistInvoiceForm";
-import { fetchInvoiceDetail, updateInvoice, uploadDocumentToIpfs, type InvoiceDetail } from "@/lib/api";
+import { fetchInvoiceDetail, updateInvoice, uploadDocumentToIpfs, type InvoiceDetail, type UpdateInvoiceInput } from "@/lib/api";
 
 const editSchema = z.object({
   title: z.string().min(1, "Invoice title is required"),
@@ -61,9 +61,9 @@ export function EditInvoiceForm({ invoiceId }: EditInvoiceFormProps) {
     if (invoice) {
       const initialTitle = invoice.title || "";
       const initialDesc = invoice.description || "";
-      const initialFaceValue = String(invoice.amount ?? (invoice as any).face_value ?? (invoice as any).faceValue ?? "");
-      const initialDeadline = invoice.due_date ?? (invoice as any).funding_deadline ?? (invoice as any).fundingDeadline ?? "";
-      const initialCid = (invoice as any).document_cid ?? (invoice as any).documentCid ?? invoice.document_url ?? "";
+      const initialFaceValue = String(invoice.amount ?? invoice.face_value ?? invoice.faceValue ?? "");
+      const initialDeadline = invoice.due_date ?? invoice.funding_deadline ?? invoice.fundingDeadline ?? "";
+      const initialCid = invoice.document_cid ?? invoice.documentCid ?? invoice.document_url ?? "";
 
       reset({
         title: initialTitle,
@@ -161,11 +161,11 @@ export function EditInvoiceForm({ invoiceId }: EditInvoiceFormProps) {
     try {
       const initialTitle = invoice.title || "";
       const initialDesc = invoice.description || "";
-      const initialFaceValue = String(invoice.amount ?? (invoice as any).face_value ?? (invoice as any).faceValue ?? "");
-      const initialDeadline = invoice.due_date ?? (invoice as any).funding_deadline ?? (invoice as any).fundingDeadline ?? "";
-      const initialCid = (invoice as any).document_cid ?? (invoice as any).documentCid ?? invoice.document_url ?? "";
+      const initialFaceValue = String(invoice.amount ?? invoice.face_value ?? invoice.faceValue ?? "");
+      const initialDeadline = invoice.due_date ?? invoice.funding_deadline ?? invoice.fundingDeadline ?? "";
+      const initialCid = invoice.document_cid ?? invoice.documentCid ?? invoice.document_url ?? "";
 
-      const changes: Record<string, any> = {};
+      const changes: UpdateInvoiceInput = {};
 
       if (values.title !== initialTitle) changes.title = values.title;
       if (values.description !== initialDesc) changes.description = values.description;

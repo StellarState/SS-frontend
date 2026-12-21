@@ -144,8 +144,8 @@ export function PriceHistoryChart({ invoiceId }: { invoiceId: string }) {
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartPoints}>
-                <XAxis dataKey="label" tick={{ fontSize: 11 }} />
-                <YAxis domain={["auto", "auto"]} tick={{ fontSize: 11 }} />
+                <XAxis dataKey="label" tick={{ fontSize: 12 }} />
+                <YAxis domain={["auto", "auto"]} tick={{ fontSize: 12 }} />
                 <Tooltip content={<PriceHistoryTooltip />} />
                 <Line
                   type="monotone"

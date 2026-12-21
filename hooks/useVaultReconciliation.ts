@@ -3,8 +3,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchVaultReconciliation } from "@/lib/api";
 import { useAuth } from "./useAuth";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const VAULT_RECONCILIATION_QUERY_KEY = ["admin", "vaults", "reconciliation"] as const;
+export const VAULT_RECONCILIATION_QUERY_KEY = queryKeys.admin.vaultReconciliation;
 
 /** Vault snapshot plus contract balance for the admin reconciliation view (#596). */
 export function useVaultReconciliation() {

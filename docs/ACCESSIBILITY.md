@@ -32,7 +32,18 @@ This document outlines accessibility improvements implemented across StellarSett
 
 ## Visual Accessibility
 
+### Minimum Text Size (#856)
+- **No text is smaller than 12px.** Use the Tailwind scale: `text-xs` (12px) is the smallest size; prefer `text-sm` (14px) for body copy.
+- Do not use arbitrary sizes below 12px (`text-[10px]`, `text-[0.6em]`) or `fontSize` below 12 in charts. `npm run lint:design` fails on them in CI.
+- Sizes are `rem`-based so they scale with browser zoom and the user's default font size. Containers holding text (badges, counters) are sized to fit 12px text instead of shrinking the text.
+- Layouts must reflow at **200% zoom** (equivalent to a 640px-wide viewport at 1280px) without horizontal scrolling. `tests/e2e/zoom-reflow.spec.ts` checks key pages.
+
+### Secondary Text
+- Secondary text uses `text-muted-foreground`, which reaches 6.3:1 (light) and 7.8:1 (dark) against the page background.
+- Do not lower its contrast with opacity modifiers (`text-muted-foreground/60`) on text; reserve those for decorative icons.
+
 ### Color Contrast
+- Colours come from theme tokens only; see [THEME_TOKENS.md](./THEME_TOKENS.md).
 - Text/background contrast meets 4.5:1 ratio (AA standard)
 - Color not used as sole identifier (icons + color for status)
 - Focus indicators have 3:1 contrast ratio

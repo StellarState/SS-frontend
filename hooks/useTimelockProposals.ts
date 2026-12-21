@@ -7,8 +7,9 @@ import {
   executeTimelockProposal,
   fetchTimelockProposals,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
-export const timelockProposalsQueryKey = ["admin", "timelock", "proposals"] as const;
+export const timelockProposalsQueryKey = queryKeys.admin.timelockProposals;
 
 export function useTimelockProposals(token?: string | null) {
   return useQuery({

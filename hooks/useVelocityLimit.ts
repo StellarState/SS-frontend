@@ -2,6 +2,7 @@
 
 import { API_BASE } from "@/lib/api/shared";
 import { useQuery } from "@tanstack/react-query";
+import { queryKeys } from "@/lib/queryKeys";
 
 
 export interface VelocityLimitData {
@@ -11,7 +12,7 @@ export interface VelocityLimitData {
   overrideLimit?: number;
 }
 
-export const VELOCITY_LIMIT_QUERY_KEY = ["investor-velocity"] as const;
+export const VELOCITY_LIMIT_QUERY_KEY = queryKeys.investor.velocity;
 
 export function useVelocityLimit() {
   return useQuery<VelocityLimitData>({

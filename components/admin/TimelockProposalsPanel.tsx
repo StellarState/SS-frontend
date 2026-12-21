@@ -14,6 +14,8 @@ import {
 } from "@/hooks/useTimelockProposals";
 import { AccessDenied } from "@/components/common";
 import { ApiForbiddenError, type TimelockProposal } from "@/lib/api";
+import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 
 function formatDateTime(value: string): string {
   if (!value) return "—";
@@ -266,29 +268,33 @@ export function TimelockProposalsPanel() {
         </section>
       </CardContent>
 
-      {confirmingProposal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-        >
+      <ModalDialog
+        open={confirmingProposal !== null}
+        onOpenChange={(next) => {
+          if (!next) setConfirmingId(null);
+        }}
+        preventClose={cancelMutation.isPending}
+        className="sm:max-w-md"
+      >
+        {confirmingProposal && (
           <Card className="w-full max-w-md">
             <CardHeader>
-              <h3 className="text-lg font-semibold">Cancel proposal?</h3>
+              <DialogTitle className="text-lg font-semibold">Cancel proposal?</DialogTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-sm text-muted-foreground">
+              <DialogDescription className="text-sm text-muted-foreground">
                 This permanently cancels the{" "}
                 <span className="font-medium text-foreground">
                   {confirmingProposal.changeType}
                 </span>{" "}
                 proposal. This cannot be undone.
-              </p>
+              </DialogDescription>
               <div className="flex justify-end gap-3">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => setConfirmingId(null)}
+                  disabled={cancelMutation.isPending}
                   data-testid="timelock-cancel-dismiss"
                 >
                   Keep proposal
@@ -304,8 +310,8 @@ export function TimelockProposalsPanel() {
               </div>
             </CardContent>
           </Card>
-        </div>
-      )}
+        )}
+      </ModalDialog>
     </Card>
   );
 }

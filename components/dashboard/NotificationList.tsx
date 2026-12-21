@@ -49,7 +49,7 @@ export function NotificationList() {
       </CardHeader>
       <CardContent className="space-y-3">
         {notifications.map((item) => {
-          const isRead = item.read ?? (item as any).is_read ?? false;
+          const isRead = item.read ?? item.is_read ?? false;
 
           return (
             <div
@@ -69,9 +69,9 @@ export function NotificationList() {
               <div className="space-y-1">
                 {item.title && <p className="font-semibold text-sm">{item.title}</p>}
                 <p className="text-sm">{item.message}</p>
-                {(item.createdAt || (item as any).created_at) && (
+                {(item.createdAt || item.created_at) && (
                   <p className="text-xs text-muted-foreground">
-                    {item.createdAt || (item as any).created_at}
+                    {item.createdAt || item.created_at}
                   </p>
                 )}
               </div>

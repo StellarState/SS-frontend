@@ -1,10 +1,13 @@
-"use client";
 
-import { usePageTitle } from "@/hooks/usePageTitle";
 import { CovenantMonitoringDashboard } from "@/components/issuers/CovenantMonitoringDashboard";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Covenant Monitoring — StellarSettle",
+};
+
 export default function IssuerCovenantsPage() {
-  usePageTitle("Covenant Monitoring");
 
   return (
     <main className="container mx-auto max-w-5xl px-4 py-8">

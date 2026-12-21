@@ -8,14 +8,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { setRawStorageItem } from "@/lib/storage";
+import { LOCALE_STORAGE_KEY, resolveLocale, setLocaleCookie } from "@/lib/locale";
 
 export function LanguageSwitcher() {
   const { i18n } = useTranslation();
 
   const handleLanguageChange = (language: string) => {
-    i18n.changeLanguage(language);
-    localStorage.setItem('language', language);
-    document.documentElement.lang = language;
+    const locale = resolveLocale({ cookie: language });
+    i18n.changeLanguage(locale);
+    setRawStorageItem(LOCALE_STORAGE_KEY, locale);
+    // Cookie lets the server render the right lang on the next load.
+    setLocaleCookie(locale);
+    document.documentElement.lang = locale;
   };
 
   return (

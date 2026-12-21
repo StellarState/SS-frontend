@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useInvoiceFundingDepth } from "@/hooks/useInvoiceFundingDepth";
 import { formatFundingDepthAmount, normalizeFundingDepth } from "@/lib/fundingDepth";
+import { themeColors } from "@/lib/themeTokens";
 
 export function FundingDepth({ invoiceId, compact = false }: { invoiceId: string; compact?: boolean }) {
   const { data, isLoading, isError } = useInvoiceFundingDepth(invoiceId);
@@ -40,7 +41,7 @@ export function FundingDepth({ invoiceId, compact = false }: { invoiceId: string
               <XAxis dataKey="estimatedHours" type="number" name="Estimated fill time" tickFormatter={(n: number) => `${n}h`} />
               <YAxis tickFormatter={(n: number) => n.toLocaleString()} />
               <Tooltip labelFormatter={(label) => `Estimated fill: ${label} hours`} formatter={(value) => formatFundingDepthAmount(Number(value))} />
-              <Area type="stepAfter" dataKey="committed" name="Committed" stroke="#2563eb" fill="#2563eb" fillOpacity={0.2} isAnimationActive={false} />
+              <Area type="stepAfter" dataKey="committed" name="Committed" stroke={themeColors.primarySeries} fill={themeColors.primarySeries} fillOpacity={0.2} isAnimationActive={false} />
             </AreaChart>
           </ResponsiveContainer>
         </div> : <p className="text-sm text-muted-foreground">Estimated fill time is unavailable for charting.</p>}

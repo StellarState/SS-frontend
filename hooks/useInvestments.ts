@@ -7,10 +7,8 @@ import type { InvoiceDetail } from "@/lib/api";
 import { toast } from "sonner";
 import { getNetwork, getExplorerUrl } from "@/lib/stellar";
 import { investErrorMessage, type InvestCurrency } from "@/lib/investCurrency";
-import { INVOICES_QUERY_KEY } from "./useInvoices";
-import { PORTFOLIO_QUERY_KEY } from "./usePortfolio";
-import { ONBOARDING_BONUS_QUERY_KEY } from "./useOnboardingBonus";
-import { queryKeys } from "@/lib/queryKeys";
+import { invalidateTargets, invalidationTargets, queryKeys } from "@/lib/queryKeys";
+import { IdempotentAction } from "@/lib/idempotency";
 
 interface InvestMutationVars {
   invoiceId: string;
@@ -32,13 +30,19 @@ export function useInvestMutation() {
   // on a failure toast can resubmit the same variables without a circular
   // reference to the mutation object being constructed below.
   const mutateRef = useRef<(vars: InvestMutationVars) => void>(() => {});
+  // Duplicate-submission guard (#880): rapid clicks coalesce onto one
+  // request, a retry of the same intent reuses its idempotency key, and a
+  // new intent (after success or a payload change) gets a fresh key.
+  const actionRef = useRef<IdempotentAction | null>(null);
+  if (!actionRef.current) actionRef.current = new IdempotentAction();
 
   const mutation = useMutation({
-    mutationFn: ({ invoiceId, amount, currency, trancheType }: InvestMutationVars) => {
-      if (currency) return investInInvoice(invoiceId, amount, currency, trancheType);
-      if (trancheType) return investInInvoice(invoiceId, amount, undefined, trancheType);
-      return investInInvoice(invoiceId, amount);
-    },
+    mutationFn: (vars: InvestMutationVars) =>
+      actionRef.current!.run(JSON.stringify(vars), (idempotencyKey) =>
+        investInInvoice(vars.invoiceId, vars.amount, vars.currency, vars.trancheType, {
+          idempotencyKey,
+        }),
+      ),
 
     onMutate: async ({ invoiceId, amount }) => {
       // Transaction status toast, shown synchronously and immediately on
@@ -49,16 +53,13 @@ export function useInvestMutation() {
         id: investTxToastId(invoiceId),
       });
 
-      await queryClient.cancelQueries({ queryKey: ["invoice", invoiceId] });
+      await queryClient.cancelQueries({ queryKey: queryKeys.invoice.detail(invoiceId) });
 
-      const previous = queryClient.getQueryData<InvoiceDetail>([
-        "invoice",
-        invoiceId,
-      ]);
+      const previous = queryClient.getQueryData<InvoiceDetail>(queryKeys.invoice.detail(invoiceId));
 
       if (previous) {
         queryClient.setQueryData<InvoiceDetail>(
-          ["invoice", invoiceId],
+          queryKeys.invoice.detail(invoiceId),
           (old) => {
             if (!old) return old;
             const newRaised = Math.min(old.raised + amount, old.amount);
@@ -76,7 +77,7 @@ export function useInvestMutation() {
 
     onError: (err, vars, context) => {
       if (context?.previous) {
-        queryClient.setQueryData(["invoice", vars.invoiceId], context.previous);
+        queryClient.setQueryData(queryKeys.invoice.detail(vars.invoiceId), context.previous);
       }
       const currencyMessage = vars.currency
         ? investErrorMessage(err, vars.currency)
@@ -114,11 +115,9 @@ export function useInvestMutation() {
     },
 
     onSettled: (_data, _error, { invoiceId }) => {
-      queryClient.invalidateQueries({ queryKey: ["invoice", invoiceId] });
-      queryClient.invalidateQueries({ queryKey: INVOICES_QUERY_KEY });
-      queryClient.invalidateQueries({ queryKey: PORTFOLIO_QUERY_KEY });
-      queryClient.invalidateQueries({ queryKey: ONBOARDING_BONUS_QUERY_KEY });
-      queryClient.invalidateQueries({ queryKey: queryKeys.debtorHeadroom("") });
+      // #852: debtorHeadroom("") only matched an empty debtor id; the shared
+      // target invalidates every debtor's headroom.
+      invalidateTargets(queryClient, invalidationTargets.investment(invoiceId));
     },
   });
 
@@ -156,11 +155,12 @@ export function useTransferPositionMutation() {
         token ?? undefined
       ),
 
-    onSuccess: () => {
+    onSuccess: (_data, { invoiceId }) => {
       toast.success("Position transferred successfully");
       // Removes the transferred position from the investor's portfolio list
       // (issue #119's "position removed from list after confirmed transfer").
-      queryClient.invalidateQueries({ queryKey: PORTFOLIO_QUERY_KEY });
+      // #852: ownership also changes on the invoice and the secondary market.
+      invalidateTargets(queryClient, invalidationTargets.positionTransfer(invoiceId));
     },
 
     onError: () => {
@@ -204,13 +204,13 @@ export function useTransferFractionsMutation() {
         token ?? undefined
       ),
 
-    onSuccess: (data, { quantity }) => {
+    onSuccess: (data, { quantity, invoiceId }) => {
       toast.success(
         `Transferred ${quantity} fraction${quantity === 1 ? "" : "s"} successfully`
       );
       // The sender's balance drops, so the portfolio row this was opened from
-      // has to re-read.
-      queryClient.invalidateQueries({ queryKey: PORTFOLIO_QUERY_KEY });
+      // has to re-read; #852: so do the invoice's holders and the market.
+      invalidateTargets(queryClient, invalidationTargets.positionTransfer(invoiceId));
     },
 
     onError: () => {
@@ -230,15 +230,19 @@ interface TopUpMutationVars {
  */
 export function useTopUpMutation() {
   const queryClient = useQueryClient();
+  const actionRef = useRef<IdempotentAction | null>(null);
+  if (!actionRef.current) actionRef.current = new IdempotentAction();
 
   return useMutation({
-    mutationFn: ({ invoiceId, amount }: TopUpMutationVars) =>
-      investInInvoice(invoiceId, amount),
+    mutationFn: (vars: TopUpMutationVars) =>
+      actionRef.current!.run(JSON.stringify(vars), (idempotencyKey) =>
+        investInInvoice(vars.invoiceId, vars.amount, undefined, undefined, {
+          idempotencyKey,
+        }),
+      ),
     onSuccess: (_data, { invoiceId }) => {
       toast.success("Top-up submitted successfully");
-      queryClient.invalidateQueries({ queryKey: ["invoice", invoiceId] });
-      queryClient.invalidateQueries({ queryKey: INVOICES_QUERY_KEY });
-      queryClient.invalidateQueries({ queryKey: PORTFOLIO_QUERY_KEY });
+      invalidateTargets(queryClient, invalidationTargets.investment(invoiceId));
     },
     onError: () => {
       toast.error("Top-up failed");

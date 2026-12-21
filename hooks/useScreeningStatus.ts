@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { API_BASE, readApiJson } from "@/lib/api/shared";
 import { useWallet } from "@/context/WalletContext";
 import { SUPPORT_ROUTE } from "@/lib/restrictions";
+import { queryKeys } from "@/lib/queryKeys";
 
 export type ScreeningStatus = "CLEAR" | "PENDING_REVIEW" | "RESTRICTED";
 
@@ -15,7 +16,7 @@ export interface ScreeningStatusResponse {
 }
 
 export function screeningStatusQueryKey(address?: string | null) {
-  return ["screening-status", address ?? "anonymous"] as const;
+  return queryKeys.account.screeningStatus(address);
 }
 
 function normalizeScreeningStatus(raw?: string | null): ScreeningStatus {

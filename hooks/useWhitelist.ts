@@ -13,9 +13,10 @@ import {
   updateWhitelistMode,
 } from "@/lib/api";
 import { creatorKeyQueryKey } from "@/hooks/useCreatorKeys";
+import { queryKeys } from "@/lib/queryKeys";
 
 export const whitelistQueryKey = (keyId: string) =>
-  ["creator-key", keyId, "whitelist-manager"] as const;
+  queryKeys.creatorKeys.whitelistManager(keyId);
 
 export function useKeyWhitelist(keyId: string, token?: string | null) {
   return useInfiniteQuery({

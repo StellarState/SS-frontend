@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { API_BASE, readApiJson } from "@/lib/api/shared";
 import { useWallet } from "@/context/WalletContext";
+import { queryKeys } from "@/lib/queryKeys";
 
 export type RedemptionRequestStatus =
   | "queued"
@@ -41,7 +42,7 @@ export interface RedemptionQueueState {
 }
 
 export function redemptionQueueQueryKey(poolId: string, address?: string | null) {
-  return ["redemption-queue", poolId, address ?? "anonymous"] as const;
+  return queryKeys.investor.redemptionQueue(poolId, address);
 }
 
 async function fetchRedemptionQueue(

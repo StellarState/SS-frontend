@@ -9,13 +9,14 @@ import {
   type RestructureProposal,
   type RestructureVoteDecision,
 } from "@/lib/api";
+import { queryKeys } from "@/lib/queryKeys";
 
 const fallbackQueryClient = new QueryClient({
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
 });
 
 export function restructureVotesQueryKey(invoiceId: string) {
-  return ["restructure-votes", invoiceId] as const;
+  return queryKeys.invoice.restructureVotes(invoiceId);
 }
 
 /**

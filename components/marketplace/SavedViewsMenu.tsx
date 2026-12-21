@@ -109,7 +109,7 @@ export function SavedViewsMenu({ currentFilters, onApply }: SavedViewsMenuProps)
         {syncError && (
           <p
             role="alert"
-            className="mx-2 mb-1 rounded border border-amber-300 bg-amber-50 p-1.5 text-[11px] text-amber-900"
+            className="mx-2 mb-1 rounded border border-amber-300 bg-amber-50 p-1.5 text-xs text-amber-900"
             data-testid="saved-views-sync-error"
           >
             {syncError}

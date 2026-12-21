@@ -6,6 +6,7 @@ import {
   changelogEntries,
   latestEntryId,
 } from "@/lib/changelog";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 
 /**
  * Tracks whether a newer changelog entry exists than the one the user last
@@ -24,7 +25,7 @@ export function useChangelogUnread() {
     }
     let seen: string | null = null;
     try {
-      seen = window.localStorage.getItem(CHANGELOG_SEEN_KEY);
+      seen = getRawStorageItem(CHANGELOG_SEEN_KEY);
     } catch {
       // Storage blocked: treat the latest entry as unread.
     }
@@ -36,7 +37,7 @@ export function useChangelogUnread() {
     const latest = latestEntryId(changelogEntries);
     if (!latest) return;
     try {
-      window.localStorage.setItem(CHANGELOG_SEEN_KEY, latest);
+      setRawStorageItem(CHANGELOG_SEEN_KEY, latest);
     } catch {
       // Storage blocked: still clear the indicator for this session.
     }

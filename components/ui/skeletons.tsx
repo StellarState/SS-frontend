@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -95,5 +96,34 @@ export function ProfileStatsSkeleton() {
         </Card>
       ))}
     </div>
+  );
+}
+
+interface RouteLoadingRegionProps {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}
+
+/**
+ * Accessible route-level loading container that announces navigation loading
+ * to screen readers while preserving the target page's outer container geometry.
+ */
+export function RouteLoadingRegion({
+  label,
+  className = "container mx-auto px-4 py-8 space-y-6",
+  children,
+}: RouteLoadingRegionProps) {
+  return (
+    <main
+      className={className}
+      role="status"
+      aria-busy="true"
+      aria-live="polite"
+      aria-label={label}
+    >
+      <span className="sr-only">{label}</span>
+      {children}
+    </main>
   );
 }

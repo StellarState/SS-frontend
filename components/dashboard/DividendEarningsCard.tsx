@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowRight } from "lucide-react";
 import { Money, ExchangeRateDisclaimer } from "@/components/currency";
+import { logError } from "@/lib/logger";
 
 interface DividendData {
   totalEarned: number;
@@ -33,7 +34,7 @@ export function DividendEarningsCard() {
           setDividends(data);
         }
       } catch (error) {
-        console.error("Failed to fetch dividends:", error);
+        logError("Failed to fetch dividends", error);
       } finally {
         setIsLoading(false);
       }
@@ -57,7 +58,7 @@ export function DividendEarningsCard() {
         setDividends(updated);
       }
     } catch (error) {
-      console.error("Claim failed:", error);
+      logError("Dividend claim failed", error);
     } finally {
       setIsClaiming(false);
     }

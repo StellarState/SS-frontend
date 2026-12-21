@@ -2,13 +2,14 @@
 import { useState, useCallback, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { getRawStorageItem, setRawStorageItem } from "@/lib/storage";
 
 const SANDBOX_KEY = "tipz_sandbox";
 const SANDBOX_FAUCET_TS_KEY = "tipz_sandbox_faucet_ts";
 
 function readSandbox(): boolean {
   if (typeof window === "undefined") return false;
-  return localStorage.getItem(SANDBOX_KEY) === "true";
+  return getRawStorageItem(SANDBOX_KEY) === "true";
 }
 
 export function useSandboxMode() {
@@ -17,7 +18,7 @@ export function useSandboxMode() {
   const toggleSandbox = useCallback(() => {
     setIsSandbox((prev) => {
       const next = !prev;
-      localStorage.setItem(SANDBOX_KEY, String(next));
+      setRawStorageItem(SANDBOX_KEY, String(next));
       return next;
     });
   }, []);
@@ -27,7 +28,7 @@ export function useSandboxMode() {
 
 function hasRequestedToday(): boolean {
   if (typeof window === "undefined") return false;
-  const stored = localStorage.getItem(SANDBOX_FAUCET_TS_KEY);
+  const stored = getRawStorageItem(SANDBOX_FAUCET_TS_KEY);
   if (!stored) return false;
   const last = new Date(stored);
   const now = new Date();
@@ -43,7 +44,7 @@ async function requestFaucet(): Promise<void> {
   if (!res.ok) {
     throw new Error(`Faucet request failed: ${res.status}`);
   }
-  localStorage.setItem(SANDBOX_FAUCET_TS_KEY, new Date().toISOString());
+  setRawStorageItem(SANDBOX_FAUCET_TS_KEY, new Date().toISOString());
 }
 
 export function useSandboxFunds() {

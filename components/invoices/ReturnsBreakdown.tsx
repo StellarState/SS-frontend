@@ -161,7 +161,7 @@ function ProRataTooltip() {
     <span className="group relative inline-flex cursor-help" data-testid="returns-tooltip">
       <span
         aria-hidden="true"
-        className="flex h-4 w-4 items-center justify-center rounded-full border border-muted-foreground/40 text-[10px] text-muted-foreground"
+        className="flex h-5 w-5 items-center justify-center rounded-full border border-muted-foreground/40 text-xs text-muted-foreground"
       >
         ?
       </span>
