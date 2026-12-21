@@ -1,0 +1,117 @@
+name: Frontend CI
+
+on:
+  pull_request:
+    branches: [dev]
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-build:
+    name: Lint, Type-Check & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linter
+        run: npm run lint
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build application
+        run: npm run build
+
+      - name: Upload Sentry source maps
+        if: ${{ env.SENTRY_AUTH_TOKEN != '' }}
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
+        run: |
+          npx @sentry/cli sourcemaps inject .next
+          npx @sentry/cli sourcemaps upload .next
+
+      - name: Run tests with coverage
+        run: npm test -- --coverage --passWithNoTests
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = "coverage/coverage-summary.json";
+            if (!fs.existsSync(path)) { console.log("No coverage summary produced."); process.exit(0); }
+            const s = JSON.parse(fs.readFileSync(path, "utf8"));
+            const folders = {};
+            for (const [file, data] of Object.entries(s)) {
+              if (file === "total") continue;
+              const folder = file.replace(/\/[^/]+$/, "").replace(process.cwd() + "/", "") || "(root)";
+              folders[folder] = folders[folder] || { statements: 0, branches: 0, functions: 0, lines: 0, files: 0 };
+              for (const k of ["statements", "branches", "functions", "lines"]) {
+                folders[folder][k] += data[k].covered;
+              }
+              folders[folder].files += 1;
+            }
+            console.log("Per-folder coverage:");
+            for (const [folder, v] of Object.entries(folders).sort()) {
+              console.log(`  ${folder}: ${v.statements} stmts covered across ${v.files} files`);
+            }
+            const t = s.total;
+            console.log(`Total: ${t.statements.pct}% statements, ${t.branches.pct}% branches, ${t.functions.pct}% functions, ${t.lines.pct}% lines`);
+          '
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 14
+
+  e2e:
+    name: End-to-End Journeys
+    runs-on: ubuntu-latest
+    needs: lint-and-build
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run E2E tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 14
