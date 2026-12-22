@@ -6,7 +6,7 @@ import {
   ComparisonProvider,
   MAX_COMPARE_INVOICES,
 } from "../InvoiceComparisonContext";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 // Radix's tooltip measures its trigger with ResizeObserver, absent in jsdom.
 beforeAll(() => {

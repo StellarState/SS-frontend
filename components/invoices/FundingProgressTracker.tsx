@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { fetchInvoiceDetail } from "@/lib/api";
+import { fetchInvoiceDetail } from "@/lib/api/invoices";
 
 interface FundingProgressTrackerProps { invoiceId: string; target: number; raised?: number | null; investorCount?: number; deadline?: string | null; }
 function formatAmount(a: number) { return a.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }

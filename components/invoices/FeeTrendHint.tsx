@@ -2,7 +2,7 @@
 
 import { Minus, TrendingDown, TrendingUp } from "lucide-react";
 import { formatDistanceToNowStrict } from "date-fns";
-import type { ExitPreview } from "@/lib/api";
+import type { ExitPreview } from "@/lib/api/exit";
 
 /** Whether the exit fee is about to rise or fall, and when (#593). */
 export function FeeTrendHint({ preview }: { preview: ExitPreview }) {

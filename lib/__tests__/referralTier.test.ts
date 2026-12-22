@@ -5,7 +5,7 @@ import {
   getReferralTierProgress,
   isMaxReferralTier,
 } from "@/lib/referralTier";
-import type { ReferralTierStatus } from "@/lib/api";
+import type { ReferralTierStatus } from "@/lib/api/syndicate";
 
 const tiers: ReferralTierStatus["tiers"] = [
   { tier: "standard", threshold: 0, commission_rate: 2 },

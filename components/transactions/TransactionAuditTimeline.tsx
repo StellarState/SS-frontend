@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { copyToClipboard, TxHash, type Network } from "@/components/ui/tx-hash";
-import { TRANSACTION_AUDIT_STAGES, type PlatformTransaction } from "@/lib/api";
+import { TRANSACTION_AUDIT_STAGES, type PlatformTransaction } from "@/lib/api/wallet";
 
 const STATUS_TEXT = {
   pending: "Transaction pending",

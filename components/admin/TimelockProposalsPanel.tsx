@@ -13,7 +13,8 @@ import {
   useTimelockProposals,
 } from "@/hooks/useTimelockProposals";
 import { AccessDenied } from "@/components/common";
-import { ApiForbiddenError, type TimelockProposal } from "@/lib/api";
+import type { TimelockProposal } from "@/lib/api/creatorKeysGovernance";
+import { ApiForbiddenError } from "@/lib/api/errors";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { ModalDialog } from "@/components/ui/modal-dialog";
 

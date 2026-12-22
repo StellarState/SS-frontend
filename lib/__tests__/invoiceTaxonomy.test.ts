@@ -22,7 +22,7 @@ import {
   toggleTaxonomyFilter,
   type TaxonomyFilterState,
 } from "@/lib/invoiceTaxonomy";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 const CATEGORY_VALUES = CATEGORY_OPTIONS.map((o) => o.value);
 const RISK_VALUES = RISK_TIERS;

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
 import { InvoiceRiskAlert } from "../InvoiceRiskAlert";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/invoiceMetrics";
 
 function renderAlert() {
   return render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><InvoiceRiskAlert invoiceId="inv-1" /></QueryClientProvider>);

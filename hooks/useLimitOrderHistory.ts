@@ -1,7 +1,7 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { fetchLimitOrderHistory } from "@/lib/api";
+import { fetchLimitOrderHistory } from "@/lib/api/marketplace";
 import { queryKeys } from "@/lib/queryKeys";
 
 export function limitOrderHistoryQueryKey(walletAddress: string | null) {

@@ -1,4 +1,4 @@
-import type { InvoiceOrderBook, OrderBookLevel } from "@/lib/api";
+import type { InvoiceOrderBook, OrderBookLevel } from "@/lib/api/marketplace";
 
 const EXIT_QUOTE_TTL_MS = 60 * 1000;
 

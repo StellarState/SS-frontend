@@ -27,7 +27,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useInvoicePriceHistory } from "@/hooks/useInvoicePriceHistory";
 import { useChartPalette } from "@/hooks/useChartPalette";
-import type { InvoicePriceHistoryPoint } from "@/lib/api";
+import type { InvoicePriceHistoryPoint } from "@/lib/api/invoiceMetrics";
 import {
   filterHistoryByRange,
   latestHistoryPoint,

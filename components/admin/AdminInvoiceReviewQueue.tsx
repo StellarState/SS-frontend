@@ -22,7 +22,7 @@ import {
   rejectInvoice,
   type PendingInvoice,
   type ReviewedInvoice,
-} from "@/lib/api";
+} from "@/lib/api/admin";
 import { formatXLM } from "@/lib/format";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

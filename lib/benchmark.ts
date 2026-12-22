@@ -1,4 +1,4 @@
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 export type BenchmarkRating = "above" | "avg" | "below";
 

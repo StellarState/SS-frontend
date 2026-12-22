@@ -1,4 +1,4 @@
-import type { ReferralTierDefinition, ReferralTierName, ReferralTierStatus } from "@/lib/api";
+import type { ReferralTierDefinition, ReferralTierName, ReferralTierStatus } from "@/lib/api/syndicate";
 
 export const REFERRAL_TIER_LABELS: Record<ReferralTierName, string> = {
   standard: "Standard",

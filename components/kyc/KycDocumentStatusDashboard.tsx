@@ -26,7 +26,7 @@ import {
   type KycDocumentState,
   type KycDocumentStatus,
   type KycDocumentType,
-} from "@/lib/api";
+} from "@/lib/api/kyc";
 import { useKycDocuments, useResubmitKycDocument } from "@/hooks/useKycDocuments";
 import { Input } from "@/components/ui/input";
 

@@ -3,7 +3,8 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { EditInvoiceForm } from "../EditInvoiceForm";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/invoices";
+import { InvoiceDetail } from "@/lib/api/types";
 import { toast } from "sonner";
 
 const mockPush = vi.fn();
@@ -27,7 +28,7 @@ function renderWithClient(ui: ReactElement) {
   return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>);
 }
 
-const mockDraftInvoice: api.InvoiceDetail = {
+const mockDraftInvoice: InvoiceDetail = {
   id: "inv-123",
   title: "Draft Invoice Title",
   seller: "GABC...1234",
@@ -43,7 +44,7 @@ const mockDraftInvoice: api.InvoiceDetail = {
   document_url: "ipfs://QmbWqx252726",
 };
 
-const mockNonDraftInvoice: api.InvoiceDetail = {
+const mockNonDraftInvoice: InvoiceDetail = {
   ...mockDraftInvoice,
   status: "open",
 };

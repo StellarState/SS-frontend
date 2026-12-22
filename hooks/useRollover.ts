@@ -9,7 +9,7 @@ import {
   fetchRolloverExecutedEvents,
   setRolloverConfig,
   type RolloverExecutedEvent,
-} from "@/lib/api";
+} from "@/lib/api/autoInvest";
 import { useWallet } from "@/context/WalletContext";
 import {
   toRolloverConfig,

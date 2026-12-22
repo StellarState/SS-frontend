@@ -1,6 +1,6 @@
 /** Pure overdue and late-interest allocation rules (#607). */
 
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 type InvoiceStatus = Invoice["status"];
 

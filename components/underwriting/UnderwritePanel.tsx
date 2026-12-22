@@ -15,7 +15,7 @@ import {
   useStakeCoverMutation,
 } from "@/hooks/useUnderwriting";
 import { canReleaseStake, projectedPremium, stakeAmountError } from "@/lib/underwriting";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 interface UnderwritePanelProps {
   invoiceId: string;

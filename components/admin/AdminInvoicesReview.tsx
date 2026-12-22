@@ -21,7 +21,7 @@ import {
   rejectAdminInvoice,
   AdminInvoiceRow,
   type AdminInvoicesResponse,
-} from "@/lib/api";
+} from "@/lib/api/admin";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

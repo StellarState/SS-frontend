@@ -11,7 +11,11 @@ const errorToast = vi.fn();
 const getNetwork = vi.fn();
 const getExplorerUrl = vi.fn();
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/investments", () => ({
+  investInInvoice: (...args: unknown[]) => investInInvoice(...args),
+  transferInvoicePosition: vi.fn(),
+}));
+vi.mock("@/lib/api/marketplace", () => ({
   investInInvoice: (...args: unknown[]) => investInInvoice(...args),
   transferInvoicePosition: vi.fn(),
 }));

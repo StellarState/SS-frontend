@@ -12,7 +12,7 @@ import type { LucideIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlatformActivity } from "@/hooks/usePlatformActivity";
-import type { PlatformActivityEventType } from "@/lib/api";
+import type { PlatformActivityEventType } from "@/lib/api/wallet";
 import { QueryState, QueryStateEmpty, QueryStateError } from "@/components/common/QueryState";
 
 const EVENT_STYLES: Record<

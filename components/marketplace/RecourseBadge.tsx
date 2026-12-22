@@ -1,6 +1,6 @@
 import { ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 interface RecourseBadgeProps {
   invoice: Pick<Invoice, "has_recourse" | "recourse">;

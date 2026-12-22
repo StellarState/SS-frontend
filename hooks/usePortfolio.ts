@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchPortfolio } from "@/lib/api";
+import { fetchPortfolio } from "@/lib/api/investments";
 import { useSandboxMode } from "@/hooks/useSandboxMode";
 import { queryKeys } from "@/lib/queryKeys";
 import { useSessionAccount } from "@/hooks/useSessionAccount";

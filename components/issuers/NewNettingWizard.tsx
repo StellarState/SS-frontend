@@ -9,7 +9,7 @@ import {
   selectableInvoices,
   type NettingInvoice,
 } from "@/lib/analytics/netting";
-import type { ProposeNettingInput } from "@/lib/api";
+import type { ProposeNettingInput } from "@/lib/api/restructure";
 import { formatXLM } from "@/lib/format";
 import { NetPreview } from "./NetPreview";
 import { Checkbox } from "@/components/ui/checkbox";

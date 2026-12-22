@@ -13,7 +13,7 @@ import {
   ANNOUNCEMENT_CATEGORY_LABELS,
   ANNOUNCEMENT_CATEGORY_STYLES,
 } from "@/lib/announcements";
-import type { InvoiceAnnouncement } from "@/lib/api";
+import type { InvoiceAnnouncement } from "@/lib/api/invoiceMetrics";
 import { cn } from "@/lib/utils";
 
 export function AnnouncementCategoryChip({

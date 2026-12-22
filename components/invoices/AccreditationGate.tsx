@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAccreditationStatus, useCanInvestInInvoice } from "@/hooks/useAccreditationStatus";
 import { useWallet } from "@/context/WalletContext";
-import type { AccreditationTier } from "@/lib/api";
+import type { AccreditationTier } from "@/lib/api/types";
 
 const ACCREDITATION_UPGRADE_URL = "/kyc/accreditation";
 

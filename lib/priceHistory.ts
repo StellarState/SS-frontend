@@ -8,7 +8,7 @@
  * filtering/yield maths in lib/secondaryMarket.ts.
  */
 
-import type { InvoicePriceHistoryPoint } from "@/lib/api";
+import type { InvoicePriceHistoryPoint } from "@/lib/api/invoiceMetrics";
 
 export const PRICE_HISTORY_RANGES = ["7d", "30d", "all"] as const;
 export type PriceHistoryRange = (typeof PRICE_HISTORY_RANGES)[number];

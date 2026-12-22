@@ -12,7 +12,7 @@ import {
   type AutoInvestExecutedEvent,
   type SavedAutoInvestRule,
   type SavedAutoInvestRuleInput,
-} from "@/lib/api";
+} from "@/lib/api/autoInvest";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const AUTO_INVEST_RULES_QUERY_KEY = queryKeys.investor.autoInvestRulesAll;

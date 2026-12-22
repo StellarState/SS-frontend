@@ -2,7 +2,7 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { WhitelistManager } from "../WhitelistManager";
-import type { WhitelistEntry } from "@/lib/api";
+import type { WhitelistEntry } from "@/lib/api/wallet";
 
 const useKeyWhitelist = vi.fn();
 const fetchNextPage = vi.fn();

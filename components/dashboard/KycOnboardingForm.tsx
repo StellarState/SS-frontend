@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { submitKyc } from "@/lib/api";
+import { submitKyc } from "@/lib/api/kyc";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 

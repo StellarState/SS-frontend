@@ -1,7 +1,12 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchAccreditationStatus, isAccreditedForInvoice, type AccreditationStatus, type AccreditationTier } from "@/lib/api";
+import {
+  fetchAccreditationStatus,
+  isAccreditedForInvoice,
+  type AccreditationStatus,
+} from "@/lib/api/kyc";
+import type { AccreditationTier } from "@/lib/api/types";
 import { useWallet } from "@/context/WalletContext";
 import { queryKeys } from "@/lib/queryKeys";
 export { isAccreditationExpired } from "@/lib/accreditation";

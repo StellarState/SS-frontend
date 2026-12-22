@@ -23,7 +23,7 @@ vi.mock("@/hooks/useInvoiceExtraction", () => ({
   }),
 }));
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/invoices", () => ({
   uploadDocumentToIpfs: (...args: unknown[]) => mockUploadDocument(...args),
   publishInvoice: (...args: unknown[]) => mockPublishInvoice(...args),
 }));

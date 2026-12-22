@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FEE_TIERS, type FeeTierEntry } from "@/lib/api";
+import { FEE_TIERS, type FeeTierEntry } from "@/lib/api/fees";
 import {
   addScenario,
   calculateProtocolFee,

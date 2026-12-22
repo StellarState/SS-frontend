@@ -4,12 +4,17 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { DividendReinvestmentSettings } from "@/components/keys/DividendReinvestmentSettings";
 
 vi.mock("@/context/AuthContext", () => ({ useAuth: () => ({ jwt: "test-token" }) }));
-vi.mock("@/lib/api", async (original) => ({
-  ...(await original<typeof import("@/lib/api")>()),
+vi.mock("@/lib/api/creatorKeysExtra", async (original) => ({
+  ...(await original<typeof import("@/lib/api/creatorKeysExtra")>()),
   fetchKeyReinvestmentSettings: vi.fn(), saveKeyReinvestmentSettings: vi.fn(),
   previewDividendReinvestment: vi.fn(), confirmDividendReinvestment: vi.fn(),
 }));
-import { confirmDividendReinvestment, fetchKeyReinvestmentSettings, previewDividendReinvestment, saveKeyReinvestmentSettings } from "@/lib/api";
+import {
+  confirmDividendReinvestment,
+  fetchKeyReinvestmentSettings,
+  previewDividendReinvestment,
+  saveKeyReinvestmentSettings,
+} from "@/lib/api/creatorKeysExtra";
 
 function renderSettings() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });

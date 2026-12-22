@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import { InvoiceCard } from "../invoice-card";
 import { renderWithCardProviders } from "./render-with-card-providers";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 function makeInvoice(grade?: "A" | "B" | "C" | "D"): Invoice {
   return {

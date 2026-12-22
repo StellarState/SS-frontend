@@ -1,4 +1,4 @@
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 /** Tabs shown on the issuer dashboard, in display order. */
 export const INVOICE_TABS = [

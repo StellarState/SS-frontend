@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { InvestorPortfolio } from "../InvestorPortfolio";
 import type { InvestmentPosition } from "@/lib/portfolio";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/investments";
 
 // PositionCard renders PositionTransferModal for every "active" position
 // (issue #119), which needs AuthContext this file doesn't set up — it isn't

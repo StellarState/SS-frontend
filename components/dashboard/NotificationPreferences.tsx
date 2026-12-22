@@ -3,7 +3,7 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
-import type { NotificationEventType, NotificationPreference } from "@/lib/api";
+import type { NotificationEventType, NotificationPreference } from "@/lib/api/notifications";
 import {
   useNotificationPreferences,
   useUpdateNotificationPreferenceMutation,

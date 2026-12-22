@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { fetchIpfsText } from "@/lib/ipfs";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 export function ImpactReport({ report }: { report?: Invoice["impact_report"] }) {
   const [content, setContent] = useState<string | null>(null);

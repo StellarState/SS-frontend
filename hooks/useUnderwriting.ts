@@ -7,7 +7,7 @@ import {
   fetchUnderwritingPositions,
   releaseInvoiceCover,
   stakeInvoiceCover,
-} from "@/lib/api";
+} from "@/lib/api/invoices";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const invoiceCoverQueryKey = (invoiceId: string, wallet?: string | null) =>

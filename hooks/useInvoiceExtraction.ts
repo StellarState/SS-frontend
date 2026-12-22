@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { extractInvoiceDocument, fetchInvoiceExtraction } from "@/lib/api";
+import { extractInvoiceDocument, fetchInvoiceExtraction } from "@/lib/api/invoiceMetrics";
 
 export type ExtractedFieldName =
   | "invoiceNumber"

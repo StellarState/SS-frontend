@@ -20,7 +20,7 @@ import {
   useClaimYieldTrancheMutation,
   useYieldVesting,
 } from "@/hooks/useYieldVesting";
-import type { YieldTranche } from "@/lib/api";
+import type { YieldTranche } from "@/lib/api/invoices";
 
 function formatAmount(amount: number) {
   return amount.toLocaleString(undefined, {

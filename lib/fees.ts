@@ -1,4 +1,4 @@
-import type { FeeScheduleItem, FeeType } from "@/lib/api";
+import type { FeeScheduleItem, FeeType } from "@/lib/api/fees";
 
 export const SAMPLE_INVESTMENT = 10_000;
 

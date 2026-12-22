@@ -8,7 +8,7 @@ import {
   type NotificationChannel,
   type NotificationEventType,
   type NotificationPreference,
-} from "@/lib/api";
+} from "@/lib/api/notifications";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const NOTIFICATION_PREFERENCES_QUERY_KEY = queryKeys.account.notificationPreferences;

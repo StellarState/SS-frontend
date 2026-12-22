@@ -11,7 +11,7 @@ import {
   fetchKeyWhitelist,
   removeWhitelistAddress,
   updateWhitelistMode,
-} from "@/lib/api";
+} from "@/lib/api/creatorKeysExtra";
 import { creatorKeyQueryKey } from "@/hooks/useCreatorKeys";
 import { queryKeys } from "@/lib/queryKeys";
 

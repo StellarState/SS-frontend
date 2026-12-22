@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { AutoInvestActivityList } from "../AutoInvestActivityList";
-import type { AutoInvestExecutedEvent } from "@/lib/api";
+import type { AutoInvestExecutedEvent } from "@/lib/api/autoInvest";
 
 const EVENT: AutoInvestExecutedEvent = {
   id: "evt-1",

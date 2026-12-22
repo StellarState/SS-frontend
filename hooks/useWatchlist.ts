@@ -3,15 +3,13 @@
 import { useCallback, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { fetchInvoiceDetail, type WatchlistRegistryResponse } from "@/lib/api/invoices";
 import {
-  fetchInvoiceDetail,
   fetchWatchlistRegistry,
   watchInvoiceOnRegistry,
   unwatchInvoiceOnRegistry,
-  type Invoice,
-  type InvoiceDetail,
-  type WatchlistRegistryResponse,
-} from "@/lib/api";
+} from "@/lib/api/syndicate";
+import type { Invoice, InvoiceDetail } from "@/lib/api/types";
 import { detectStateChange, type WatchlistStateChange } from "@/lib/watchlist";
 import { useStellarWallet } from "./useStellarWallet";
 import { queryKeys } from "@/lib/queryKeys";

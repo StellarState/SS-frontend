@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchNettingInvoices } from "@/lib/api";
+import { fetchNettingInvoices } from "@/lib/api/restructure";
 import { useAuth } from "./useAuth";
 import { queryKeys } from "@/lib/queryKeys";
 

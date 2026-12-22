@@ -2,7 +2,7 @@
 
 import { useContext } from "react";
 import { QueryClient, QueryClientContext, useQuery } from "@tanstack/react-query";
-import { fetchIssuerTier } from "@/lib/api";
+import { fetchIssuerTier } from "@/lib/api/issuer";
 import type { IssuerTierStatus } from "@/lib/issuers";
 import { queryKeys } from "@/lib/queryKeys";
 

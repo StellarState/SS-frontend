@@ -11,7 +11,7 @@ import {
   totalCost,
   type SecondaryMarketFilters,
 } from "@/lib/secondaryMarket";
-import type { ResaleListing } from "@/lib/api";
+import type { ResaleListing } from "@/lib/api/wallet";
 
 const NOW = new Date("2026-06-01T00:00:00Z").getTime();
 const DAY = 24 * 60 * 60 * 1000;

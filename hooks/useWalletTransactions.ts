@@ -1,7 +1,7 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { fetchWalletTransactions, type PlatformTransactionType } from "@/lib/api";
+import { fetchWalletTransactions, type PlatformTransactionType } from "@/lib/api/wallet";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const walletTransactionsQueryKey = (

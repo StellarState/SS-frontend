@@ -3,11 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import {
-  fetchInvoiceRating,
-  submitInvoiceRating,
-  type InvoiceRatingSummary,
-} from "@/lib/api";
+import { fetchInvoiceRating, submitInvoiceRating, type InvoiceRatingSummary } from "@/lib/api/invoiceMetrics";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const invoiceRatingQueryKey = (invoiceId: string) =>

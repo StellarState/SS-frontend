@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { ReferralProgramme } from "../ReferralProgramme";
 import { ConfirmProvider } from "@/hooks/useConfirm";
 import "@/src/i18n";
-import type { ReferralTierStatus } from "@/lib/api";
+import type { ReferralTierStatus } from "@/lib/api/syndicate";
 
 const mockTier = vi.fn();
 const mockWallet = vi.fn();

@@ -3,12 +3,12 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { RateAuctionPanel } from "../RateAuctionPanel";
 import { useRateAuction } from "@/hooks/useRateAuction";
 import { useOptionalAuth } from "@/context/AuthContext";
-import { commitRateAuction } from "@/lib/api";
+import { commitRateAuction } from "@/lib/api/restructure";
 import { projectAuction, type AuctionView, type RateAuctionData } from "@/lib/analytics/rateAuction";
 
 vi.mock("@/hooks/useRateAuction", () => ({ useRateAuction: vi.fn() }));
 vi.mock("@/context/AuthContext", () => ({ useOptionalAuth: vi.fn() }));
-vi.mock("@/lib/api", () => ({ commitRateAuction: vi.fn() }));
+vi.mock("@/lib/api/restructure", () => ({ commitRateAuction: vi.fn() }));
 
 const mockHook = vi.mocked(useRateAuction);
 const mockAuth = vi.mocked(useOptionalAuth);

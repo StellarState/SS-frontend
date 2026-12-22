@@ -7,7 +7,7 @@ import {
   fetchActiveLimitOrders,
   placeLimitOrder,
   type PlaceLimitOrderInput,
-} from "@/lib/api";
+} from "@/lib/api/marketplace";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const LIMIT_ORDERS_QUERY_KEY = queryKeys.limitOrders.all;

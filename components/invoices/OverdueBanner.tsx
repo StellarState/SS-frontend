@@ -1,6 +1,6 @@
 "use client";
 
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 import { daysOverdue, isOverdueUiVisible } from "@/lib/overdue";
 import type { LateInterestView } from "@/hooks/useLateInterest";
 import { Money } from "@/components/currency";

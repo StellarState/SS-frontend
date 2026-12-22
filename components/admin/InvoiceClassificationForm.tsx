@@ -12,10 +12,7 @@ import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import {
-  assignInvoiceClassification,
-  type InvoiceClassification,
-} from "@/lib/api";
+import { assignInvoiceClassification, type InvoiceClassification } from "@/lib/api/admin";
 import {
   CATEGORY_OPTIONS,
   RISK_TIER_OPTIONS,

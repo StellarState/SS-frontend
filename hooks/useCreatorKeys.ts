@@ -10,12 +10,12 @@ import {
   fetchCreatorKeyDetail,
   fetchKeySupply,
   fetchKeyProposals,
-  fetchKeyWhitelistStatus,
   transferCreatorKey,
   updateKeySupplyCap,
-  distributeDividend,
   type CreateProposalInput,
-} from "@/lib/api";
+} from "@/lib/api/creatorKeys";
+import { fetchKeyWhitelistStatus } from "@/lib/api/creatorKeysExtra";
+import { distributeDividend } from "@/lib/api/creatorKeysGovernance";
 import { PORTFOLIO_QUERY_KEY } from "@/hooks/usePortfolio";
 import { queryKeys } from "@/lib/queryKeys";
 

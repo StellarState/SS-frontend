@@ -8,7 +8,7 @@ import {
   buildReturnsCsv,
   computeProRataFloorShare,
 } from "../ReturnsBreakdown";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/invoices";
 
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ address: "GAUSER111111111111111111111111111111111111111111111" }),

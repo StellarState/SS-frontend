@@ -4,15 +4,23 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { VestingProgressWidget } from "../VestingProgressWidget";
 import type { InvestmentPosition } from "@/lib/portfolio";
-import * as api from "@/lib/api";
+import { claimVestedKeys } from "@/lib/api/creatorKeys";
+import { fetchVestingSchedule } from "@/lib/api/creatorKeysGovernance";
 
-vi.mock("@/lib/api", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/api")>();
+vi.mock("@/lib/api/creatorKeys", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api/creatorKeys")>();
+
+  return {
+    ...actual,
+    claimVestedKeys: vi.fn(),
+  };
+});
+vi.mock("@/lib/api/creatorKeysGovernance", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api/creatorKeysGovernance")>();
 
   return {
     ...actual,
     fetchVestingSchedule: vi.fn(),
-    claimVestedKeys: vi.fn(),
   };
 });
 
@@ -54,7 +62,7 @@ describe("VestingProgressWidget", () => {
   });
 
   it("renders vesting progress and claimable amount for held keys", async () => {
-    vi.mocked(api.fetchVestingSchedule).mockResolvedValue({
+    vi.mocked(fetchVestingSchedule).mockResolvedValue({
       keyId: "key-1",
       keyTitle: "Founder Key",
       totalKeys: 10,
@@ -77,7 +85,7 @@ describe("VestingProgressWidget", () => {
   });
 
   it("hides the section when no vesting schedules exist", async () => {
-    vi.mocked(api.fetchVestingSchedule).mockResolvedValue(null);
+    vi.mocked(fetchVestingSchedule).mockResolvedValue(null);
 
     const { container } = renderWithClient(
       <VestingProgressWidget positions={positions} />
@@ -90,14 +98,14 @@ describe("VestingProgressWidget", () => {
   });
 
   it("triggers a claim and shows button loading state", async () => {
-    vi.mocked(api.fetchVestingSchedule).mockResolvedValue({
+    vi.mocked(fetchVestingSchedule).mockResolvedValue({
       keyId: "key-1",
       keyTitle: "Founder Key",
       totalKeys: 10,
       vestedAmount: 5,
       claimableAmount: 1,
     });
-    vi.mocked(api.claimVestedKeys).mockReturnValue(new Promise(() => {}));
+    vi.mocked(claimVestedKeys).mockReturnValue(new Promise(() => {}));
 
     renderWithClient(<VestingProgressWidget positions={positions} />);
 
@@ -105,7 +113,7 @@ describe("VestingProgressWidget", () => {
     fireEvent.click(claimButton);
 
     await waitFor(() =>
-      expect(api.claimVestedKeys).toHaveBeenCalledWith(
+      expect(claimVestedKeys).toHaveBeenCalledWith(
         "key-1",
         "GWALLET",
         undefined

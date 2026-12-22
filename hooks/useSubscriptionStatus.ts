@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchSubscriptionStatus, type SubscriptionStatus } from "@/lib/api";
+import { fetchSubscriptionStatus, type SubscriptionStatus } from "@/lib/api/creatorKeysExtra";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const subscriptionStatusQueryKey = (keyId: string, walletAddress: string) =>

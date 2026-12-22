@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { NewNettingWizard } from "../NewNettingWizard";
 import type { NettingInvoice } from "@/lib/analytics/netting";
-import type { ProposeNettingInput } from "@/lib/api";
+import type { ProposeNettingInput } from "@/lib/api/restructure";
 
 function invoice(overrides: Partial<NettingInvoice>): NettingInvoice {
   return {

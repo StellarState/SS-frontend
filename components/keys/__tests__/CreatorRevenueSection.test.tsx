@@ -3,7 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { CreatorRevenueSection } from "../CreatorRevenueSection";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/creatorKeysGovernance";
 
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ address: "GCREATORTEST", jwt: "jwt-token" }),

@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchIssuerReputation, type IssuerReputation } from "@/lib/api";
+import { fetchIssuerReputation, type IssuerReputation } from "@/lib/api/issuer";
 import { queryKeys } from "@/lib/queryKeys";
 
 export function useIssuerReputation(wallet: string | null | undefined) {

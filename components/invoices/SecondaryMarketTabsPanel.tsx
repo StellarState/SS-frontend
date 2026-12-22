@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { LimitOrderPanel } from "@/components/invoices/LimitOrderPanel";
 import { useSecondaryListings } from "@/hooks/useSecondaryMarket";
 import { BuyFractionModal } from "@/components/marketplace/BuyFractionModal";
-import type { ResaleListing } from "@/lib/api";
+import type { ResaleListing } from "@/lib/api/wallet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 

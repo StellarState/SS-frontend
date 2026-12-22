@@ -14,7 +14,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/useAuth";
 import { useWalletActivity } from "@/hooks/useWalletActivity";
-import type { WalletActivityEvent, WalletActivityType } from "@/lib/api";
+import type { WalletActivityEvent, WalletActivityType } from "@/lib/api/wallet";
 import { QueryState, QueryStateEmpty } from "@/components/common/QueryState";
 
 interface ActivityTypeStyle {

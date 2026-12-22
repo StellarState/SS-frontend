@@ -14,7 +14,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { cancelAccountDeletion, isAccountDeletionConflictError, requestAccountDeletion, type DeletionBlockingReason } from "@/lib/api";
+import {
+  cancelAccountDeletion,
+  isAccountDeletionConflictError,
+  requestAccountDeletion,
+  type DeletionBlockingReason,
+} from "@/lib/api/account";
 import { useAuth } from "@/hooks/useAuth";
 import { useDataExport } from "@/hooks/useDataExport";
 

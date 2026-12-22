@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePoolSubscription } from "@/hooks/usePoolSubscription";
-import type { PoolSubscription, PoolSubscriptionInterval } from "@/lib/api";
+import type { PoolSubscription, PoolSubscriptionInterval } from "@/lib/api/pools";
 import {
   POOL_SUBSCRIPTION_INTERVALS,
   POOL_SUBSCRIPTION_INTERVAL_LABELS,

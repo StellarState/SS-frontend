@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { KycDocumentStatusDashboard, validateKycFile } from "../KycDocumentStatusDashboard";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/kyc";
 
 vi.mock("sonner", () => ({
   toast: { error: vi.fn(), success: vi.fn() },
