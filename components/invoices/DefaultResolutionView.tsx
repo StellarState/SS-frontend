@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
-import { fetchDefaultResolution, type DefaultResolution } from "@/lib/api";
+import { fetchDefaultResolution, type DefaultResolution } from "@/lib/api/admin";
 
 function formatAmount(n: number) {
   return n.toLocaleString(undefined, {

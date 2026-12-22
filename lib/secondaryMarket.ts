@@ -8,7 +8,7 @@
  * decide what a user sees and what they are charged — can be tested directly.
  */
 
-import { RESALE_INVOICE_TYPES, type ResaleListing } from "@/lib/api";
+import { RESALE_INVOICE_TYPES, type ResaleListing } from "@/lib/api/wallet";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const DAYS_PER_YEAR = 365;

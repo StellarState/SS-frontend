@@ -1,5 +1,6 @@
 import { subDays } from "date-fns";
-import type { AlertPreferences, UpcomingMaturity } from "@/lib/api";
+import type { UpcomingMaturity } from "@/lib/api/investments";
+import type { AlertPreferences } from "@/lib/api/notifications";
 
 export type AlertEventType = keyof AlertPreferences;
 

@@ -7,7 +7,7 @@ import {
   fetchAlertPreferences,
   setAlertPreferences,
   type AlertPreferencesPayload,
-} from "@/lib/api";
+} from "@/lib/api/notifications";
 import { useWallet } from "@/context/WalletContext";
 import {
   normalizeAlertPreferences,

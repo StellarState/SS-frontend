@@ -6,7 +6,7 @@
  * operator only pays the transaction.
  */
 
-import type { PayoutOperator } from "@/lib/api";
+import type { PayoutOperator } from "@/lib/api/protocol";
 import { stellarAddressError } from "@/lib/stellarAddress";
 
 /** The contract caps how many operators can be active at once. */

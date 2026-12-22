@@ -15,7 +15,7 @@ import { Progress } from "@/components/ui/progress";
 import { DocumentUpload } from "@/components/invoices/DocumentUpload";
 import { ExtractionReview } from "@/components/invoices/ExtractionReview";
 import { useInvoiceExtraction, type ExtractedFieldName } from "@/hooks/useInvoiceExtraction";
-import { uploadDocumentToIpfs, publishInvoice } from "@/lib/api";
+import { uploadDocumentToIpfs, publishInvoice } from "@/lib/api/invoices";
 import { validateDeadline } from "@/lib/validation/deadline";
 import { useAuth } from "@/hooks/useAuth";
 

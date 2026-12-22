@@ -14,11 +14,11 @@ vi.mock("sonner", () => ({
   toast: { error: vi.fn(), success: vi.fn() },
 }));
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/kyc", () => ({
   submitKyc: vi.fn(),
 }));
 
-import { submitKyc } from "@/lib/api";
+import { submitKyc } from "@/lib/api/kyc";
 import { toast } from "sonner";
 
 describe("KycSubmissionForm", () => {

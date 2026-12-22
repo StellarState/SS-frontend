@@ -10,7 +10,7 @@ import {
   calculateRestructureRecovery,
   type RestructureProposal,
   type RestructureVoteDecision,
-} from "@/lib/api";
+} from "@/lib/api/restructure";
 
 export interface RestructureProposalCardProps {
   invoiceId: string;

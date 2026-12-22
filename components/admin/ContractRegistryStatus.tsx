@@ -4,7 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ApiForbiddenError, fetchContractRegistry } from "@/lib/api";
+import { fetchContractRegistry } from "@/lib/api/account";
+import { ApiForbiddenError } from "@/lib/api/errors";
 import { truncateAddress } from "@/lib/stellar";
 
 export function ContractRegistryStatus({ token }: { token: string }) {

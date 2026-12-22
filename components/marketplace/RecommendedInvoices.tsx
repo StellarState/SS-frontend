@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRecommendedInvoices } from "@/hooks/useRecommendedInvoices";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 const DISMISSED_KEY = "recommended-invoices-dismissed";
 

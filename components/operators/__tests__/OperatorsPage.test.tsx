@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Keypair } from "stellar-sdk";
 import { OperatorsPage } from "../OperatorsPage";
-import type { PayoutOperator } from "@/lib/api";
+import type { PayoutOperator } from "@/lib/api/protocol";
 
 const INVESTOR = Keypair.random().publicKey();
 
@@ -13,8 +13,8 @@ const api = vi.hoisted(() => ({
   revokeOperator: vi.fn(),
 }));
 
-vi.mock("@/lib/api", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/api")>()),
+vi.mock("@/lib/api/protocol", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/protocol")>()),
   ...api,
 }));
 vi.mock("@/hooks/useAuth", () => ({

@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { AdminInvoiceReview } from "../AdminInvoiceReview";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/admin";
 import { toast } from "sonner";
 
 const mockPush = vi.fn();

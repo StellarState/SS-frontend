@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { InvoiceNavPanel } from "../InvoiceNavPanel";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/invoiceMetrics";
 
 function navPayload(overrides: Partial<api.InvoiceNav> = {}): api.InvoiceNav {
   return {

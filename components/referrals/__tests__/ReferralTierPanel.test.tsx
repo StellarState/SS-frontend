@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ReferralTierPanel } from "../ReferralTierPanel";
-import type { ReferralTierStatus } from "@/lib/api";
+import type { ReferralTierStatus } from "@/lib/api/syndicate";
 
 const mockTier = vi.fn();
 const mockWallet = vi.fn();

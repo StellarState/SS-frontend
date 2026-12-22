@@ -3,7 +3,7 @@
 import { Loader2, ShieldAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type { TransferRestrictionType } from "@/lib/api";
+import type { TransferRestrictionType } from "@/lib/api/protocol";
 import { ACCESS_RESTRICTIONS, type AccessRestrictionType } from "@/lib/restrictions";
 
 const RESTRICTION_MAP: Record<TransferRestrictionType, AccessRestrictionType> = {

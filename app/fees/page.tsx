@@ -3,7 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { fetchFeeSchedule, type FeeScheduleResponse, INDUSTRY_BENCHMARKS, type IndustryBenchmark, fetchPublicFeeHistory, type FeeChangeLogEntry } from "@/lib/api";
+import {
+  fetchFeeSchedule,
+  INDUSTRY_BENCHMARKS,
+  fetchPublicFeeHistory,
+  type FeeScheduleResponse,
+  type IndustryBenchmark,
+  type FeeChangeLogEntry,
+} from "@/lib/api/fees";
 import {
   FEE_TYPE_ORDER,
   SAMPLE_INVESTMENT,

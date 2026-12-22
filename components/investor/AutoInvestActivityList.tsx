@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import type { AutoInvestExecutedEvent } from "@/lib/api";
+import type { AutoInvestExecutedEvent } from "@/lib/api/autoInvest";
 import { sectorLabel } from "@/lib/autoInvest";
 
 interface AutoInvestActivityListProps {

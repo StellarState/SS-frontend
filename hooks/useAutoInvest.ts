@@ -10,7 +10,7 @@ import {
   setAutoInvestRule,
   type AutoInvestExecutedEvent,
   type AutoInvestRuleResponse,
-} from "@/lib/api";
+} from "@/lib/api/autoInvest";
 import { useWallet } from "@/context/WalletContext";
 import {
   toAutoInvestRule,

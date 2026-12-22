@@ -3,7 +3,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useKycTier } from "../useKycTier";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/kyc";
 
 const walletState = vi.hoisted(() => ({
   address: "GINVESTOR1" as string | null,

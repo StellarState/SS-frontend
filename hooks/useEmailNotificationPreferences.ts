@@ -7,7 +7,7 @@ import {
   saveEmailNotificationPreferences,
   type EmailNotificationPreference,
   type EmailNotificationType,
-} from "@/lib/api";
+} from "@/lib/api/notifications";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const EMAIL_PREFERENCES_QUERY_KEY = queryKeys.account.emailPreferences;

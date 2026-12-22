@@ -23,7 +23,7 @@ import {
   tabForStatus,
   type InvoiceTab,
 } from "@/lib/invoiceStatus";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 function formatXlm(amount: number): string {
   return `${amount.toLocaleString(undefined, {

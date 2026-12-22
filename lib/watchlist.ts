@@ -1,4 +1,5 @@
-import type { Invoice, WatchlistRegistryEntry } from "@/lib/api";
+import type { WatchlistRegistryEntry } from "@/lib/api/invoices";
+import type { Invoice } from "@/lib/api/types";
 
 // Re-exported so consumers can pull the watchlist domain types from one place.
 export type { WatchlistRegistryEntry };

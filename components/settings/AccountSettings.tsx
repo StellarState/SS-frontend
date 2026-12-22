@@ -24,17 +24,17 @@ import { EmailNotificationPreferencesSettings } from "@/components/dashboard/Ema
 import { useAuth } from "@/hooks/useAuth";
 import { useStellarWallet } from "@/hooks/useStellarWallet";
 import {
-  type AccountProfile,
-  type AccountSession,
-  type TwoFactorSetup,
   confirmTwoFactorSetup,
   fetchAccountProfile,
   fetchAccountSessions,
   revokeAccountSession,
   startTwoFactorSetup,
   updateAccountProfile,
-  uploadDocument,
-} from "@/lib/api";
+  type AccountProfile,
+  type AccountSession,
+  type TwoFactorSetup,
+} from "@/lib/api/account";
+import { uploadDocument } from "@/lib/api/kyc";
 import { NETWORK_LABELS } from "@/lib/stellar/network";
 import { NativeSelect } from "@/components/ui/native-select";
 import { queryKeys } from "@/lib/queryKeys";

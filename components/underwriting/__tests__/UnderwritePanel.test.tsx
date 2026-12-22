@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { UnderwritePanel } from "../UnderwritePanel";
-import type { InvoiceCover } from "@/lib/api";
+import type { InvoiceCover } from "@/lib/api/invoices";
 
 const mockCover = vi.fn();
 const mockStake = vi.fn();

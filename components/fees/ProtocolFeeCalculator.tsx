@@ -23,7 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { FEE_TIERS, type FeeType } from "@/lib/api";
+import { FEE_TIERS, type FeeType } from "@/lib/api/fees";
 import {
   addScenario,
   calculateProtocolFee,

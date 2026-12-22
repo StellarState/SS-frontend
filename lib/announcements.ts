@@ -1,4 +1,4 @@
-import type { AnnouncementCategory } from "@/lib/api";
+import type { AnnouncementCategory } from "@/lib/api/invoiceMetrics";
 
 export const ANNOUNCEMENT_CATEGORY_LABELS: Record<AnnouncementCategory, string> = {
   update: "Update",

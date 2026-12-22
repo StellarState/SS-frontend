@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
-import { approveOperator, fetchOperators, revokeOperator, type PayoutOperator } from "@/lib/api";
+import { approveOperator, fetchOperators, revokeOperator, type PayoutOperator } from "@/lib/api/protocol";
 import { countActiveOperators, MAX_ACTIVE_OPERATORS } from "@/lib/operators";
 import { queryKeys } from "@/lib/queryKeys";
 

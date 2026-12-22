@@ -30,7 +30,7 @@ import { InvoiceDiscussionThread } from "@/components/invoices/InvoiceDiscussion
 import { InvoiceRatingWidget } from "@/components/invoices/InvoiceRatingWidget";
 import { ReturnsBreakdown } from "@/components/invoices/ReturnsBreakdown";
 import { InvestCallToAction } from "@/components/invoices/InvoiceDetailChrome";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 interface InvoiceDetailPanelsProps {
   invoice: Invoice;

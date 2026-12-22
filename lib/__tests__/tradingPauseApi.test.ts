@@ -1,9 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import {
-  approveKeyPause,
-  fetchAdminKeyControls,
-  fetchWalletActivity,
-} from "@/lib/api";
+import { approveKeyPause, fetchAdminKeyControls } from "@/lib/api/creatorKeysExtra";
+import { fetchWalletActivity } from "@/lib/api/wallet";
 
 const fetchMock = vi.fn();
 

@@ -6,7 +6,7 @@ import {
   interimPaymentsQueryKey,
   useInterimPayments,
 } from "../useInterimPayments";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/invoices";
 
 function createWrapper(queryClient: QueryClient) {
   return function Wrapper({ children }: { children: ReactNode }) {

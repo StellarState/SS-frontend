@@ -1,7 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import type { KeySupply } from "@/lib/api";
+import type { KeySupply } from "@/lib/api/creatorKeys";
 
 interface SupplyCapSectionProps {
   supply: KeySupply;

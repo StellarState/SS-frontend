@@ -27,7 +27,7 @@ import {
   filterListings,
   type SecondaryMarketFilters,
 } from "@/lib/secondaryMarket";
-import type { ResaleListing } from "@/lib/api";
+import type { ResaleListing } from "@/lib/api/wallet";
 import { Button } from "@/components/ui/button";
 
 export default function SecondaryMarketPage() {

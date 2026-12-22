@@ -16,8 +16,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { submitKyc } from "@/lib/api";
-import type { SellerKycSubmission } from "@/lib/api";
+import { submitKyc } from "@/lib/api/kyc";
+import type { SellerKycSubmission } from "@/lib/api/kyc";
 import type { KycStatus } from "./KycStatusBanner";
 
 const COUNTRIES = [

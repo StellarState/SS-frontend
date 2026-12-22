@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { CategoryTabs } from "../CategoryTabs";
-import { INVOICE_CATEGORIES } from "@/lib/api";
+import { INVOICE_CATEGORIES } from "@/lib/api/types";
 
 describe("CategoryTabs (#886)", () => {
   it("renders tablist, active state, and calls onChange on click and arrow key", () => {

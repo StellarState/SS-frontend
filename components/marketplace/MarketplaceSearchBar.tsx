@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 /** Sort orders offered on the invoice grid. */
 export const SORT_OPTIONS = ["newest", "highest_yield", "closing_soon"] as const;

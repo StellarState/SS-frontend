@@ -7,7 +7,18 @@ import { useBurnCreatorKeyMutation } from "@/hooks/useCreatorKeys";
 const burnCreatorKey = vi.fn();
 const successToast = vi.fn();
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/creatorKeys", () => ({
+  burnCreatorKey: (...args: unknown[]) => burnCreatorKey(...args),
+  buyCreatorKey: vi.fn(),
+  castGovernanceVote: vi.fn(),
+  createGovernanceProposal: vi.fn(),
+  fetchCreatorKeyDetail: vi.fn(),
+  fetchKeySupply: vi.fn(),
+  fetchKeyProposals: vi.fn(),
+  fetchKeyWhitelistStatus: vi.fn(),
+  transferCreatorKey: vi.fn(),
+}));
+vi.mock("@/lib/api/creatorKeysExtra", () => ({
   burnCreatorKey: (...args: unknown[]) => burnCreatorKey(...args),
   buyCreatorKey: vi.fn(),
   castGovernanceVote: vi.fn(),

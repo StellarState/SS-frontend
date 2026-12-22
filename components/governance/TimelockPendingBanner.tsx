@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ChevronDown, Clock, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePendingTimelockChanges } from "@/hooks/usePendingTimelockChanges";
-import type { PendingTimelockChange } from "@/lib/api";
+import type { PendingTimelockChange } from "@/lib/api/protocol";
 
 export const TIMELOCK_BANNER_DISMISS_KEY = "timelock-banner-dismissed";
 

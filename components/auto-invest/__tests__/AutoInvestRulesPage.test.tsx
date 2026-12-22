@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AutoInvestRulesPage } from "../AutoInvestRulesPage";
-import type { SavedAutoInvestRule } from "@/lib/api";
+import type { SavedAutoInvestRule } from "@/lib/api/autoInvest";
 
 vi.mock("sonner", () => ({
   toast: { error: vi.fn(), success: vi.fn(), loading: vi.fn() },
@@ -19,7 +19,7 @@ const updateRule = vi.fn();
 const toggleRule = vi.fn();
 const deleteRule = vi.fn();
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/autoInvest", () => ({
   fetchAutoInvestRules: (...args: unknown[]) => fetchRules(...args),
   fetchAutoInvestExecutedEvents: (...args: unknown[]) => fetchHistory(...args),
   createAutoInvestRule: (...args: unknown[]) => createRule(...args),

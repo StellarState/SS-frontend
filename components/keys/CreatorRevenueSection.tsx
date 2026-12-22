@@ -14,7 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/useAuth";
 import { useCreatorRevenue } from "@/hooks/useCreatorRevenue";
 import { useChartPalette } from "@/hooks/useChartPalette";
-import type { MonthlyRevenue } from "@/lib/api";
+import type { MonthlyRevenue } from "@/lib/api/creatorKeysGovernance";
 
 interface CreatorRevenueSectionProps {
   keyId: string;

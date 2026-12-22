@@ -9,11 +9,7 @@
  * tabs never triggers a navigation or a full page load.
  */
 
-import {
-  INVOICE_CATEGORIES,
-  CATEGORY_LABELS,
-  type InvoiceCategory,
-} from "@/lib/api";
+import { INVOICE_CATEGORIES, CATEGORY_LABELS, type InvoiceCategory } from "@/lib/api/types";
 import { Button } from "@/components/ui/button";
 
 interface CategoryTabsProps {

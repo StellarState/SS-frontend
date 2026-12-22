@@ -3,8 +3,8 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BuyFractionModal } from "../BuyFractionModal";
-import * as api from "@/lib/api";
-import type { ResaleListing } from "@/lib/api";
+import * as api from "@/lib/api/protocol";
+import type { ResaleListing } from "@/lib/api/wallet";
 
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 

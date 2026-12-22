@@ -18,7 +18,7 @@ import { GlossaryTerm } from "@/components/common/GlossaryTerm";
 import { BenchmarkChip } from "./BenchmarkChip";
 import { NavChip } from "./NavChip";
 import { Lock } from "lucide-react";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 import type { WatchlistStateChange } from "@/lib/watchlist";
 import { Money } from "@/components/currency";
 import { useSuitabilityTier } from "@/hooks/useSuitabilityTier";

@@ -5,7 +5,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tansta
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
-import { fetchIssuerEarnings, withdrawIssuerEarnings, type IssuerInvoiceEarning } from "@/lib/api";
+import { fetchIssuerEarnings, withdrawIssuerEarnings, type IssuerInvoiceEarning } from "@/lib/api/issuer";
 import { Money, ExchangeRateDisclaimer } from "@/components/currency";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,7 +17,7 @@ import { ScreeningBanner } from "@/components/compliance/ScreeningBanner";
 import { ScreeningActionGuard } from "@/components/compliance/ScreeningActionGuard";
 import { FeeBreakdown } from "@/components/fees/FeeBreakdown";
 import { SellerTaxProfileSettings } from "@/components/dashboard/SellerTaxProfileSettings";
-import { fetchSellerTaxProfile } from "@/lib/api";
+import { fetchSellerTaxProfile } from "@/lib/api/issuer";
 import {
   Dialog,
   DialogContent,

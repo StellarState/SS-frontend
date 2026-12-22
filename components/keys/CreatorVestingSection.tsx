@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { claimVestedKeys } from "@/lib/api";
+import { claimVestedKeys } from "@/lib/api/creatorKeys";
 import { useAuth } from "@/hooks/useAuth";
 import { useKeyVestingSchedule, vestingSchedulesQueryKey } from "@/hooks/useVesting";
 

@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { fetchExitPreview, withdrawCommitment } from "@/lib/api";
+import { fetchExitPreview, withdrawCommitment } from "@/lib/api/exit";
 import { EXIT_PREVIEW_REFETCH_MS } from "@/lib/exitFee";
 import { invalidateTargets, invalidationTargets, queryKeys } from "@/lib/queryKeys";
 

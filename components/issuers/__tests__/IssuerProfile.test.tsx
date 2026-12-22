@@ -3,7 +3,8 @@ import { render, screen, act, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { IssuerProfile } from "../IssuerProfile";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/issuer";
+import { ApiNotFoundError } from "@/lib/api/errors";
 import type { IssuerInvoice, IssuerProfile as IssuerProfileData } from "@/lib/issuers";
 
 vi.mock("next/navigation", () => ({
@@ -263,7 +264,7 @@ describe("IssuerProfile", () => {
 
     it("renders a 404 state for an unknown issuer id", async () => {
         vi.spyOn(api, "fetchIssuerProfile").mockRejectedValue(
-            new api.ApiNotFoundError("Issuer not found")
+            new ApiNotFoundError("Issuer not found")
         );
 
         renderWithClient(<IssuerProfile issuerId="does-not-exist" />);

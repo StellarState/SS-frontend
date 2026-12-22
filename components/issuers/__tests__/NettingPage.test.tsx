@@ -6,17 +6,13 @@ import { NettingPage } from "../NettingPage";
 import { useNettingAgreements } from "@/hooks/useNettingAgreements";
 import { useNettingInvoices } from "@/hooks/useNettingInvoices";
 import { useAuth } from "@/hooks/useAuth";
-import {
-  cancelNettingAgreement,
-  respondNettingConsent,
-  settleNettingAgreement,
-} from "@/lib/api";
+import { cancelNettingAgreement, respondNettingConsent, settleNettingAgreement } from "@/lib/api/restructure";
 import type { NettingAgreement } from "@/lib/analytics/netting";
 
 vi.mock("@/hooks/useNettingAgreements", () => ({ useNettingAgreements: vi.fn() }));
 vi.mock("@/hooks/useNettingInvoices", () => ({ useNettingInvoices: vi.fn() }));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: vi.fn() }));
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/restructure", () => ({
   fetchNettingAgreements: vi.fn(),
   fetchNettingInvoices: vi.fn(),
   proposeNettingAgreement: vi.fn(),

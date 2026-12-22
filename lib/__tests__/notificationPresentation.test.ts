@@ -11,7 +11,7 @@ import {
   normalizeNotification,
   sortNotificationsByRecency,
   type NotificationItem,
-} from "@/lib/api";
+} from "@/lib/api/notifications";
 
 function item(overrides: Partial<NotificationItem> = {}): NotificationItem {
   return { id: "n-1", read: false, ...overrides };

@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { BenchmarkChip } from "../BenchmarkChip";
 import { InvoiceCard } from "../invoice-card";
 import { renderWithCardProviders } from "./render-with-card-providers";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 const bench = { sector_avg_yield: 8, sample_size: 12 };
 

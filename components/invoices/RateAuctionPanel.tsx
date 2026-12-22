@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { formatCountdown, formatRate } from "@/lib/analytics/rateAuction";
-import { commitRateAuction } from "@/lib/api";
+import { commitRateAuction } from "@/lib/api/restructure";
 import { useOptionalAuth } from "@/context/AuthContext";
 import { useRateAuction } from "@/hooks/useRateAuction";
 import { RateStepChart } from "./RateStepChart";

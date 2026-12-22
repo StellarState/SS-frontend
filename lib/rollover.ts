@@ -1,4 +1,4 @@
-import type { RolloverConfigPayload } from "@/lib/api";
+import type { RolloverConfigPayload } from "@/lib/api/autoInvest";
 import {
   isAutoInvestSector,
   type AutoInvestSector,

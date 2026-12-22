@@ -1,4 +1,4 @@
-import type { PoolInvoice } from "@/lib/api";
+import type { PoolInvoice } from "@/lib/api/pools";
 
 /** Weighted average yield of a basket, in percent. */
 export function weightedAverageYield(invoices: PoolInvoice[]): number {

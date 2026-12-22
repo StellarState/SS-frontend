@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { fetchSellerTaxProfile, saveSellerTaxProfile } from "@/lib/api";
+import { fetchSellerTaxProfile, saveSellerTaxProfile } from "@/lib/api/issuer";
 import { queryKeys } from "@/lib/queryKeys";
 
 const PROFILE_KEY = queryKeys.issuer.sellerTaxProfile;

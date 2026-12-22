@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { FeeScheduleItem } from "@/lib/api";
+import type { FeeScheduleItem } from "@/lib/api/fees";
 import {
   collectFeeChanges,
   parseFeeRate,

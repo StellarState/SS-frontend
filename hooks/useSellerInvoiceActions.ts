@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteDraftInvoice, submitDraftInvoice } from "@/lib/api";
+import { deleteDraftInvoice, submitDraftInvoice } from "@/lib/api/invoices";
 import { useAuth } from "@/hooks/useAuth";
 import { SELLER_DASHBOARD_QUERY_KEY } from "@/hooks/useSellerDashboard";
 

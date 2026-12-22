@@ -8,7 +8,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type { PerformanceBond } from "@/lib/api";
+import type { PerformanceBond } from "@/lib/api/creatorKeys";
 import { Button } from "@/components/ui/button";
 
 interface PerformanceBondPanelProps {

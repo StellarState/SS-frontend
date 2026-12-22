@@ -1,7 +1,9 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchInvoiceDetail, fetchPortfolio, type InvoiceDetail } from "@/lib/api";
+import { fetchPortfolio } from "@/lib/api/investments";
+import { fetchInvoiceDetail } from "@/lib/api/invoices";
+import type { InvoiceDetail } from "@/lib/api/types";
 import { queryKeys } from "@/lib/queryKeys";
 
 export type CashFlowRange = "3m" | "6m" | "12m";

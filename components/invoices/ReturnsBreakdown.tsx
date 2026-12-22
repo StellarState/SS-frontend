@@ -16,7 +16,7 @@ import { Download } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { fetchInvoiceReturns, type InvoiceReturnRow } from "@/lib/api";
+import { fetchInvoiceReturns, type InvoiceReturnRow } from "@/lib/api/invoices";
 import { useAuth } from "@/hooks/useAuth";
 
 interface ReturnsBreakdownProps {

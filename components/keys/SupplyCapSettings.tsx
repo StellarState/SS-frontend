@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { isApiConflictError } from "@/lib/api";
+import { isApiConflictError } from "@/lib/api/errors";
 import { useAuth } from "@/hooks/useAuth";
 import { useKeySupply, useUpdateSupplyCapMutation } from "@/hooks/useCreatorKeys";
 

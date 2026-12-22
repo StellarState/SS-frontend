@@ -2,7 +2,8 @@
 
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchKycHistory, type AdminUserRowExtended } from "@/lib/api";
+import type { AdminUserRowExtended } from "@/lib/api/adminUsers";
+import { fetchKycHistory } from "@/lib/api/kyc";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { KycStatusBadge, shortenWallet } from "@/components/admin/AdminUserBadges";

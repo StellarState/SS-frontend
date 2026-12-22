@@ -1,4 +1,4 @@
-import type { OnboardingBonus } from "@/lib/api";
+import type { OnboardingBonus } from "@/lib/api/account";
 
 export const DEFAULT_BONUS_YIELD_BPS = 50;
 

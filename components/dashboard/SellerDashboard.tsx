@@ -18,7 +18,7 @@ import {
   useSellerKycStatus,
 } from "@/hooks/useSellerDashboard";
 import { useStellarWallet } from "@/hooks/useStellarWallet";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
 function formatXlm(amount: number): string {

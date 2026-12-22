@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchPendingTimelockChanges } from "@/lib/api";
+import { fetchPendingTimelockChanges } from "@/lib/api/protocol";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const PENDING_TIMELOCK_QUERY_KEY = queryKeys.admin.pendingTimelock;

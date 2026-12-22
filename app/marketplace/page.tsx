@@ -4,7 +4,8 @@ import { Suspense, useCallback, useMemo, useRef, useState, useEffect } from "rea
 import Link from "next/link";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { fetchInvoices, resolveInvoiceCategory, type Invoice, type InvoiceCategory } from "@/lib/api";
+import { fetchInvoices } from "@/lib/api/invoices";
+import { resolveInvoiceCategory, type Invoice, type InvoiceCategory } from "@/lib/api/types";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { TagFilter } from "@/components/marketplace/TagFilter";
 import { TimelockPendingBanner } from "@/components/governance";

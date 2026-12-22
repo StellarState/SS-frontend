@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { AlertTriangle } from "lucide-react";
-import { fetchIssuerBlacklist } from "@/lib/api";
+import { fetchIssuerBlacklist } from "@/lib/api/issuer";
 
 export const issuerBlacklistQueryKey = (wallet: string) => ["issuer-blacklist", wallet] as const;
 

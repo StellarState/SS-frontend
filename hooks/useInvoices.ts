@@ -1,7 +1,8 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { fetchInvoices, type InvoicesResponse } from "@/lib/api";
+import { fetchInvoices } from "@/lib/api/invoices";
+import type { InvoicesResponse } from "@/lib/api/types";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const INVOICES_QUERY_KEY = queryKeys.invoices.all;

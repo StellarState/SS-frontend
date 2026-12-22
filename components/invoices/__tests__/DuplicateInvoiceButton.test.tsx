@@ -8,7 +8,7 @@ const { mockFetchInvoiceDetail, mockPush } = vi.hoisted(() => ({
   mockPush: vi.fn(),
 }));
 
-vi.mock("@/lib/api", () => ({ fetchInvoiceDetail: mockFetchInvoiceDetail }));
+vi.mock("@/lib/api/invoices", () => ({ fetchInvoiceDetail: mockFetchInvoiceDetail }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mockPush }),
 }));

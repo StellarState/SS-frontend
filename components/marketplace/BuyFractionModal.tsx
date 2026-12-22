@@ -18,7 +18,7 @@ import { useBuyFractionMutation } from "@/hooks/useSecondaryMarket";
 import { useTransferRestriction } from "@/hooks/useTransferRestriction";
 import { TransferBlocked } from "./TransferBlocked";
 import { listingImpliedYield, totalCost } from "@/lib/secondaryMarket";
-import type { ResaleListing } from "@/lib/api";
+import type { ResaleListing } from "@/lib/api/wallet";
 
 interface BuyFractionModalProps {
   listing: ResaleListing | null;

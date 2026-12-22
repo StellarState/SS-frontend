@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useInvoiceSyndicate, useSyndicateMutation } from "@/hooks/useSyndicate";
 import { useWallet } from "@/context/WalletContext";
-import type { Syndicate } from "@/lib/api";
+import type { Syndicate } from "@/lib/api/syndicate";
 import { isTargetMet, syndicateGap, validateCoInvestAmount } from "@/lib/syndicate";
 import { truncateAddress } from "@/lib/stellar";
 

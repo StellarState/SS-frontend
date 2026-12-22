@@ -6,7 +6,7 @@
  * step can show the impact before anything is saved.
  */
 
-import type { FeeChangeInput, FeeScheduleItem, FeeType } from "@/lib/api";
+import type { FeeChangeInput, FeeScheduleItem, FeeType } from "@/lib/api/fees";
 
 export const FEE_TYPE_LABELS: Record<FeeType, string> = {
   investment_fee: "Investment fee",

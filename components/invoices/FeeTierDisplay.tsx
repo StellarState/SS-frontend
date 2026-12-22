@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useFeeTier } from "@/hooks/useFeeTier";
-import type { InvestorLoyalty } from "@/lib/api";
+import type { InvestorLoyalty } from "@/lib/api/dividends";
 import { BadgePercent, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 

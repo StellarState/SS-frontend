@@ -12,7 +12,7 @@
 import { useCallback, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { fetchCreatorProfile } from "@/lib/api";
+import { fetchCreatorProfile } from "@/lib/api/creatorKeysExtra";
 import { Money } from "@/components/currency";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { Badge } from "@/components/ui/badge";

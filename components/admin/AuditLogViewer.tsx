@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
-import { fetchAuditLog, type AuditLogEntry } from "@/lib/api";
+import { fetchAuditLog, type AuditLogEntry } from "@/lib/api/creatorKeysGovernance";
 import { truncateAddress } from "@/lib/stellar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

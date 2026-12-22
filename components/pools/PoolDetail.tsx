@@ -22,7 +22,7 @@ import { YieldCurveChart } from "@/components/pools/YieldCurveChart";
 import { useInvestPoolMutation, useInvoicePool } from "@/hooks/useInvoicePools";
 import { useWallet } from "@/context/WalletContext";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import type { InvoicePool } from "@/lib/api";
+import type { InvoicePool } from "@/lib/api/pools";
 import { allocatePool, weightedAverageYield } from "@/lib/pools";
 
 function PoolInvestPanel({ pool }: { pool: InvoicePool }) {

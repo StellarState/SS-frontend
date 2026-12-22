@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import type { GovernanceProposal } from "@/lib/api";
+import type { GovernanceProposal } from "@/lib/api/creatorKeys";
 import { useAuth } from "@/hooks/useAuth";
 import { useCastGovernanceVoteMutation } from "@/hooks/useCreatorKeys";
 import { Radio } from "@/components/ui/radio";
