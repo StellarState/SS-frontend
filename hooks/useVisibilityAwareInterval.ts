@@ -24,7 +24,7 @@ export function useVisibilityAwareInterval(
     if (!enabled || delay === null) return;
     if (typeof document === "undefined") return;
 
-    let id: ReturnType<typeof setInterval> | null = null;
+    let id: number | null = null;
 
     const start = () => {
       if (id !== null) return;

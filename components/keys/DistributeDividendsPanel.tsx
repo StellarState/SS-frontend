@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { formatNumber } from "@/lib/format";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -18,8 +19,8 @@ interface DistributeDividendsPanelProps {
   holdersCount: number;
 }
 
-function formatXlm(value: number): string {
-  return value.toLocaleString(undefined, {
+function formatDividendAmount(value: number): string {
+  return formatNumber(value, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 7,
   });
@@ -63,7 +64,7 @@ export function DistributeDividendsPanel({
     });
 
     toast.success(
-      `Distributed ${formatXlm(result.totalDistributed)} XLM — ${formatXlm(
+      `Distributed ${formatDividendAmount(result.totalDistributed)} XLM — ${formatDividendAmount(
         result.perKeyAmount
       )} XLM per key`
     );
@@ -99,7 +100,7 @@ export function DistributeDividendsPanel({
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Per key</span>
             <span className="font-semibold" data-testid="dividend-per-key">
-              {formatXlm(perKeyAmount)} XLM
+              {formatDividendAmount(perKeyAmount)} XLM
             </span>
           </div>
           <p

@@ -12,12 +12,7 @@ import {
 } from "@/hooks/useSnapshots";
 import { totalUnclaimed, unclaimedSnapshots } from "@/lib/snapshots";
 import { Money } from "@/components/currency";
-
-function formatDate(value: string | null | undefined): string {
-  if (!value) return "-";
-  const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString();
-}
+import { formatDate } from "@/src/i18n/formatting";
 
 export function SnapshotHistoryPage() {
   const { address } = useWallet();
@@ -117,7 +112,7 @@ export function SnapshotHistoryPage() {
                     {snapshot.invoice_name}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Snapshot {formatDate(snapshot.snapshot_date)} · Total distributed{" "}
+                    Snapshot {formatDate(snapshot.snapshot_date) || snapshot.snapshot_date || "-"} · Total distributed{" "}
                     <Money xlm={snapshot.total_distributed} />
                   </p>
                 </div>
@@ -128,7 +123,7 @@ export function SnapshotHistoryPage() {
                         Received <Money xlm={snapshot.claimed_amount ?? snapshot.user_share} />
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Claimed {formatDate(snapshot.claimed_at)}
+                        Claimed {formatDate(snapshot.claimed_at) || snapshot.claimed_at || "-"}
                       </p>
                     </div>
                   ) : (

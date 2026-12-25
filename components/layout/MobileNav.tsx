@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Briefcase, Bell, User, Menu, X, Eye } from "lucide-react";
+import { Home, Briefcase, Bell, User, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useUnreadCount } from "@/hooks/useNotifications";
 import { useStellarWallet } from "@/hooks/useStellarWallet";
 import { Button } from "@/components/ui/button";
@@ -11,22 +12,23 @@ import { ModalSheet } from "@/components/ui/modal-dialog";
 import { SheetTitle } from "@/components/ui/sheet";
 
 const TABS = [
-  { href: "/marketplace", label: "Marketplace", icon: Home },
-  { href: "/investor/portfolio", label: "Portfolio", icon: Briefcase },
-  { href: "/investor/notifications", label: "Notifications", icon: Bell },
-  { href: "/profile", label: "Profile", icon: User },
+  { href: "/marketplace", id: "marketplace", labelKey: "nav.marketplace", icon: Home },
+  { href: "/investor/portfolio", id: "portfolio", labelKey: "nav.portfolio", icon: Briefcase },
+  { href: "/investor/notifications", id: "notifications", labelKey: "nav.notifications", icon: Bell },
+  { href: "/profile", id: "profile", labelKey: "nav.profile", icon: User },
 ] as const;
 
 const SECONDARY_LINKS = [
-  { href: "/marketplace/resale", label: "Secondary market" },
-  { href: "/portfolio/cash-flow", label: "Cash flow calendar" },
-  { href: "/watchlist", label: "Watchlist" },
-  { href: "/transactions", label: "Transactions" },
-  { href: "/investor/keys", label: "Keys" },
-  { href: "/kyc", label: "KYC" },
+  { href: "/marketplace/resale", labelKey: "nav.secondaryMarket" },
+  { href: "/portfolio/cash-flow", labelKey: "nav.cashFlowCalendar" },
+  { href: "/watchlist", labelKey: "nav.watchlist" },
+  { href: "/transactions", labelKey: "nav.transactions" },
+  { href: "/investor/keys", labelKey: "nav.keys" },
+  { href: "/kyc", labelKey: "nav.kyc" },
 ] as const;
 
 export function MobileNav() {
+  const { t } = useTranslation();
   const pathname = usePathname();
   const { data: unreadData } = useUnreadCount();
   const { isConnected } = useStellarWallet();
@@ -42,7 +44,7 @@ export function MobileNav() {
       <Button variant="ghost"
         className="fixed top-3 left-3 z-50 flex h-10 w-10 items-center justify-center rounded-lg border bg-background/95 backdrop-blur md:hidden"
         onClick={() => setDrawerOpen(!drawerOpen)}
-        aria-label="Toggle menu"
+        aria-label={t("nav.toggleMenu")}
         aria-expanded={drawerOpen}
         aria-haspopup="dialog"
         data-testid="mobile-menu-toggle"
@@ -59,7 +61,7 @@ export function MobileNav() {
         className="w-64 gap-0 border-r p-4 pt-16 md:hidden"
       >
         <SheetTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-          More
+          {t("nav.more")}
         </SheetTitle>
         {SECONDARY_LINKS.map((link) => (
           <Link
@@ -68,14 +70,14 @@ export function MobileNav() {
             className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
             onClick={() => setDrawerOpen(false)}
           >
-            {link.label}
+            {t(link.labelKey)}
           </Link>
         ))}
       </ModalSheet>
 
       {/* Bottom tab bar */}
       <nav
-        aria-label="Mobile navigation"
+        aria-label={t("nav.mobileNavigation")}
         className="fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         data-testid="mobile-tab-bar"
@@ -96,7 +98,7 @@ export function MobileNav() {
                 className={`flex flex-col items-center gap-0.5 px-3 py-1 text-xs transition-colors ${
                   isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                 }`}
-                data-testid={`mobile-tab-${tab.label.toLowerCase()}`}
+                data-testid={`mobile-tab-${tab.id}`}
               >
                 <div className="relative">
                   <Icon className="h-5 w-5" />
@@ -106,7 +108,7 @@ export function MobileNav() {
                     </span>
                   )}
                 </div>
-                <span>{tab.label}</span>
+                <span>{t(tab.labelKey)}</span>
               </Link>
             );
           })}

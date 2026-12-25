@@ -1,4 +1,4 @@
-import { StrKey } from "stellar-sdk";
+import { StrKey } from "@stellar/stellar-sdk";
 import { describe, expect, it } from "vitest";
 import { parseEnvironment } from "../env";
 

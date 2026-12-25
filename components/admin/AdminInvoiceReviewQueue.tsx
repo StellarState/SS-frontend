@@ -24,6 +24,7 @@ import {
   type ReviewedInvoice,
 } from "@/lib/api";
 import { formatXLM } from "@/lib/format";
+import { formatDateOr } from "@/src/i18n/formatting";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -34,11 +35,6 @@ import { InvoiceClassificationForm, isInvoiceClassified } from "@/components/adm
 import { InvoiceClassificationBadges } from "@/components/marketplace/InvoiceClassificationBadges";
 
 type Tab = "pending" | "approved" | "rejected";
-
-function formatDate(iso: string) {
-  if (!iso) return "—";
-  return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-}
 
 function TabButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -75,7 +71,7 @@ function HistoryTab({ status, jwt }: { status: "approved" | "rejected"; jwt: str
           <CardContent className="pt-4 pb-4 flex items-center justify-between gap-4 text-sm">
             <div>
               <p className="font-medium">{inv.title}</p>
-              <p className="text-muted-foreground text-xs">{formatXLM(inv.face_value)} · Reviewed {formatDate(inv.reviewed_at)}</p>
+              <p className="text-muted-foreground text-xs">{formatXLM(inv.face_value)} · Reviewed {formatDateOr(inv.reviewed_at)}</p>
               <div className="mt-1">
                 <InvoiceClassificationBadges invoice={{ id: inv.id, category: inv.category ?? undefined, risk_tier: inv.risk_tier ?? undefined }} />
               </div>
@@ -185,7 +181,7 @@ export function AdminInvoiceReviewQueue() {
                         <td className="p-3 font-medium">{inv.title}</td>
                         <td className="p-3 font-mono text-xs text-muted-foreground">{inv.seller.slice(0, 12)}…</td>
                         <td className="p-3 font-semibold">{formatXLM(inv.face_value)}</td>
-                        <td className="p-3 text-muted-foreground">{formatDate(inv.submission_date)}</td>
+                        <td className="p-3 text-muted-foreground">{formatDateOr(inv.submission_date)}</td>
                         <td className="p-3">
                           {inv.document_url
                             ? <a href={inv.document_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-primary hover:underline"><FileText className="h-3 w-3" />View</a>

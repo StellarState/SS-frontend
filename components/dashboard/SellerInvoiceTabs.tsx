@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { formatXLM } from "@/src/i18n/formatting";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,13 +25,6 @@ import {
   type InvoiceTab,
 } from "@/lib/invoiceStatus";
 import type { Invoice } from "@/lib/api";
-
-function formatXlm(amount: number): string {
-  return `${amount.toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })} XLM`;
-}
 
 const EMPTY_MESSAGES: Record<InvoiceTab, string> = {
   draft: "No drafts. Invoices you start but don't submit appear here.",
@@ -57,7 +51,7 @@ function PayoutSummary({ invoice }: { invoice: Invoice }) {
     >
       <div>
         <dt className="text-muted-foreground">Raised</dt>
-        <dd className="font-medium">{formatXlm(invoice.raised)}</dd>
+        <dd className="font-medium">{formatXLM(invoice.raised)}</dd>
       </div>
       <div>
         <dt className="text-muted-foreground">Investors</dt>
@@ -68,7 +62,7 @@ function PayoutSummary({ invoice }: { invoice: Invoice }) {
           {settled ? "Yield paid" : "Expected yield"}
         </dt>
         <dd className="font-medium">
-          {yieldAmount === null ? "—" : formatXlm(yieldAmount)}
+          {yieldAmount === null ? "—" : formatXLM(yieldAmount)}
         </dd>
       </div>
     </dl>
@@ -98,7 +92,7 @@ function InvoiceRow({
           <InvoiceStatusBadge status={invoice.status} />
         </div>
         <p className="text-sm text-muted-foreground">
-          Face value: {formatXlm(invoice.amount)}
+          Face value: {formatXLM(invoice.amount)}
         </p>
       </CardHeader>
 

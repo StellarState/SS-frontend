@@ -10,6 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useReviewSuspiciousInvoice, useSuspiciousInvoices } from "@/hooks/useAdminTools";
 import type { SuspiciousInvoice, SuspiciousReviewStatus, SuspiciousSignalType } from "@/lib/api/adminTools";
+import { formatNumber } from "@/lib/format";
+import { formatDateTime } from "@/src/i18n/formatting";
 import { NativeSelect } from "@/components/ui/native-select";
 
 const SIGNAL_OPTIONS: Array<{ value: "all" | SuspiciousSignalType; label: string }> = [
@@ -34,7 +36,7 @@ const SIGNAL_LABELS: Record<SuspiciousSignalType, string> = {
 };
 
 function formatAmount(amount: number, currency: string): string {
-  return `${amount.toLocaleString(undefined, { maximumFractionDigits: 2 })} ${currency}`;
+  return `${formatNumber(amount, { maximumFractionDigits: 2 })} ${currency}`;
 }
 
 export function InvoiceCompareDrawer({
@@ -51,8 +53,8 @@ export function InvoiceCompareDrawer({
         <DialogHeader><DialogTitle>Invoice comparison</DialogTitle><DialogDescription>Review the flagged submission alongside its closest matching record.</DialogDescription></DialogHeader>
         {invoice && (
           <div className="grid gap-4 md:grid-cols-2">
-            <section className="space-y-3 border-t pt-3" data-testid="flagged-invoice-details"><h3 className="font-semibold">Flagged invoice</h3><dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-sm"><dt className="text-muted-foreground">Title</dt><dd>{invoice.title}</dd><dt className="text-muted-foreground">Invoice ID</dt><dd className="break-all font-mono text-xs">{invoice.id}</dd><dt className="text-muted-foreground">Invoice number</dt><dd>{invoice.invoice_number ?? "—"}</dd><dt className="text-muted-foreground">Debtor</dt><dd>{invoice.debtor_name ?? "—"}</dd><dt className="text-muted-foreground">Amount</dt><dd>{formatAmount(invoice.amount, invoice.currency)}</dd><dt className="text-muted-foreground">Issuer</dt><dd className="break-all font-mono text-xs">{invoice.issuer_address}</dd><dt className="text-muted-foreground">Submitted</dt><dd>{new Date(invoice.submitted_at).toLocaleString()}</dd></dl></section>
-            <section className="space-y-3 border-t pt-3" data-testid="matching-invoice-details"><h3 className="font-semibold">Matching invoice</h3>{comparison ? <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-sm"><dt className="text-muted-foreground">Title</dt><dd>{comparison.title}</dd><dt className="text-muted-foreground">Invoice ID</dt><dd className="break-all font-mono text-xs">{comparison.invoice_id}</dd><dt className="text-muted-foreground">Invoice number</dt><dd>{comparison.invoice_number ?? "—"}</dd><dt className="text-muted-foreground">Debtor</dt><dd>{comparison.debtor_name ?? "—"}</dd><dt className="text-muted-foreground">Amount</dt><dd>{formatAmount(comparison.amount, comparison.currency)}</dd><dt className="text-muted-foreground">Issuer</dt><dd className="break-all font-mono text-xs">{comparison.issuer_address}</dd><dt className="text-muted-foreground">Submitted</dt><dd>{new Date(comparison.submitted_at).toLocaleString()}</dd><dt className="text-muted-foreground">Document hash</dt><dd className="break-all font-mono text-xs">{comparison.document_hash ?? "—"}</dd></dl> : <p className="text-sm text-muted-foreground">Matching invoice details were not returned by the review service.</p>}</section>
+            <section className="space-y-3 border-t pt-3" data-testid="flagged-invoice-details"><h3 className="font-semibold">Flagged invoice</h3><dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-sm"><dt className="text-muted-foreground">Title</dt><dd>{invoice.title}</dd><dt className="text-muted-foreground">Invoice ID</dt><dd className="break-all font-mono text-xs">{invoice.id}</dd><dt className="text-muted-foreground">Invoice number</dt><dd>{invoice.invoice_number ?? "—"}</dd><dt className="text-muted-foreground">Debtor</dt><dd>{invoice.debtor_name ?? "—"}</dd><dt className="text-muted-foreground">Amount</dt><dd>{formatAmount(invoice.amount, invoice.currency)}</dd><dt className="text-muted-foreground">Issuer</dt><dd className="break-all font-mono text-xs">{invoice.issuer_address}</dd><dt className="text-muted-foreground">Submitted</dt><dd>{formatDateTime(invoice.submitted_at)}</dd></dl></section>
+            <section className="space-y-3 border-t pt-3" data-testid="matching-invoice-details"><h3 className="font-semibold">Matching invoice</h3>{comparison ? <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-sm"><dt className="text-muted-foreground">Title</dt><dd>{comparison.title}</dd><dt className="text-muted-foreground">Invoice ID</dt><dd className="break-all font-mono text-xs">{comparison.invoice_id}</dd><dt className="text-muted-foreground">Invoice number</dt><dd>{comparison.invoice_number ?? "—"}</dd><dt className="text-muted-foreground">Debtor</dt><dd>{comparison.debtor_name ?? "—"}</dd><dt className="text-muted-foreground">Amount</dt><dd>{formatAmount(comparison.amount, comparison.currency)}</dd><dt className="text-muted-foreground">Issuer</dt><dd className="break-all font-mono text-xs">{comparison.issuer_address}</dd><dt className="text-muted-foreground">Submitted</dt><dd>{formatDateTime(comparison.submitted_at)}</dd><dt className="text-muted-foreground">Document hash</dt><dd className="break-all font-mono text-xs">{comparison.document_hash ?? "—"}</dd></dl> : <p className="text-sm text-muted-foreground">Matching invoice details were not returned by the review service.</p>}</section>
           </div>
         )}
         <DialogFooter><Button type="button" variant="outline" onClick={onClose}>Close comparison</Button></DialogFooter>

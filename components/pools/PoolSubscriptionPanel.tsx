@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { format } from "date-fns";
+import { formatNumber } from "@/lib/format";
+import { formatDate } from "@/src/i18n/formatting";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -18,13 +19,15 @@ import {
 } from "@/lib/poolSubscriptions";
 import { cn } from "@/lib/utils";
 
-function formatXlm(value: number): string {
-  return `${value.toLocaleString(undefined, { maximumFractionDigits: 2 })} XLM`;
+function formatPoolAmount(value: number): string {
+  return `${formatNumber(value, { maximumFractionDigits: 2 })} XLM`;
 }
 
 function formatDateOrDash(value: string): string {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : format(date, "MMM d, yyyy");
+  return (
+    formatDate(value, { year: "numeric", month: "short", day: "numeric" }) ||
+    "—"
+  );
 }
 
 function ActiveSubscriptionCard({
@@ -46,7 +49,7 @@ function ActiveSubscriptionCard({
           <div>
             <dt className="text-muted-foreground">Investing</dt>
             <dd className="font-medium" data-testid="pool-subscription-config">
-              {formatXlm(subscription.amount)} · {POOL_SUBSCRIPTION_INTERVAL_LABELS[subscription.interval]}
+              {formatPoolAmount(subscription.amount)} · {POOL_SUBSCRIPTION_INTERVAL_LABELS[subscription.interval]}
             </dd>
           </div>
           <div>
@@ -58,7 +61,7 @@ function ActiveSubscriptionCard({
           <div>
             <dt className="text-muted-foreground">Total invested to date</dt>
             <dd className="font-medium tabular-nums" data-testid="pool-subscription-total">
-              {formatXlm(subscription.total_invested)}
+              {formatPoolAmount(subscription.total_invested)}
             </dd>
           </div>
         </dl>
@@ -185,13 +188,17 @@ export function PoolSubscriptionPanel({ poolId }: { poolId: string }) {
           <p>
             Next execution:{" "}
             <span className="font-medium" data-testid="pool-subscription-preview-next">
-              {format(nextExecutionDate(cadence, new Date()), "MMM d, yyyy")}
+              {formatDate(nextExecutionDate(cadence, new Date()), {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+              })}
             </span>
           </p>
           <p>
             Projected annual investment:{" "}
             <span className="font-medium tabular-nums" data-testid="pool-subscription-preview-annual">
-              {formatXlm(annual)}
+              {formatPoolAmount(annual)}
             </span>
           </p>
         </div>

@@ -5,10 +5,14 @@
  * Shows days to settlement in a prominent card format
  */
 
+import { useTranslation } from "react-i18next";
 import { useCountdown } from "@/hooks/useCountdown";
+import { useLocale } from "@/hooks/useLocale";
+import { useTimeZone } from "@/hooks/useTimeZone";
 import { isExpired } from "@/components/marketplace";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { formatDateWithTimeZone, formatNumber } from "@/lib/format";
 
 interface InvoiceMaturityCountdownProps {
   maturityDate: string | null | undefined;
@@ -19,6 +23,9 @@ export function InvoiceMaturityCountdown({
   maturityDate,
   maturityAmount,
 }: InvoiceMaturityCountdownProps) {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  const { timeZone } = useTimeZone();
   const hasMaturityDate = Boolean(maturityDate);
   const matured = hasMaturityDate && isExpired(maturityDate as string);
   const countdown = useCountdown(
@@ -37,12 +44,12 @@ export function InvoiceMaturityCountdown({
       <Card className="border-amber-200 bg-amber-50">
         <CardHeader className="pb-3">
           <CardTitle className="text-base text-amber-900">
-            Settlement Complete
+            {t("invoice.settlementComplete")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-amber-800">
-            This invoice has reached maturity. Settlement payouts are being processed.
+            {t("invoice.settlementCompleteBody")}
           </p>
         </CardContent>
       </Card>
@@ -53,10 +60,10 @@ export function InvoiceMaturityCountdown({
     <Card>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-base">Days to Settlement</CardTitle>
+          <CardTitle className="text-base">{t("invoice.daysToSettlement")}</CardTitle>
           {isUrgent && (
             <Badge variant="destructive" className="text-xs">
-              {isCritical ? "Critical" : "Urgent"}
+              {isCritical ? t("invoice.critical") : t("invoice.urgent")}
             </Badge>
           )}
         </div>
@@ -66,32 +73,30 @@ export function InvoiceMaturityCountdown({
           <p className="text-3xl font-bold text-primary">{daysRemaining}</p>
           <p className="text-xs text-muted-foreground">
             {daysRemaining === 0
-              ? "Settlement today"
+              ? t("invoice.settlementToday")
               : daysRemaining === 1
-              ? "Settlement tomorrow"
-              : `Settlement in ${daysRemaining} days`}
+              ? t("invoice.settlementTomorrow")
+              : t("invoice.settlementIn", { count: daysRemaining })}
           </p>
         </div>
 
         <div className="rounded-md bg-slate-50 p-3">
           <p className="text-xs text-slate-600">
-            Settlement Date:{" "}
+            {t("invoice.settlementDate")}{" "}
             <span className="font-mono font-semibold">
-              {new Date(maturityDate as string).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-              })}
+              {formatDateWithTimeZone(maturityDate as string, timeZone, locale)}
             </span>
           </p>
           {maturityAmount !== undefined && (
             <p className="text-xs text-slate-600 mt-1">
-              Settlement Amount:{" "}
+              {t("invoice.settlementAmount")}{" "}
               <span className="font-mono font-semibold">
-                ${maturityAmount.toLocaleString("en-US", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                })}
+                $
+                {formatNumber(
+                  maturityAmount,
+                  { minimumFractionDigits: 2, maximumFractionDigits: 2 },
+                  locale
+                )}
               </span>
             </p>
           )}
@@ -99,7 +104,7 @@ export function InvoiceMaturityCountdown({
 
         <div className="text-xs text-muted-foreground pt-2 border-t">
           <p>
-            Time remaining: {countdown.days}d {countdown.hours}h {countdown.minutes}m
+            {t("invoice.timeRemaining")} {countdown.days}d {countdown.hours}h {countdown.minutes}m
           </p>
         </div>
       </CardContent>

@@ -17,9 +17,10 @@ import { BuyFractionModal } from "@/components/marketplace/BuyFractionModal";
 import type { ResaleListing } from "@/lib/api";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatNumber } from "@/lib/format";
 
 function formatAmount(n: number) {
-  return n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 4 });
+  return formatNumber(n, { minimumFractionDigits: 0, maximumFractionDigits: 4 });
 }
 
 interface SecondaryMarketTabsPanelProps {

@@ -1,3 +1,5 @@
+import { formatDate as formatDateBase } from "@/lib/format";
+
 /**
  * Issuer domain model and reputation scoring.
  *
@@ -204,16 +206,20 @@ export function settlementOutcomeLabel(
   }
 }
 
-/** ISO timestamp -> "12 Mar 2026", stable across locales via explicit options. */
+/**
+ * ISO timestamp -> "12 Mar 2026", stable across locales via explicit options.
+ * Delegates to the shared formatter (#840); issuer dates keep the en-GB form.
+ */
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return "—";
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
+  return (
+    formatDateBase(
+      iso,
+      { day: "2-digit", month: "short", year: "numeric" },
+      "en-GB",
+      "UTC"
+    ) || "—"
+  );
 }
 
 /** "member since" copy: March 2024. */

@@ -9,6 +9,10 @@
 
 import { useEffect, useState } from "react";
 import { Clock, AlertTriangle } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useLocale } from "@/hooks/useLocale";
+import { useTimeZone } from "@/hooks/useTimeZone";
+import { formatDateWithTimeZone } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 interface InvoiceExpiryCountdownProps {
@@ -50,6 +54,9 @@ export function InvoiceExpiryCountdown({
   isFunded = true,
   now: initialNow,
 }: InvoiceExpiryCountdownProps) {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  const { timeZone } = useTimeZone();
   const [timeRemaining, setTimeRemaining] = useState<TimeRemaining>(() =>
     calculateTimeRemaining(dueDate, initialNow)
   );
@@ -70,7 +77,7 @@ export function InvoiceExpiryCountdown({
         data-testid="closed-unfunded-badge"
       >
         <AlertTriangle className="h-3.5 w-3.5" />
-        Funding deadline passed
+        {t("invoice.fundingDeadlinePassed")}
       </div>
     );
   }
@@ -88,7 +95,7 @@ export function InvoiceExpiryCountdown({
         data-testid="expiry-countdown-expired"
       >
         <Clock className="h-3.5 w-3.5" />
-        Closing now
+        {t("invoice.closingNow")}
       </div>
     );
   }
@@ -105,7 +112,7 @@ export function InvoiceExpiryCountdown({
   return (
     <span
       data-testid="invoice-expiry-countdown"
-      title={new Date(dueDate).toLocaleString()}
+      title={formatDateWithTimeZone(dueDate, timeZone, locale)}
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium",
         isUrgent
@@ -114,7 +121,7 @@ export function InvoiceExpiryCountdown({
       )}
     >
       <Clock className="h-3.5 w-3.5" />
-      {timeStr} left
+      {t("invoice.timeLeft", { time: timeStr })}
     </span>
   );
 }

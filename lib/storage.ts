@@ -35,6 +35,7 @@ export const STORAGE_KEYS = {
   alertPreferences: "ss:1:alert-preferences",
   auth: "ss:1:auth",
   stellarNetwork: "ss:1:stellar-network",
+  localePreferences: "ss:1:locale-preferences",
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

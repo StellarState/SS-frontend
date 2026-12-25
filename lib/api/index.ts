@@ -131,6 +131,14 @@ export interface Invoice {
     status: "posted" | "triggered" | "released";
     guarantee_amount: number;
   } | null;
+  /** Detail fields returned by the single-invoice endpoint. */
+  description?: string;
+  investors?: { address: string; amount: number; timestamp: string }[];
+  document_url?: string | null;
+  documents?: Array<string | { cid: string; type?: string; file_name?: string; size?: number }>;
+  guarantee_percentage?: number | null;
+  cover_percentage?: number | null;
+  collateral_amount?: number | null;
 }
 
 /** Sector average yield and how many invoices it was computed from (#530). */

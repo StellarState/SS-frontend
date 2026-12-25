@@ -6,6 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Slider } from "@/components/ui/slider";
+import { Textarea } from "@/components/ui/textarea";
 import { stellarAddressError } from "@/lib/stellarAddress";
 import type {
   FeatureFlag,
@@ -265,30 +269,28 @@ export function FlagEditor({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="flag-environment">Environment</Label>
-              <select
+              <NativeSelect
                 id="flag-environment"
                 value={environment}
                 onChange={(e) => setEnvironment(e.target.value as FlagEnvironment)}
-                className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               >
                 <option value="development">development</option>
                 <option value="staging">staging</option>
                 <option value="production">production</option>
-              </select>
+              </NativeSelect>
             </div>
 
             <div className="flex items-center justify-between rounded-md border px-3 py-2">
               <Label htmlFor="flag-enabled" className="cursor-pointer">
                 Flag enabled
               </Label>
-              <input
+              <Checkbox
                 id="flag-enabled"
-                type="checkbox"
                 role="switch"
                 aria-checked={enabled}
                 checked={enabled}
                 onChange={(e) => setEnabled(e.target.checked)}
-                className="h-4 w-4 accent-primary"
+                className="accent-primary"
               />
             </div>
           </div>
@@ -298,15 +300,14 @@ export function FlagEditor({
               <Label htmlFor="flag-percentage">Rollout percentage</Label>
               <span className="text-sm font-medium tabular-nums">{percentage}%</span>
             </div>
-            <input
+            <Slider
               id="flag-percentage"
-              type="range"
               min={0}
               max={100}
               step={1}
               value={percentage}
               onChange={(e) => setPercentage(Number(e.target.value))}
-              className="w-full accent-primary"
+              className="accent-primary"
             />
             <p
               className="text-xs text-muted-foreground"
@@ -318,14 +319,13 @@ export function FlagEditor({
 
           <div className="space-y-1.5">
             <Label htmlFor="flag-allowlist">Wallet allowlist</Label>
-            <textarea
+            <Textarea
               id="flag-allowlist"
               rows={2}
               value={allowlistText}
               onChange={(e) => setAllowlistText(e.target.value)}
               placeholder="Comma or newline separated Stellar G... addresses"
               aria-invalid={allowlistParsed.errors.length > 0}
-              className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             />
             {allowlistParsed.errors.length > 0 && (
               <p role="alert" className="text-xs text-destructive">

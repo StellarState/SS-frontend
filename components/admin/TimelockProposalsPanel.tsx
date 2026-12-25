@@ -16,13 +16,7 @@ import { AccessDenied } from "@/components/common";
 import { ApiForbiddenError, type TimelockProposal } from "@/lib/api";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { ModalDialog } from "@/components/ui/modal-dialog";
-
-function formatDateTime(value: string): string {
-  if (!value) return "—";
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return value;
-  return parsed.toLocaleString();
-}
+import { formatDateTime } from "@/src/i18n/formatting";
 
 function summarizePayload(payload: Record<string, unknown>): string {
   const entries = Object.entries(payload ?? {});
@@ -116,10 +110,10 @@ function PendingProposalRow({
 
       <div className="grid gap-2 text-xs text-muted-foreground sm:grid-cols-2">
         <span data-testid={`timelock-proposed-at-${proposal.id}`}>
-          Proposed {formatDateTime(proposal.proposedAt)}
+          Proposed {formatDateTime(proposal.proposedAt) || proposal.proposedAt || "—"}
         </span>
         <span data-testid={`timelock-not-before-${proposal.id}`}>
-          Executable from {formatDateTime(proposal.executionNotBefore)}
+          Executable from {formatDateTime(proposal.executionNotBefore) || proposal.executionNotBefore || "—"}
         </span>
       </div>
 
@@ -259,7 +253,7 @@ export function TimelockProposalsPanel() {
                 >
                   <span className="font-medium">{proposal.changeType}</span>
                   <span className="text-xs text-muted-foreground">
-                    Executed {formatDateTime(proposal.executedAt ?? "")}
+                    Executed {formatDateTime(proposal.executedAt ?? "") || proposal.executedAt || "—"}
                   </span>
                 </div>
               ))}

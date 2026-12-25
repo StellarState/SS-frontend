@@ -63,7 +63,7 @@ describe("investor and payout hooks", () => {
     });
     const { result, rerender } = renderHook(
       ({ id }: { id: string | null }) => useInstallments(id, new Date("2026-12-20")),
-      { ...fixture(), initialProps: { id: null } },
+      { ...fixture(), initialProps: { id: null as string | null } },
     );
     expect(api.fetchInstallments).not.toHaveBeenCalled();
     rerender({ id: "invoice" });
@@ -83,7 +83,7 @@ describe("investor and payout hooks", () => {
     api.fetchExitPreview.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce({ refund: 20 });
     const { result, rerender } = renderHook(
       ({ wallet }: { wallet: string | null }) => useExitPreview("invoice", wallet),
-      { ...fixture(), initialProps: { wallet: null } },
+      { ...fixture(), initialProps: { wallet: null as string | null } },
     );
     expect(api.fetchExitPreview).not.toHaveBeenCalled();
     rerender({ wallet: "fixture-wallet" });

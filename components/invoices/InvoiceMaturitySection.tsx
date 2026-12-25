@@ -13,6 +13,7 @@ import {
   type MaturityPhase,
 } from "@/lib/maturity";
 import { Money } from "@/components/currency";
+import { formatDate } from "@/src/i18n/formatting";
 import { cn } from "@/lib/utils";
 
 const PHASE_STYLES: Record<MaturityPhase, string> = {
@@ -29,11 +30,6 @@ const EVENT_LABELS: Record<InvoiceEvent["type"], string> = {
   Funded: "Funded",
   Settled: "Settled",
 };
-
-function formatDate(value: string): string {
-  const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString();
-}
 
 interface InvoiceMaturitySectionProps {
   invoiceId: string;
@@ -80,7 +76,7 @@ export function InvoiceMaturitySection({
           <div>
             <dt className="text-muted-foreground">Due date</dt>
             <dd className="font-medium" data-testid="maturity-due-date">
-              {formatDate(maturityDate as string)}
+              {formatDate(maturityDate as string) || maturityDate}
             </dd>
           </div>
           {state.daysOverdue > 0 && (
@@ -143,7 +139,7 @@ export function InvoiceMaturitySection({
                   <span>{EVENT_LABELS[event.type]}</span>
                   <span className="text-muted-foreground">
                     {event.amount ? <Money xlm={event.amount} /> : null}{" "}
-                    {formatDate(event.timestamp)}
+                    {formatDate(event.timestamp) || event.timestamp}
                   </span>
                 </li>
               ))}

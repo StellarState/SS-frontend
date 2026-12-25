@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 import { Wallet, Bookmark, Activity, Receipt, ShieldAlert, FlaskConical } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -20,6 +21,7 @@ import { useSandboxMode } from "@/hooks/useSandboxMode";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
+  const { t } = useTranslation();
   const {
     address,
     network,
@@ -35,7 +37,7 @@ export function Navbar() {
 
   return (
     <header
-      aria-label="Site header"
+      aria-label={t("nav.siteHeader")}
       className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
     >
       <div className="container mx-auto flex h-14 items-center justify-between px-4">
@@ -45,7 +47,7 @@ export function Navbar() {
 
         <nav
           id={PRIMARY_NAV_ID}
-          aria-label="Main navigation"
+          aria-label={t("nav.mainNavigation")}
           className="hidden md:flex items-center gap-4"
         >
           <Link
@@ -53,7 +55,7 @@ export function Navbar() {
             data-tour="marketplace"
             className="text-sm text-muted-foreground hover:text-foreground"
           >
-            Marketplace
+            {t("nav.marketplace")}
           </Link>
           {isConnected && (
             <>
@@ -62,41 +64,41 @@ export function Navbar() {
                 data-tour="portfolio"
                 className="text-sm text-muted-foreground hover:text-foreground"
               >
-                Portfolio
+                {t("nav.portfolio")}
               </Link>
               <Link
                 href="/marketplace/resale"
                 data-tour="secondary-market"
                 className="text-sm text-muted-foreground hover:text-foreground"
               >
-                Secondary market
+                {t("nav.secondaryMarket")}
               </Link>
               <Link
                 href="/portfolio/cash-flow"
                 className="text-sm text-muted-foreground hover:text-foreground"
               >
-                Cash flow
+                {t("nav.cashFlow")}
               </Link>
               <Link
                 href="/activity"
                 className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
               >
                 <Activity className="h-4 w-4" />
-                Activity
+                {t("nav.activity")}
               </Link>
               <Link
                 href="/transactions"
                 className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
               >
                 <Receipt className="h-4 w-4" />
-                Transactions
+                {t("nav.transactions")}
               </Link>
               <Link
                 href="/watchlist"
                 className="relative flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
               >
                 <Bookmark className="h-4 w-4" />
-                Watchlist
+                {t("nav.watchlist")}
                 {(count > 0 || isLoading) && (
                   <Badge
                     variant="default"
@@ -119,7 +121,7 @@ export function Navbar() {
               data-testid="nav-escape-link"
             >
               <ShieldAlert className="h-4 w-4" />
-              Emergency withdrawal
+              {t("nav.emergencyWithdrawal")}
             </Link>
           )}
           {/* #443 — app-wide Stellar network badge */}
@@ -140,10 +142,10 @@ export function Navbar() {
               isSandbox && "bg-yellow-400 text-yellow-900 hover:bg-yellow-500 border-yellow-400",
             )}
             data-testid="sandbox-toggle"
-            title={isSandbox ? "Exit Practice Mode" : "Enter Practice Mode"}
+            title={isSandbox ? t("nav.exitPracticeMode") : t("nav.enterPracticeMode")}
           >
             <FlaskConical className="size-3.5" />
-            {isSandbox ? "Practice" : "Practice Mode"}
+            {isSandbox ? t("nav.practice") : t("nav.practiceMode")}
           </Button>
         </nav>
         {isConnected ? (
@@ -163,10 +165,12 @@ export function Navbar() {
             disabled={isConnecting}
             className="cursor-default px-2 sm:px-4"
             data-testid="connect-wallet-button"
-            aria-label="Connect Wallet"
+            aria-label={t("nav.connectWallet")}
           >
             <Wallet className="h-4 w-4 sm:mr-2" />
-            <span className="hidden sm:inline">{isConnecting ? "Connecting..." : "Connect Wallet"}</span>
+            <span className="hidden sm:inline">
+              {isConnecting ? t("nav.connecting") : t("nav.connectWallet")}
+            </span>
           </Button>
         )}
       </div>

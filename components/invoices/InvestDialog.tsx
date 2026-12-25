@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -20,6 +21,8 @@ import { PriceImpactWarning } from "@/components/invoices/PriceImpactWarning";
 import { useInvestMutation } from "@/hooks/useInvestments";
 import { EligibilityNotice, useIsIneligible } from "@/components/invoices/EligibilityNotice";
 import { Loader2 } from "lucide-react";
+import { useLocale } from "@/hooks/useLocale";
+import { formatXLM } from "@/lib/format";
 import { logError } from "@/lib/logger";
 
 interface InvestDialogProps {
@@ -35,6 +38,8 @@ export function InvestDialog({
   remainingAmount,
   fundingCap,
 }: InvestDialogProps) {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState<number | null>(null);
   const investMutation = useInvestMutation();
@@ -56,12 +61,12 @@ export function InvestDialog({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button data-testid="invest-button">Invest</Button>
+        <Button data-testid="invest-button">{t("investment.invest")}</Button>
       </PopoverTrigger>
       <PopoverContent className="w-full max-w-sm p-0" align="start">
         <Card className="border-0">
           <CardHeader>
-            <CardTitle>Invest in Invoice</CardTitle>
+            <CardTitle>{t("investment.title")}</CardTitle>
             <CardDescription className="truncate">
               {invoiceTitle}
             </CardDescription>
@@ -71,10 +76,10 @@ export function InvestDialog({
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">
-                  Available to invest:
+                  {t("investment.available")}
                 </span>
                 <span className="font-semibold">
-                  {remainingAmount.toLocaleString()} XLM
+                  {formatXLM(remainingAmount, locale)}
                 </span>
               </div>
             </div>
@@ -98,7 +103,7 @@ export function InvestDialog({
                 onClick={() => setOpen(false)}
                 disabled={investMutation.isPending}
               >
-                Cancel
+                {t("investment.cancel")}
               </Button>
               <Button
                 onClick={handleInvest}
@@ -109,8 +114,8 @@ export function InvestDialog({
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                 )}
                 {investMutation.isPending
-                  ? "Investing..."
-                  : "Confirm Investment"}
+                  ? t("investment.investing")
+                  : t("investment.confirm")}
               </Button>
             </div>
           </CardContent>

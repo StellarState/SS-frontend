@@ -3,16 +3,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useInvoiceTemplates } from "@/hooks/useInvoiceTemplates";
-import { useTranslation } from "react-i18next";
 import { useConfirm } from "@/hooks/useConfirm";
-import {
-  buildTemplate,
-  hasExistingValues,
-  templateValues,
-} from "@/lib/invoiceTemplates";
+import { useInvoiceTemplates } from "@/hooks/useInvoiceTemplates";
+import { buildTemplate, hasExistingValues, templateValues } from "@/lib/invoiceTemplates";
+import { useTranslation } from "react-i18next";
 
 /** Saved templates for reusing recurring debtor and terms details. */
 export function TemplatesPanel({
@@ -51,16 +46,18 @@ export function TemplatesPanel({
   return (
     <section className="space-y-3 rounded-lg border p-4" data-testid="templates-panel">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold">Saved templates</h3>
-        <span className="text-xs text-muted-foreground">{templates.length} saved</span>
+        <h3 className="text-sm font-semibold">{t("templates.title")}</h3>
+        <span className="text-xs text-muted-foreground">
+          {t("templates.saved", { count: templates.length })}
+        </span>
       </div>
 
       <div className="flex gap-2">
         <Input
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder="Template name"
-          aria-label="Template name"
+          placeholder={t("templates.namePlaceholder")}
+          aria-label={t("templates.nameAria")}
           data-testid="template-name"
         />
         <Button
@@ -73,7 +70,7 @@ export function TemplatesPanel({
           }}
           data-testid="template-save"
         >
-          Save
+          {t("templates.save")}
         </Button>
       </div>
 
@@ -81,7 +78,7 @@ export function TemplatesPanel({
         <Skeleton className="h-12 w-full" data-testid="templates-loading" />
       ) : templates.length === 0 ? (
         <p className="text-sm text-muted-foreground" data-testid="templates-empty">
-          No templates saved yet.
+          {t("templates.empty")}
         </p>
       ) : (
         <ul className="divide-y rounded-md border" data-testid="template-rows">
@@ -90,7 +87,7 @@ export function TemplatesPanel({
               <span className="font-medium">{template.name}</span>
               <div className="flex gap-2">
                 <Button type="button" size="sm" variant="ghost" onClick={() => apply(template.id)} data-testid={`template-apply-${template.id}`}>
-                  Apply
+                  {t("templates.apply")}
                 </Button>
                 <Button
                   type="button"
@@ -100,7 +97,7 @@ export function TemplatesPanel({
                   onClick={() => deleteTemplate(template.id)}
                   data-testid={`template-delete-${template.id}`}
                 >
-                  Delete
+                  {t("templates.delete")}
                 </Button>
               </div>
             </li>

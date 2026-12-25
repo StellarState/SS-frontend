@@ -24,6 +24,18 @@ vi.mock("@/hooks/useInvoiceStatusPolling", () => ({
 vi.mock("@/hooks/useProtocolStatus", () => ({
   useProtocolStatus: vi.fn().mockReturnValue({ data: undefined }),
 }));
+vi.mock("@/context/AuthContext", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/context/AuthContext")>();
+  return {
+    ...actual,
+    useAuth: vi.fn().mockReturnValue({
+      address: null,
+      jwt: null,
+      isAuthenticated: false,
+    }),
+  };
+});
 vi.mock("@/context/WalletContext", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/context/WalletContext")>();
   return { ...actual, useWallet: vi.fn().mockReturnValue({ address: null }) };

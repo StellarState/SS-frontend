@@ -10,14 +10,7 @@ import {
   useClaimDividendCycleMutation,
   useInvestorDividends,
 } from "@/hooks/useDividends";
-
-
-function formatDate(value: string): string {
-  if (!value) return "—";
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return value;
-  return d.toLocaleDateString();
-}
+import { formatDateOr, formatNumber } from "@/src/i18n/formatting";
 
 /**
  * Dividend claim page for invoice holders (issue #350).
@@ -123,7 +116,7 @@ export function DividendClaimPage() {
                       className="text-xs text-muted-foreground"
                       data-testid={`dividend-cycle-date-${item.cycle}`}
                     >
-                      {formatDate(item.distribution_date)}
+                      {formatDateOr(item.distribution_date)}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
@@ -173,7 +166,7 @@ export function DividendClaimPage() {
                   <div>
                     <p className="font-medium">{entry.cycle}</p>
                     <p className="text-xs text-muted-foreground">
-                      {formatDate(entry.claimed_at)} · {entry.amount.toLocaleString()} XLM
+                      {formatDateOr(entry.claimed_at)} · {formatNumber(entry.amount)} XLM
                     </p>
                   </div>
                   <TxHash

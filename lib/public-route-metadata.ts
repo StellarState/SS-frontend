@@ -106,5 +106,6 @@ export function publicMetadata(path: string, title: string, description: string)
 }
 
 export function staticMetadata(route: PublicRoute): Metadata {
-  return publicMetadata(route, ...publicRoutes[route]);
+  const [title, description] = publicRoutes[route];
+  return publicMetadata(route, title, description);
 }

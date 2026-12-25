@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { formatXLM as formatCommittedXlm } from "@/src/i18n/formatting";
 import { Card, CardContent } from "@/components/ui/card";
 import { InvoiceStatusBadge } from "@/components/invoices/InvoiceStatusBadge";
 import { HoldingActionsMenu } from "@/components/dashboard/HoldingActionsMenu";
@@ -15,13 +16,6 @@ import { InvestorLateInterest } from "@/components/invoices/InvestorLateInterest
 import { calculatePotentialRecovery, useRecourse } from "@/hooks/useRecourse";
 import { AccrualMeter } from "@/components/investor/AccrualMeter";
 import { LockupIndicator } from "@/components/dashboard/LockupIndicator";
-
-function formatCommittedXlm(amount: number): string {
-  return amount.toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-}
 
 /** Rounds to two decimal places; whole numbers render without trailing zeros (e.g. 100%). */
 export function formatSharePercent(share: number | null | undefined): string {
@@ -70,7 +64,7 @@ export function PositionCard({ position }: PositionCardProps) {
             <span data-testid="position-committed">
               <Money
                 xlm={position.committed_amount}
-                xlmText={`${formatCommittedXlm(position.committed_amount)} XLM`}
+                xlmText={formatCommittedXlm(position.committed_amount)}
               />{" "}
               committed
             </span>

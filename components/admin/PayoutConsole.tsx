@@ -8,6 +8,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePayoutAttempts, usePayoutRetryPreview, useRetryPayoutAttempt, useUnmatchedPayments } from "@/hooks/useAdminTools";
 import type { PayoutAttempt, PayoutAttemptStatus } from "@/lib/api/adminTools";
 import { canRetryPayout } from "@/lib/adminPayoutRules";
+import { formatNumber } from "@/lib/format";
+import { formatDateTime } from "@/src/i18n/formatting";
 
 const STATUS_OPTIONS: Array<{ value: PayoutAttemptStatus; label: string }> = [
   { value: "failed", label: "Failed" },
@@ -16,7 +18,7 @@ const STATUS_OPTIONS: Array<{ value: PayoutAttemptStatus; label: string }> = [
 ];
 
 function formatAmount(amount: number, currency: string): string {
-  return `${amount.toLocaleString(undefined, { maximumFractionDigits: 7 })} ${currency}`;
+  return `${formatNumber(amount, { maximumFractionDigits: 7 })} ${currency}`;
 }
 
 function formatOldestAge(timestamp: string | null): string {
@@ -85,7 +87,7 @@ export function UnmatchedPaymentsList() {
       <div className="divide-y border-y">
         {payments.map((payment) => (
           <article key={payment.id} className="grid gap-3 py-4 lg:grid-cols-[1fr_auto] lg:items-center" data-testid={`unmatched-payment-${payment.id}`}>
-            <div className="space-y-1"><p className="font-medium">{formatAmount(payment.amount, payment.currency)} · {payment.source}</p><p className="text-xs text-muted-foreground">Received {new Date(payment.received_at).toLocaleString()} {payment.reference && `· Reference ${payment.reference}`}</p><p className="break-all font-mono text-xs">{payment.tx_hash}</p></div>
+            <div className="space-y-1"><p className="font-medium">{formatAmount(payment.amount, payment.currency)} · {payment.source}</p><p className="text-xs text-muted-foreground">Received {formatDateTime(payment.received_at)} {payment.reference && `· Reference ${payment.reference}`}</p><p className="break-all font-mono text-xs">{payment.tx_hash}</p></div>
             <div className="flex flex-col gap-2 sm:flex-row"><Input aria-label={`Invoice id for payment ${payment.id}`} placeholder="Invoice ID" value={invoiceIds[payment.id] ?? ""} onChange={(event) => setInvoiceIds((current) => ({ ...current, [payment.id]: event.target.value }))} data-testid={`match-invoice-input-${payment.id}`} /><Button type="button" size="sm" disabled={!invoiceIds[payment.id]?.trim() || query.match.isPending} onClick={() => query.match.mutate({ paymentId: payment.id, invoiceId: invoiceIds[payment.id].trim() })} data-testid={`match-payment-${payment.id}`}>Match</Button></div>
           </article>
         ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { formatNumber } from "@/lib/format";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -55,11 +56,11 @@ interface ProtocolFeeCalculatorProps {
 const selectClassName =
   "flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
-function formatXlm(value: number): string {
-  return new Intl.NumberFormat("en-US", {
+function formatFeeAmount(value: number): string {
+  return formatNumber(value, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 7,
-  }).format(value);
+  });
 }
 
 function formatRate(value: number): string {
@@ -261,7 +262,7 @@ export function ProtocolFeeCalculator({
                       className="font-mono text-lg font-semibold"
                       data-testid={`${scenario.id}-base-fee`}
                     >
-                      {formatXlm(result.baseFee)} XLM
+                      {formatFeeAmount(result.baseFee)} XLM
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {formatRate(result.baseRate)} base rate
@@ -273,7 +274,7 @@ export function ProtocolFeeCalculator({
                       className="font-mono text-lg font-semibold text-green-700 dark:text-green-400"
                       data-testid={`${scenario.id}-discount`}
                     >
-                      −{formatXlm(result.discount)} XLM
+                      −{formatFeeAmount(result.discount)} XLM
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {result.discountEligibility.eligible
@@ -287,7 +288,7 @@ export function ProtocolFeeCalculator({
                       className="font-mono text-lg font-semibold"
                       data-testid={`${scenario.id}-network-fee`}
                     >
-                      {formatXlm(result.networkFee)} XLM
+                      {formatFeeAmount(result.networkFee)} XLM
                     </p>
                     <p className="text-xs text-muted-foreground">
                       Stellar base fee
@@ -299,7 +300,7 @@ export function ProtocolFeeCalculator({
                       className="font-mono text-lg font-bold"
                       data-testid={`${scenario.id}-final-fee`}
                     >
-                      {formatXlm(result.finalFee)} XLM
+                      {formatFeeAmount(result.finalFee)} XLM
                     </p>
                     <p className="text-xs text-muted-foreground">
                       Platform + network
@@ -375,22 +376,22 @@ export function ProtocolFeeCalculator({
                     )}
                   </TableCell>
                   <TableCell className="text-right font-mono">
-                    {formatXlm(scenario.amount)}
+                    {formatFeeAmount(scenario.amount)}
                   </TableCell>
                   <TableCell>{ROLE_LABELS[scenario.role]}</TableCell>
                   <TableCell>{TRANSACTION_LABELS[scenario.transactionType]}</TableCell>
                   <TableCell>{scenario.tier}</TableCell>
                   <TableCell className="text-right font-mono">
-                    {formatXlm(result.baseFee)}
+                    {formatFeeAmount(result.baseFee)}
                   </TableCell>
                   <TableCell className="text-right font-mono text-green-700 dark:text-green-400">
-                    −{formatXlm(result.discount)}
+                    −{formatFeeAmount(result.discount)}
                   </TableCell>
                   <TableCell className="text-right font-mono">
-                    {formatXlm(result.networkFee)}
+                    {formatFeeAmount(result.networkFee)}
                   </TableCell>
                   <TableCell className="text-right font-mono font-semibold">
-                    {formatXlm(result.finalFee)}
+                    {formatFeeAmount(result.finalFee)}
                   </TableCell>
                 </TableRow>
               ))}

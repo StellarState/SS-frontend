@@ -61,19 +61,6 @@ export function useGovernanceDelegations(keyId: string, jwt?: string | null) {
         return record;
       } catch (err) {
         throw err instanceof Error ? err : new Error("Failed to create delegation");
-      setError(null);
-      try {
-        const signedXdr = await signPayload(input.delegatorAddress);
-        const record = await submitGovernanceDelegation(
-          input,
-          signedXdr,
-          jwt ?? undefined
-        );
-        setDelegations((prev) => [record, ...prev]);
-        return record;
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to create delegation");
-        throw err;
       }
     },
     [createMutation, queryClient, queryKey]
@@ -89,21 +76,6 @@ export function useGovernanceDelegations(keyId: string, jwt?: string | null) {
         return record;
       } catch (err) {
         throw err instanceof Error ? err : new Error("Failed to revoke delegation");
-      setError(null);
-      try {
-        const signedXdr = await signPayload(delegatorAddress);
-        const record = await revokeGovernanceDelegation(
-          delegationId,
-          signedXdr,
-          jwt ?? undefined
-        );
-        setDelegations((prev) =>
-          prev.map((d) => (d.id === record.id ? record : d))
-        );
-        return record;
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to revoke delegation");
-        throw err;
       }
     },
     [revokeMutation, queryClient, queryKey]

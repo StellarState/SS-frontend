@@ -4,8 +4,6 @@ import { initReactI18next } from "react-i18next";
 import enCommon from "../locales/en/common.json";
 import esCommon from "../locales/es/common.json";
 import frCommon from "../locales/fr/common.json";
-import { getRawStorageItem } from "@/lib/storage";
-import { LOCALE_STORAGE_KEY, parseLocaleCookie, resolveLocale } from "@/lib/locale";
 
 const resources = {
   en: { common: enCommon },
@@ -13,25 +11,16 @@ const resources = {
   fr: { common: frCommon },
 };
 
-// Detect initial language (only on client-side)
-const getInitialLanguage = (): string => {
-  // Check if we're in browser
-  if (typeof window === "undefined") {
-    return "en";
-  }
-
-  // Cookie first (matches the server-rendered lang), then the legacy
-  // stored preference, then navigator.language.
-  return resolveLocale({
-    cookie: parseLocaleCookie(document.cookie),
-    stored: getRawStorageItem(LOCALE_STORAGE_KEY),
-    navigatorLanguage: navigator.language,
-  });
-};
+/**
+ * Always start in English so server and first client render match (#841).
+ * The stored language is applied after mount in `Providers`.
+ */
+const getInitialLanguage = (): string => "en";
 
 i18n.use(initReactI18next).init({
   resources,
   lng: getInitialLanguage(),
+  supportedLngs: ["en", "es", "fr"],
   defaultNS: "common",
   interpolation: {
     escapeValue: false, // React already handles escaping
@@ -41,3 +30,13 @@ i18n.use(initReactI18next).init({
 });
 
 export default i18n;
+
+// Type the translation function keys from the English catalog (#843).
+declare module "react-i18next" {
+  interface CustomTypeOptions {
+    defaultNS: "common";
+    resources: {
+      common: typeof enCommon;
+    };
+  }
+}

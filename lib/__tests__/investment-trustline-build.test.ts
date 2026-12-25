@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { Account, Keypair, Networks, TransactionBuilder } from "@stellar/stellar-sdk";
+import { Account, Keypair, Networks, Transaction, TransactionBuilder } from "@stellar/stellar-sdk";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { addInvestmentTrustline } from "../stellar/trustline";
 import { getUsdcAsset } from "../stellar/usdc";
@@ -28,7 +28,7 @@ describe("Stellar SDK trustline transaction construction", () => {
       signTransaction, horizonUrl: "https://fixture.invalid",
     })).resolves.toBe("synthetic-hash");
     const [xdr] = signTransaction.mock.calls[0];
-    const tx = TransactionBuilder.fromXDR(xdr, Networks.TESTNET);
+    const tx = TransactionBuilder.fromXDR(xdr, Networks.TESTNET) as Transaction;
     expect(tx.sequence).toBe("101");
     expect(tx.operations).toHaveLength(1);
     const op = tx.operations[0];

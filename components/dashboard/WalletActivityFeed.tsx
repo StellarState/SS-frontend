@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useRef } from "react";
 import { formatDistanceToNow } from "date-fns";
+import { formatNumber } from "@/lib/format";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -58,7 +59,7 @@ const ACTIVITY_TYPE_STYLES: Record<WalletActivityType, ActivityTypeStyle> = {
 };
 
 function formatAmount(amount: number): string {
-  return amount.toLocaleString(undefined, { maximumFractionDigits: 7 });
+  return formatNumber(amount, { maximumFractionDigits: 7 });
 }
 
 export function describeActivity(event: WalletActivityEvent): string {

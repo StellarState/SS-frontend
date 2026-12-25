@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatXLM } from "@/src/i18n/formatting";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -20,13 +21,6 @@ import {
 import { useStellarWallet } from "@/hooks/useStellarWallet";
 import type { Invoice } from "@/lib/api";
 import { cn } from "@/lib/utils";
-
-function formatXlm(amount: number): string {
-  return `${amount.toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })} XLM`;
-}
 
 /**
  * Pipeline stages surfaced on the seller dashboard (issue #313). Mapped
@@ -133,7 +127,7 @@ export function SellerDashboard() {
         />
         <StatCard label="Total Funded" value={data.total_funded.toString()} />
         <StatCard label="Total Settled" value={data.total_settled.toString()} />
-        <StatCard label="XLM Raised" value={formatXlm(data.total_raised)} />
+        <StatCard label="XLM Raised" value={formatXLM(data.total_raised)} />
       </div>
 
       <div className="space-y-3">

@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import type { ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor, act } from "@testing-library/react";
 import { useReferralProgramme } from "@/hooks/useReferralProgramme";
 
@@ -15,8 +17,19 @@ describe("Referral, sandbox, and data export hooks (#899)", () => {
     vi.clearAllMocks();
   });
 
+  function renderReferralHook(wallet: string | null) {
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    });
+    return renderHook(() => useReferralProgramme(wallet), {
+      wrapper: ({ children }: { children: ReactNode }) => (
+        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      ),
+    });
+  }
+
   it("handles null wallet without calling API", async () => {
-    const { result } = renderHook(() => useReferralProgramme(null));
+    const { result } = renderReferralHook(null);
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(result.current.referralCode).toBe("");
     expect(referralApi.fetchReferralCode).not.toHaveBeenCalled();
@@ -27,21 +40,21 @@ describe("Referral, sandbox, and data export hooks (#899)", () => {
     referralApi.fetchAttributedReferrals.mockResolvedValue([]);
     referralApi.regenerateReferralCode.mockResolvedValue({ code: "REF-2" });
 
-    const { result } = renderHook(() => useReferralProgramme("GABC123"));
+    const { result } = renderReferralHook("GABC123");
     await waitFor(() => expect(result.current.referralCode).toBe("REF-1"));
 
     await act(async () => {
       const next = await result.current.regenerateCode();
       expect(next).toBe("REF-2");
     });
-    expect(result.current.referralCode).toBe("REF-2");
+    await waitFor(() => expect(result.current.referralCode).toBe("REF-2"));
   });
 
   it("surfaces error state when API fails", async () => {
     referralApi.fetchReferralCode.mockRejectedValue(new Error("Network down"));
     referralApi.fetchAttributedReferrals.mockResolvedValue([]);
 
-    const { result } = renderHook(() => useReferralProgramme("GABC123"));
+    const { result } = renderReferralHook("GABC123");
     await waitFor(() => expect(result.current.error).toBe("Network down"));
     expect(result.current.referralCode).toBe("");
   });

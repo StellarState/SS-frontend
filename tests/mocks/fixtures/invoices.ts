@@ -47,5 +47,5 @@ export const mockInvoiceDetailById: Record<string, InvoiceDetail> = {
   "inv-101": makeInvoiceDetail({
     ...mockInvoiceList[1],
     description: "Export logistics receivable backed by letter of credit",
-  }),
+  } as Partial<InvoiceDetail>),
 };

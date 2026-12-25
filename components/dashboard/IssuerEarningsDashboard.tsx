@@ -18,6 +18,7 @@ import { ScreeningActionGuard } from "@/components/compliance/ScreeningActionGua
 import { FeeBreakdown } from "@/components/fees/FeeBreakdown";
 import { SellerTaxProfileSettings } from "@/components/dashboard/SellerTaxProfileSettings";
 import { fetchSellerTaxProfile } from "@/lib/api";
+import { formatDateOr } from "@/src/i18n/formatting";
 import {
   Dialog,
   DialogContent,
@@ -32,11 +33,6 @@ const PAYOUT_BADGE: Record<string, "default" | "secondary" | "outline" | "destru
   pending: "outline",
   processing: "default",
 };
-
-function formatDate(iso: string) {
-  if (!iso) return "—";
-  return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-}
 
 function SummaryCard({ label, value }: { label: string; value: React.ReactNode }) {
   return (
@@ -136,7 +132,7 @@ export function IssuerEarningsDashboard() {
                   {allInvoices.map((inv) => (
                     <tr key={inv.invoice_id} className="hover:bg-muted/30">
                       <td className="p-3 font-medium">{inv.invoice_title}</td>
-                      <td className="p-3 text-muted-foreground">{formatDate(inv.funded_date)}</td>
+                      <td className="p-3 text-muted-foreground">{formatDateOr(inv.funded_date)}</td>
                       <td className="p-3"><Money xlm={inv.gross_proceeds} /></td>
                       <td className="p-3 text-destructive">-<Money xlm={inv.platform_fee} /></td>
                       <td className="p-3 font-semibold"><Money xlm={inv.net_payout} /></td>

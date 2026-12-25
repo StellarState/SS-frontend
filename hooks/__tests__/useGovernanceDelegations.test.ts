@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
+import { createElement, type ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, act, waitFor } from "@testing-library/react";
 import { useGovernanceDelegations } from "@/hooks/useGovernanceDelegations";
 
@@ -29,6 +31,15 @@ function jsonResponse(payload: unknown, ok = true, status = 200) {
   return { ok, status, json: async () => payload } as Response;
 }
 
+function createWrapper() {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  });
+  return function Wrapper({ children }: { children: ReactNode }) {
+    return createElement(QueryClientProvider, { client: queryClient }, children);
+  };
+}
+
 describe("useGovernanceDelegations (Issue #822)", () => {
   beforeEach(() => {
     fetchMock.mockReset();
@@ -39,7 +50,7 @@ describe("useGovernanceDelegations (Issue #822)", () => {
   it("loads delegations from the server", async () => {
     fetchMock.mockResolvedValueOnce(jsonResponse([SERVER_DELEGATION]));
 
-    const { result } = renderHook(() => useGovernanceDelegations("k-1"));
+    const { result } = renderHook(() => useGovernanceDelegations("k-1"), { wrapper: createWrapper() });
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(result.current.delegations).toHaveLength(1);
@@ -53,7 +64,7 @@ describe("useGovernanceDelegations (Issue #822)", () => {
     );
     fetchMock.mockResolvedValueOnce(jsonResponse(SERVER_DELEGATION));
 
-    const { result } = renderHook(() => useGovernanceDelegations("k-1"));
+    const { result } = renderHook(() => useGovernanceDelegations("k-1"), { wrapper: createWrapper() });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
     let created: any;
@@ -70,7 +81,7 @@ describe("useGovernanceDelegations (Issue #822)", () => {
 
     expect(signMock).toHaveBeenCalledWith("challenge-xdr");
     expect(created.id).toBe("del-server-1");
-    expect(result.current.delegations).toHaveLength(1);
+    await waitFor(() => expect(result.current.delegations).toHaveLength(1));
   });
 
   it("does not mark a delegation active when submission fails", async () => {
@@ -80,7 +91,7 @@ describe("useGovernanceDelegations (Issue #822)", () => {
     );
     fetchMock.mockResolvedValueOnce(jsonResponse({ message: "nope" }, false, 500));
 
-    const { result } = renderHook(() => useGovernanceDelegations("k-1"));
+    const { result } = renderHook(() => useGovernanceDelegations("k-1"), { wrapper: createWrapper() });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
     await act(async () => {
@@ -108,7 +119,7 @@ describe("useGovernanceDelegations (Issue #822)", () => {
       jsonResponse({ ...SERVER_DELEGATION, status: "revoked", revokedAt: "2026-12-19T11:00:00Z" })
     );
 
-    const { result } = renderHook(() => useGovernanceDelegations("k-1"));
+    const { result } = renderHook(() => useGovernanceDelegations("k-1"), { wrapper: createWrapper() });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
     await act(async () => {
@@ -119,7 +130,7 @@ describe("useGovernanceDelegations (Issue #822)", () => {
       "/api/governance/delegations/del-server-1/revoke",
       expect.objectContaining({ method: "POST" })
     );
-    expect(result.current.delegations[0].status).toBe("revoked");
+    await waitFor(() => expect(result.current.delegations[0].status).toBe("revoked"));
   });
 
   it("keeps the delegation active when revocation fails", async () => {
@@ -129,7 +140,7 @@ describe("useGovernanceDelegations (Issue #822)", () => {
     );
     fetchMock.mockResolvedValueOnce(jsonResponse({ message: "nope" }, false, 500));
 
-    const { result } = renderHook(() => useGovernanceDelegations("k-1"));
+    const { result } = renderHook(() => useGovernanceDelegations("k-1"), { wrapper: createWrapper() });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
     await act(async () => {
@@ -137,6 +148,6 @@ describe("useGovernanceDelegations (Issue #822)", () => {
     });
 
     expect(result.current.delegations[0].status).toBe("active");
-    expect(result.current.error).toBeTruthy();
+    await waitFor(() => expect(result.current.error).toBeTruthy());
   });
 });

@@ -9,9 +9,13 @@
  * or a misleading zero when the API omits it.
  */
 
+import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Money, ExchangeRateDisclaimer } from "@/components/currency";
 import { GlossaryTerm } from "@/components/common/GlossaryTerm";
+import { useLocale } from "@/hooks/useLocale";
+import { useTimeZone } from "@/hooks/useTimeZone";
+import { formatDate } from "@/lib/format";
 
 interface InvoiceFinancialsProps {
   /** Face value of the whole invoice. */
@@ -26,32 +30,36 @@ interface InvoiceFinancialsProps {
 
 const NOT_PROVIDED = "—";
 
-function formatMaturity(date: string): string {
-  const parsed = new Date(date);
-  if (Number.isNaN(parsed.getTime())) return NOT_PROVIDED;
-  return parsed.toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
-
 export function InvoiceFinancials({
   faceValue,
   yieldPercentage,
   maturityDate,
   minInvestment,
 }: InvoiceFinancialsProps) {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  const { timeZone } = useTimeZone();
+
+  const formattedMaturity =
+    formatDate(
+      maturityDate,
+      { year: "numeric", month: "short", day: "numeric" },
+      locale,
+      timeZone
+    ) || NOT_PROVIDED;
+
   const fields = [
     {
       key: "face-value",
-      label: "Face value",
+      label: t("invoice.faceValue"),
       value: <Money xlm={faceValue} />,
       testId: "financial-face-value",
     },
     {
       key: "yield",
-      label: <GlossaryTerm term="Yield">Yield</GlossaryTerm>,
+      label: (
+        <GlossaryTerm term="Yield">{t("invoice.yield")}</GlossaryTerm>
+      ),
       value:
         yieldPercentage === undefined || yieldPercentage === null
           ? NOT_PROVIDED
@@ -60,13 +68,13 @@ export function InvoiceFinancials({
     },
     {
       key: "maturity",
-      label: "Maturity date",
-      value: formatMaturity(maturityDate),
+      label: t("invoice.maturityDate"),
+      value: formattedMaturity,
       testId: "financial-maturity-date",
     },
     {
       key: "min-investment",
-      label: "Minimum investment",
+      label: t("invoice.minimumInvestment"),
       value: <Money xlm={minInvestment} />,
       testId: "financial-min-investment",
     },
@@ -75,7 +83,7 @@ export function InvoiceFinancials({
   return (
     <Card data-testid="invoice-financials">
       <CardHeader>
-        <h2 className="text-lg font-semibold">Financials</h2>
+        <h2 className="text-lg font-semibold">{t("invoice.financials")}</h2>
       </CardHeader>
       <CardContent>
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">

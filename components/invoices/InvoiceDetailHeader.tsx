@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { InvoiceBackButton } from "@/components/invoices/InvoiceBackButton";
 import { InvoiceStatusBadge } from "@/components/invoices/InvoiceStatusBadge";
@@ -24,6 +25,8 @@ export function InvoiceDetailHeader({
   isQualifyingInvestor,
   walletAddress,
 }: InvoiceDetailHeaderProps) {
+  const { t } = useTranslation();
+
   if (invoice.status === "defaulted") {
     return (
       <Card data-testid="invoice-detail-header">
@@ -35,7 +38,7 @@ export function InvoiceDetailHeader({
                 {invoice.title}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground" data-testid="invoice-issuer">
-                Issuer:{" "}
+                {t("invoice.issuer")}{" "}
                 <Link
                   href={`/issuers/${encodeURIComponent(invoice.seller)}`}
                   className="font-mono hover:underline"
@@ -61,7 +64,7 @@ export function InvoiceDetailHeader({
                 {invoice.title}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground" data-testid="invoice-issuer">
-                Issuer:{" "}
+                {t("invoice.issuer")}{" "}
                 <Link
                   href={`/issuers/${encodeURIComponent(invoice.seller)}`}
                   data-testid="issuer-profile-link"

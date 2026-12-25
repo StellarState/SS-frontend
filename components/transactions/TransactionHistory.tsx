@@ -17,6 +17,8 @@ import {
   Tag,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { formatNumber } from "@/lib/format";
+import { formatDateOr } from "@/src/i18n/formatting";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -61,20 +63,8 @@ export function sortNewestFirst(transactions: PlatformTransaction[]): PlatformTr
   return [...transactions].sort((a, b) => time(b) - time(a));
 }
 
-function formatDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
 function formatAmount(amount: number, currency: string): string {
-  return `${amount.toLocaleString(undefined, { maximumFractionDigits: 7 })} ${currency}`;
+  return `${formatNumber(amount, { maximumFractionDigits: 7 })} ${currency}`;
 }
 
 interface TransactionHistoryProps {
@@ -196,7 +186,7 @@ export function TransactionHistory({ address }: TransactionHistoryProps) {
                         {tx.invoiceTitle ?? (tx.invoiceId ? `Invoice ${tx.invoiceId}` : style.label)}
                       </p>
                       <p className="text-xs text-muted-foreground" data-testid={`tx-date-${tx.id}`}>
-                        {formatDate(tx.createdAt)}
+                        {formatDateOr(tx.createdAt, "—", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                       </p>
                     </div>
                     <div className="text-right">

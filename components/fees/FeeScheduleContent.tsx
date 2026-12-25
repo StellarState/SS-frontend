@@ -6,8 +6,8 @@ import {
   FEE_TYPE_ORDER,
   SAMPLE_INVESTMENT,
   computeWorkedFeeExamples,
-  formatFeeCurrency as formatCurrency,
 } from "@/lib/fees";
+import { formatCurrency } from "@/src/i18n/formatting";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";

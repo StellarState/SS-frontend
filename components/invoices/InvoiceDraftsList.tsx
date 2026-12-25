@@ -9,11 +9,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FileText, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useConfirm } from "@/hooks/useConfirm";
+import { useLocale } from "@/hooks/useLocale";
+import { useTimeZone } from "@/hooks/useTimeZone";
+import { formatDateTime } from "@/lib/format";
 
 interface Draft {
   id: string;
@@ -31,11 +33,14 @@ interface InvoiceDraftsListProps {
 export function InvoiceDraftsList({ drafts, isLoading = false, onDelete }: InvoiceDraftsListProps) {
   const confirm = useConfirm();
   const { t } = useTranslation();
+  const { locale } = useLocale();
+  const { timeZone } = useTimeZone();
+
   if (isLoading) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Draft Invoices</CardTitle>
+          <CardTitle>{t("drafts.title")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {[1, 2, 3].map((i) => (
@@ -54,7 +59,7 @@ export function InvoiceDraftsList({ drafts, isLoading = false, onDelete }: Invoi
       <Card className="border-dashed">
         <CardContent className="pt-6 text-center">
           <FileText className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-          <p className="text-sm text-muted-foreground">No draft invoices</p>
+          <p className="text-sm text-muted-foreground">{t("drafts.empty")}</p>
         </CardContent>
       </Card>
     );
@@ -65,7 +70,7 @@ export function InvoiceDraftsList({ drafts, isLoading = false, onDelete }: Invoi
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <FileText className="h-5 w-5" />
-          Draft Invoices ({drafts.length})
+          {t("drafts.titleWithCount", { count: drafts.length })}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -76,14 +81,20 @@ export function InvoiceDraftsList({ drafts, isLoading = false, onDelete }: Invoi
               className="flex items-center justify-between p-3 border rounded-lg hover:bg-accent/50 transition-colors"
             >
               <div className="flex-1">
-                <h4 className="font-medium text-sm">{draft.title || "Untitled Invoice"}</h4>
+                <h4 className="font-medium text-sm">
+                  {draft.title || t("drafts.untitled")}
+                </h4>
                 <p className="text-xs text-muted-foreground">
-                  Last saved {new Date(draft.lastSavedAt).toLocaleString()}
+                  {t("drafts.lastSaved", {
+                    time: formatDateTime(draft.lastSavedAt, locale, timeZone),
+                  })}
                 </p>
               </div>
               <div className="flex gap-2">
                 <Button asChild size="sm">
-                  <Link href={`/dashboard/seller/invoices/${draft.id}/edit`}>Resume</Link>
+                  <Link href={`/dashboard/seller/invoices/${draft.id}/edit`}>
+                    {t("drafts.resume")}
+                  </Link>
                 </Button>
                 <Button
                   size="sm"

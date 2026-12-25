@@ -1,5 +1,6 @@
 "use client";
 
+import { formatNumber } from "@/lib/format";
 import {
   Bar,
   BarChart,
@@ -22,8 +23,8 @@ interface CreatorRevenueSectionProps {
 
 const MONTHS_SHOWN = 12;
 
-function formatXlm(value: number): string {
-  return `${value.toLocaleString(undefined, {
+function formatRevenueAmount(value: number): string {
+  return `${formatNumber(value, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 7,
   })} XLM`;
@@ -57,7 +58,7 @@ function RevenueStatCard({
     <div className="rounded-md border p-3">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="text-lg font-semibold" data-testid={testId}>
-        {formatXlm(value)}
+        {formatRevenueAmount(value)}
       </p>
     </div>
   );
@@ -146,7 +147,7 @@ export function CreatorRevenueSection({ keyId }: CreatorRevenueSectionProps) {
               <XAxis dataKey="label" tickLine={false} axisLine={false} />
               <YAxis tickLine={false} axisLine={false} width={72} />
               <Tooltip
-                formatter={(value: number) => [formatXlm(value), "Royalties"]}
+                formatter={(value: number) => [formatRevenueAmount(value), "Royalties"]}
               />
               <Bar
                 dataKey="royaltyEarned"
@@ -163,7 +164,7 @@ export function CreatorRevenueSection({ keyId }: CreatorRevenueSectionProps) {
         <ul className="sr-only" data-testid="revenue-chart-values">
           {chartData.map((entry) => (
             <li key={entry.month}>
-              {entry.label}: {formatXlm(entry.royaltyEarned)}
+              {entry.label}: {formatRevenueAmount(entry.royaltyEarned)}
             </li>
           ))}
         </ul>

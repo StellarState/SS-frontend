@@ -9,6 +9,10 @@
  */
 
 import { Clock } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useLocale } from "@/hooks/useLocale";
+import { useTimeZone } from "@/hooks/useTimeZone";
+import { formatDateWithTimeZone } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -29,6 +33,10 @@ interface DaysRemainingBadgeProps {
 }
 
 export function DaysRemainingBadge({ dueDate, status, now }: DaysRemainingBadgeProps) {
+  const { t } = useTranslation();
+  const { locale } = useLocale();
+  const { timeZone } = useTimeZone();
+
   if (NON_TRADING_STATUSES.has(status)) return null;
 
   const days = daysRemaining(dueDate, now);
@@ -38,7 +46,7 @@ export function DaysRemainingBadge({ dueDate, status, now }: DaysRemainingBadgeP
     <span
       data-testid="days-remaining"
       data-days={days}
-      title={new Date(dueDate).toLocaleDateString()}
+      title={formatDateWithTimeZone(dueDate, timeZone, locale)}
       className={cn(
         "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium",
         isUrgent
@@ -47,7 +55,7 @@ export function DaysRemainingBadge({ dueDate, status, now }: DaysRemainingBadgeP
       )}
     >
       <Clock className="h-3 w-3" />
-      {days === 0 ? "Closing today" : `${days} ${days === 1 ? "day" : "days"} remaining`}
+      {days === 0 ? t("invoice.closingToday") : t("invoice.daysRemaining", { count: days })}
     </span>
   );
 }

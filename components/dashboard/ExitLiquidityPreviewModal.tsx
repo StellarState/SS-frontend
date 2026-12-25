@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatXLM } from "@/src/i18n/formatting";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -32,10 +33,6 @@ interface ExitLiquidityPreviewModalProps {
 
 function formatAmount(amount: number): string {
   return amount.toLocaleString(undefined, { maximumFractionDigits: 2 });
-}
-
-function formatXlm(amount: number): string {
-  return `${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} XLM`;
 }
 
 export function ExitLiquidityPreviewModal({
@@ -154,7 +151,7 @@ export function ExitLiquidityPreviewModal({
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground">Estimated proceeds for available depth</dt>
-                  <dd data-testid="exit-immediate-proceeds">{formatXlm(estimate.immediateProceeds)}</dd>
+                  <dd data-testid="exit-immediate-proceeds">{formatXLM(estimate.immediateProceeds)}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground">Slippage vs. best bid</dt>
@@ -241,10 +238,10 @@ export function ExitLiquidityPreviewModal({
                 ) : (
                   <>
                     <p className="font-medium">
-                      Indicative quote: {quote.quantity} fractions · {formatXlm(quote.estimatedProceeds)}
+                      Indicative quote: {quote.quantity} fractions · {formatXLM(quote.estimatedProceeds)}
                     </p>
                     <p className="text-muted-foreground">
-                      Limit price {formatXlm(quote.limitPrice)} per fraction · expires in{" "}
+                      Limit price {formatXLM(quote.limitPrice)} per fraction · expires in{" "}
                       <span data-testid="exit-quote-countdown">{quoteSecondsRemaining}s</span>
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">

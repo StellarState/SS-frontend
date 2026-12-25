@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Money } from "@/components/currency";
+import { formatNumber } from "@/lib/format";
 
 interface FundingProgressBarProps {
     /** Amount raised so far. The API may omit it for a brand new invoice. */
@@ -19,7 +20,7 @@ interface FundingProgressBarProps {
 }
 
 function formatAmount(amount: number) {
-    return amount.toLocaleString(undefined, {
+    return formatNumber(amount, {
         minimumFractionDigits: 0,
         maximumFractionDigits: 2,
     });

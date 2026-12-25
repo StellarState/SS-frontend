@@ -9,7 +9,6 @@
 
 import { Asset, Horizon, Networks, Operation, TransactionBuilder, BASE_FEE } from "@stellar/stellar-sdk";
 import { env } from "@/lib/env";
-import { Asset, Horizon, Networks, Operation, TransactionBuilder, BASE_FEE } from "stellar-sdk";
 import type { Network } from "@/lib/stellar";
 import { getDefaultNetwork } from "@/lib/stellar/network";
 import { getUsdcAsset } from "./usdc";

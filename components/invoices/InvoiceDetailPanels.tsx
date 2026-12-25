@@ -218,13 +218,13 @@ export function InvoiceDetailPanels({
         walletAddress={address}
       />
 
-      {invoice.investors.length > 0 && (
+      {(invoice.investors ?? []).length > 0 && (
         <Card>
           <CardHeader>
             <h2 className="text-lg font-semibold">Investors</h2>
           </CardHeader>
           <CardContent className="space-y-3">
-            {invoice.investors.map((investor) => (
+            {(invoice.investors ?? []).map((investor) => (
               <div
                 key={investor.address}
                 className="flex items-center justify-between"

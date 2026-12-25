@@ -13,6 +13,22 @@ const compat = new FlatCompat({
 const storageMessage =
   "Use the typed helpers in @/lib/storage (getStorageItem / setStorageItem / removeStorageItem, or the raw-string helpers for legacy keys) instead of direct localStorage access.";
 
+const formatterMessage =
+  "Use the shared formatters in @/lib/format (or @/src/i18n/formatting) instead of defining a local formatter (#840).";
+
+const formatterSelectors = [
+  {
+    selector:
+      "FunctionDeclaration[id.name=/^format(Date|DateTime|DateShort|Currency|Number|Percent|Asset|Usdc|USDC|XLM|Xlm|DateWithTimeZone)$/]",
+    message: formatterMessage,
+  },
+  {
+    selector:
+      "VariableDeclarator[id.name=/^format(Date|DateTime|DateShort|Currency|Number|Percent|Asset|Usdc|USDC|XLM|Xlm|DateWithTimeZone)$/] > ArrowFunctionExpression",
+    message: formatterMessage,
+  },
+];
+
 const eslintConfig = [
   {
     ignores: [
@@ -79,6 +95,7 @@ const eslintConfig = [
           message:
             "Use a stable record ID as the React key instead of the array index. Static placeholder lists may use a descriptive string key.",
         },
+        ...formatterSelectors,
       ],
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/no-unused-vars": "warn",
@@ -91,6 +108,13 @@ const eslintConfig = [
   {
     // The shared controls themselves wrap the raw elements (#845).
     files: ["components/ui/**/*.tsx"],
+    rules: {
+      "no-restricted-syntax": "off",
+    },
+  },
+  {
+    // The shared formatter modules themselves (#840).
+    files: ["lib/format.ts", "src/i18n/formatting.ts", "lib/issuers.ts"],
     rules: {
       "no-restricted-syntax": "off",
     },
@@ -125,6 +149,7 @@ const eslintConfig = [
           message:
             "Build query keys with the factory in @/lib/queryKeys instead of an inline array (#852).",
         },
+        ...formatterSelectors,
       ],
     },
   },

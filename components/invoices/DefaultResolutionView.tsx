@@ -15,19 +15,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { fetchDefaultResolution, type DefaultResolution } from "@/lib/api";
+import { formatNumber } from "@/lib/format";
+import { formatDate } from "@/src/i18n/formatting";
 
 function formatAmount(n: number) {
-  return n.toLocaleString(undefined, {
+  return formatNumber(n, {
     minimumFractionDigits: 0,
     maximumFractionDigits: 4,
-  });
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
   });
 }
 
@@ -80,7 +74,7 @@ function DefaultBanner({ resolution }: { resolution: DefaultResolution }) {
                 className="text-sm text-red-700 dark:text-red-300"
                 data-testid="default-banner-date"
               >
-                Default declared on {formatDate(resolution.declaration_date)}
+                Default declared on {formatDate(resolution.declaration_date, { year: "numeric", month: "long", day: "numeric" })}
               </p>
             </div>
 

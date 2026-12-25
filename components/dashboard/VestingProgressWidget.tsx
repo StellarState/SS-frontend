@@ -1,6 +1,8 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
+import { formatNumber } from "@/lib/format";
+import { formatDate as formatSharedDate } from "@/src/i18n/formatting";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -16,15 +18,9 @@ interface VestingProgressWidgetProps {
 }
 
 function formatKeyAmount(amount: number): string {
-  return amount.toLocaleString(undefined, {
-    maximumFractionDigits: 2,
-  });
+  return formatNumber(amount, { maximumFractionDigits: 2 });
 }
 
-function formatDate(date?: string | null): string | null {
-  if (!date) return null;
-  return new Date(date).toLocaleDateString();
-}
 
 export function VestingProgressWidget({ positions }: VestingProgressWidgetProps) {
   const { address } = useStellarWallet();
@@ -59,8 +55,8 @@ export function VestingProgressWidget({ positions }: VestingProgressWidgetProps)
           schedule.totalKeys > 0
             ? Math.min((schedule.vestedAmount / schedule.totalKeys) * 100, 100)
             : 0;
-        const startDate = formatDate(schedule.startDate);
-        const endDate = formatDate(schedule.endDate);
+        const startDate = schedule.startDate ? formatSharedDate(schedule.startDate) || null : null;
+        const endDate = schedule.endDate ? formatSharedDate(schedule.endDate) || null : null;
         const isClaiming =
           claimMutation.isPending &&
           claimMutation.variables?.keyId === schedule.keyId;

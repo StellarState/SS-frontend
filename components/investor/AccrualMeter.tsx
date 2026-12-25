@@ -1,5 +1,6 @@
 "use client";
 import { Progress } from "@/components/ui/progress";
+import { formatXLM } from "@/src/i18n/formatting";
 import {
   Tooltip,
   TooltipContent,
@@ -10,13 +11,6 @@ import { useYieldAccrual } from "@/hooks/useYieldAccrual";
 
 interface AccrualMeterProps {
   invoiceId: string;
-}
-
-function formatXlm(amount: number): string {
-  return amount.toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
 }
 
 export function AccrualMeter({ invoiceId }: AccrualMeterProps) {
@@ -41,12 +35,12 @@ export function AccrualMeter({ invoiceId }: AccrualMeterProps) {
           </TooltipContent>
         </Tooltip>
         <span className="font-medium tabular-nums text-foreground">
-          {formatXlm(accruedAmount)} XLM
+          {formatXLM(accruedAmount)}
         </span>
       </div>
       <Progress value={progressPct} className="h-1.5" />
       <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span>of {formatXlm(projectedTotal)} XLM projected</span>
+        <span>of {formatXLM(projectedTotal)} projected</span>
         <span>{progressPct.toFixed(0)}%</span>
       </div>
       {isOverdue && lateInterest > 0 && (
@@ -55,7 +49,7 @@ export function AccrualMeter({ invoiceId }: AccrualMeterProps) {
             Overdue
           </Badge>
           <span className="text-xs text-muted-foreground">
-            Late interest: {formatXlm(lateInterest)} XLM
+            Late interest: {formatXLM(lateInterest)}
           </span>
         </div>
       )}

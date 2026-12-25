@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 
 /**
  * Site footer (#450).
@@ -10,29 +11,29 @@ import Link from "next/link";
  * from anywhere rather than only from the flow where a fee is charged.
  */
 export function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer
       className="border-t bg-muted/30"
       data-testid="site-footer"
-      aria-label="Site footer"
+      aria-label={t("footer.siteFooter")}
     >
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-1">
             <p className="font-semibold">StellarState</p>
-            <p className="text-sm text-muted-foreground">
-              Decentralized invoice financing on Stellar
-            </p>
+            <p className="text-sm text-muted-foreground">{t("footer.tagline")}</p>
           </div>
 
-          <nav aria-label="Footer navigation">
+          <nav aria-label={t("footer.footerNavigation")}>
             <ul className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm sm:grid-cols-3">
               <li>
                 <Link
                   href="/marketplace"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  Marketplace
+                  {t("footer.marketplace")}
                 </Link>
               </li>
               <li>
@@ -43,7 +44,7 @@ export function Footer() {
                   className="text-muted-foreground transition-colors hover:text-foreground"
                   data-testid="footer-fees-link"
                 >
-                  Fee Schedule
+                  {t("footer.feeSchedule")}
                 </Link>
               </li>
               <li>
@@ -51,7 +52,7 @@ export function Footer() {
                   href="/help"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  Help
+                  {t("footer.help")}
                 </Link>
               </li>
               <li>
@@ -59,7 +60,7 @@ export function Footer() {
                   href="/marketplace/resale"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  Secondary Market
+                  {t("footer.secondaryMarket")}
                 </Link>
               </li>
               <li>
@@ -68,7 +69,7 @@ export function Footer() {
                   className="text-muted-foreground transition-colors hover:text-foreground"
                   data-testid="footer-about-link"
                 >
-                  About
+                  {t("footer.about")}
                 </Link>
               </li>
               <li>
@@ -77,7 +78,7 @@ export function Footer() {
                   className="text-muted-foreground transition-colors hover:text-foreground"
                   data-testid="footer-trust-link"
                 >
-                  Trust
+                  {t("footer.trust")}
                 </Link>
               </li>
               <li>
@@ -86,7 +87,7 @@ export function Footer() {
                   className="text-muted-foreground transition-colors hover:text-foreground"
                   data-testid="footer-terms-link"
                 >
-                  Terms
+                  {t("footer.terms")}
                 </Link>
               </li>
               <li>
@@ -95,7 +96,7 @@ export function Footer() {
                   className="text-muted-foreground transition-colors hover:text-foreground"
                   data-testid="footer-privacy-link"
                 >
-                  Privacy
+                  {t("footer.privacy")}
                 </Link>
               </li>
               <li>
@@ -104,7 +105,7 @@ export function Footer() {
                   className="text-muted-foreground transition-colors hover:text-foreground"
                   data-testid="footer-status-link"
                 >
-                  Status
+                  {t("footer.status")}
                 </Link>
               </li>
             </ul>
@@ -112,12 +113,11 @@ export function Footer() {
         </div>
 
         <p className="mt-6 text-xs text-muted-foreground">
-          Fees shown are the platform&apos;s current rates and can change. Always
-          check the{" "}
+          {t("footer.noteBefore")}{" "}
           <Link href="/fees" className="underline underline-offset-2">
-            fee schedule
+            {t("footer.noteLink")}
           </Link>{" "}
-          before investing.
+          {t("footer.noteAfter")}
         </p>
       </div>
     </footer>

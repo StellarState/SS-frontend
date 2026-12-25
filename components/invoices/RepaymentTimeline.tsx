@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useRepaymentHistory, type RepaymentStatus } from "@/hooks/useRepaymentHistory";
 import { useInstallments } from "@/hooks/useInstallments";
 import { transactionExplorerUrl } from "@/lib/stellarAddress";
+import { formatXLM } from "@/src/i18n/formatting";
 
 const STATUS_LABELS: Record<RepaymentStatus, string> = {
   received: "Received",
@@ -22,13 +23,6 @@ const STATUS_VARIANTS: Record<
   matched: "secondary",
   distributed: "default",
 };
-
-function formatAmount(amount: number): string {
-  return `${amount.toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })} XLM`;
-}
 
 function truncateTxHash(hash: string): string {
   if (hash.length <= 12) return hash;
@@ -87,14 +81,14 @@ export function RepaymentTimeline({ invoiceId }: RepaymentTimelineProps) {
         <div className="space-y-1">
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">
-              {formatAmount(totalReceived)} of {formatAmount(amountDue)} received
+              {formatXLM(totalReceived)} of {formatXLM(amountDue)} received
             </span>
             <span className="font-medium">{progressPct.toFixed(1)}%</span>
           </div>
           <Progress value={progressPct} className="h-2" />
           {remaining > 0 && (
             <p className="text-xs text-muted-foreground">
-              {formatAmount(remaining)} remaining
+              {formatXLM(remaining)} remaining
             </p>
           )}
         </div>
@@ -122,14 +116,14 @@ export function RepaymentTimeline({ invoiceId }: RepaymentTimelineProps) {
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium text-sm">
-                        {formatAmount(event.amount)}
+                        {formatXLM(event.amount)}
                       </span>
                       <Badge variant={STATUS_VARIANTS[event.status]}>
                         {STATUS_LABELS[event.status]}
                       </Badge>
                       {isPartial && (
                         <Badge variant="outline" className="text-xs">
-                          Partial — {formatAmount(event.matchedAmount)} matched
+                          Partial — {formatXLM(event.matchedAmount)} matched
                         </Badge>
                       )}
                     </div>
@@ -138,7 +132,7 @@ export function RepaymentTimeline({ invoiceId }: RepaymentTimelineProps) {
                     </p>
                     {event.distributedAmount > 0 && (
                       <p className="text-xs text-muted-foreground">
-                        Distributed: {formatAmount(event.distributedAmount)}
+                        Distributed: {formatXLM(event.distributedAmount)}
                       </p>
                     )}
                   </div>

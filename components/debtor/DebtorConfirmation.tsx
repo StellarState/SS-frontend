@@ -14,6 +14,7 @@ import {
   validateRejectionReason,
   type DebtorTokenFailure,
 } from "@/lib/debtorConfirmation";
+import { formatDate as formatDateBase, formatNumber } from "@/lib/format";
 
 const FAILURE_TITLES: Record<DebtorTokenFailure, string> = {
   expired: "Link expired",
@@ -23,20 +24,21 @@ const FAILURE_TITLES: Record<DebtorTokenFailure, string> = {
 };
 
 function formatDueDate(value: string): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC", // due dates are calendar dates; do not shift them into the viewer's zone
-  });
+  // Due dates are calendar dates; do not shift them into the viewer's zone.
+  return (
+    formatDateBase(
+      value,
+      { year: "numeric", month: "long", day: "numeric" },
+      "en-US",
+      "UTC"
+    ) || value
+  );
 }
 
 function formatAmount(amount: string, currency: string): string {
   const num = Number(amount);
   if (Number.isNaN(num)) return `${amount} ${currency}`;
-  return `${num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
+  return `${formatNumber(num, { minimumFractionDigits: 2, maximumFractionDigits: 2 }, "en-US")} ${currency}`;
 }
 
 /**

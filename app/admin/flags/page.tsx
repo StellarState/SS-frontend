@@ -105,13 +105,14 @@ export function FeatureFlagsPage() {
                   const isSelected = !isCreating && selectedFlag?.key === flag.key;
                   return (
                     <li key={flag.key}>
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
                         onClick={() => {
                           setIsCreating(false);
                           setSelectedKey(flag.key);
                         }}
-                        className={`w-full rounded-md border p-3 text-left transition-colors ${
+                        className={`h-auto w-full justify-start whitespace-normal rounded-md border p-3 text-left transition-colors ${
                           isSelected
                             ? "border-primary bg-primary/5"
                             : "border-border hover:bg-muted/50"
@@ -131,7 +132,7 @@ export function FeatureFlagsPage() {
                         <p className="mt-1 text-xs text-muted-foreground">
                           Last change: {flag.updatedBy} ({flag.updatedAt})
                         </p>
-                      </button>
+                      </Button>
                     </li>
                   );
                 })}

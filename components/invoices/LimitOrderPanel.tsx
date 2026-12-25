@@ -24,6 +24,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { formatNumber } from "@/lib/format";
+import { formatDate } from "@/src/i18n/formatting";
 import {
   useCancelLimitOrderMutation,
   useLimitOrders,
@@ -40,17 +42,9 @@ import {
 } from "@/lib/limitOrders";
 
 function formatAmount(n: number) {
-  return n.toLocaleString(undefined, {
+  return formatNumber(n, {
     minimumFractionDigits: 0,
     maximumFractionDigits: 4,
-  });
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
   });
 }
 
@@ -509,7 +503,7 @@ function ActiveOrdersList({ walletAddress }: ActiveOrdersListProps) {
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
                     <span>Escrowed: {formatAmount(order.total_escrowed)} XLM</span>
                     <span>•</span>
-                    <span>Placed {formatDate(order.created_at)}</span>
+                    <span>Placed {formatDate(order.created_at, { year: "numeric", month: "short", day: "numeric" })}</span>
                     {order.audit_id && (
                       <>
                         <span>•</span>

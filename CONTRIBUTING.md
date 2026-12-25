@@ -114,3 +114,15 @@ Workflow changes must follow these rules:
   inline script only (see `pr-target-check.yml`).
 - **Don't persist checkout credentials** (`persist-credentials: false`)
   unless a later step in the job needs to push or fetch with the token.
+
+## Internationalisation
+
+Translation catalogs live in `src/locales/{en,es,fr}/common.json`.
+Add keys by feature namespace, update all three catalogs, and run:
+
+```bash
+npm run check:i18n
+```
+
+See [docs/I18N.md](docs/I18N.md) for plural forms, interpolation, and the
+formatting helpers.

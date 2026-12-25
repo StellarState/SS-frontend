@@ -9,9 +9,10 @@
 
 import { XCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { formatNumber } from "@/lib/format";
 
 function formatAmount(amount: number) {
-  return amount.toLocaleString(undefined, {
+  return formatNumber(amount, {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   });

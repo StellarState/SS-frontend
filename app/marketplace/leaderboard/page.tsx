@@ -70,7 +70,7 @@ export default function RatingsLeaderboardPage() {
   const filtered = useMemo(() => {
     if (!allKeys) return [];
 
-    let result = allKeys.filter((key) => key.ratingCount >= minRatingCount);
+    const result = allKeys.filter((key) => key.ratingCount >= minRatingCount);
 
     if (sortField) {
       result.sort((a, b) => {

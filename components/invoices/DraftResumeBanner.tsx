@@ -12,6 +12,7 @@ import { FileText, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useConfirm } from "@/hooks/useConfirm";
+import { useLocale } from "@/hooks/useLocale";
 
 interface DraftResumeBannerProps {
   draftId: string;
@@ -31,10 +32,11 @@ export function DraftResumeBanner({
   const [isDismissed, setIsDismissed] = useState(false);
   const confirm = useConfirm();
   const { t } = useTranslation();
+  const { locale } = useLocale();
 
   if (isDismissed) return null;
 
-  const timeAgo = new Intl.RelativeTimeFormat("en").format(
+  const timeAgo = new Intl.RelativeTimeFormat(locale).format(
     Math.round((lastSavedAt.getTime() - Date.now()) / 1000),
     "second"
   );
@@ -45,13 +47,15 @@ export function DraftResumeBanner({
         <div className="flex items-center gap-3">
           <FileText className="h-4 w-4 text-blue-600 dark:text-blue-400" />
           <div className="flex-1">
-            <p className="font-medium text-sm">Resume draft: {title}</p>
-            <p className="text-xs text-muted-foreground">Last saved {timeAgo}</p>
+            <p className="font-medium text-sm">{t("drafts.resumeDraft", { title })}</p>
+            <p className="text-xs text-muted-foreground">
+              {t("drafts.lastSaved", { time: timeAgo })}
+            </p>
           </div>
         </div>
         <div className="flex gap-2">
           <Button size="sm" onClick={onResume}>
-            Resume
+            {t("drafts.resume")}
           </Button>
           <Button
             size="sm"
@@ -66,7 +70,7 @@ export function DraftResumeBanner({
               if (confirmed) onDiscard();
             }}
           >
-            Discard
+            {t("drafts.discard")}
           </Button>
           <Button
             size="sm"

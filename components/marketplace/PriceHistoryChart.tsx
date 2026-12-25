@@ -12,6 +12,7 @@
  */
 
 import { useMemo, useState } from "react";
+import { formatDate as formatSharedDate } from "@/src/i18n/formatting";
 import {
   Line,
   LineChart,
@@ -44,11 +45,6 @@ function formatPrice(value: number): string {
   });
 }
 
-function formatDate(date: string): string {
-  const t = new Date(date);
-  return Number.isNaN(t.getTime()) ? "" : t.toLocaleDateString();
-}
-
 interface ChartPoint extends InvoicePriceHistoryPoint {
   label: string;
   timestamp: number;
@@ -57,7 +53,7 @@ interface ChartPoint extends InvoicePriceHistoryPoint {
 function toChartPoints(history: InvoicePriceHistoryPoint[]): ChartPoint[] {
   return history.map((point) => ({
     ...point,
-    label: formatDate(point.date),
+    label: formatSharedDate(point.date),
     timestamp: new Date(point.date).getTime(),
   }));
 }

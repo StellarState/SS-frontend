@@ -8,6 +8,7 @@ export interface DownloadFileOptions {
   content?: Blob | BlobPart | BlobPart[];
   data?: Blob | BlobPart | BlobPart[];
   blob?: Blob;
+  url?: string;
   mimeType?: string;
   type?: string;
 }
@@ -72,13 +73,13 @@ export function toCsv(...args: unknown[]): string {
     lines.push(headers.map(escapeCsvValue).join(","));
   }
   for (const row of rows) {
-    lines.push(row.map(escapeCsvValue).join(","));
+    lines.push(row.map((value) => escapeCsvValue(value as CsvValue)).join(","));
   }
   return lines.join("\n");
 }
 
 function parseDownloadArgs(args: unknown[]): {
-  filename?: string;
+  filename: string;
   content: Blob | BlobPart | BlobPart[];
   mimeType: string;
 } {

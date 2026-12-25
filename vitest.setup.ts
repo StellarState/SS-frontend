@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom/vitest";
+import "@/src/i18n";
 
 // jsdom does not implement ResizeObserver, which recharts' ResponsiveContainer
 // subscribes to on mount.

@@ -10,6 +10,13 @@
  */
 
 import { useRef, useState } from "react";
+import { formatDateOr } from "@/src/i18n/formatting";
+
+const DOCUMENT_DATE_OPTIONS: Intl.DateTimeFormatOptions = {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+};
 import {
   AlertTriangle,
   CheckCircle2,
@@ -81,17 +88,6 @@ export function validateKycFile(file: File): string | null {
   return null;
 }
 
-function formatDate(iso: string | null): string {
-  if (!iso) return "—";
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
-
 interface DocumentCardProps {
   doc: KycDocumentStatus;
   isUploading: boolean;
@@ -137,14 +133,14 @@ function KycDocumentCard({ doc, isUploading, onUpload }: DocumentCardProps) {
       <CardContent className="space-y-3 text-sm">
         {doc.status === "pending" && (
           <p className="text-muted-foreground">
-            Submitted {formatDate(doc.submitted_at)}. We&apos;ll update this once it&apos;s reviewed.
+            Submitted {formatDateOr(doc.submitted_at, "—", DOCUMENT_DATE_OPTIONS)}. We&apos;ll update this once it&apos;s reviewed.
           </p>
         )}
 
         {doc.status === "approved" && (
           <p className="text-muted-foreground" data-testid={`kyc-doc-verified-${doc.type}`}>
-            Verified on {formatDate(doc.verified_at)}
-            {doc.expires_at && <> · valid until {formatDate(doc.expires_at)}</>}
+            Verified on {formatDateOr(doc.verified_at, "—", DOCUMENT_DATE_OPTIONS)}
+            {doc.expires_at && <> · valid until {formatDateOr(doc.expires_at, "—", DOCUMENT_DATE_OPTIONS)}</>}
           </p>
         )}
 
@@ -157,7 +153,7 @@ function KycDocumentCard({ doc, isUploading, onUpload }: DocumentCardProps) {
 
         {doc.status === "expired" && (
           <p className="text-orange-800" data-testid={`kyc-doc-expiry-${doc.type}`}>
-            Expired on {formatDate(doc.expires_at)}. Upload a current copy to stay verified.
+            Expired on {formatDateOr(doc.expires_at, "—", DOCUMENT_DATE_OPTIONS)}. Upload a current copy to stay verified.
           </p>
         )}
 

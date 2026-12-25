@@ -10,10 +10,11 @@ import { useInvoiceSyndicate, useSyndicateMutation } from "@/hooks/useSyndicate"
 import { useWallet } from "@/context/WalletContext";
 import type { Syndicate } from "@/lib/api";
 import { isTargetMet, syndicateGap, validateCoInvestAmount } from "@/lib/syndicate";
+import { formatNumber } from "@/lib/format";
 import { truncateAddress } from "@/lib/stellar";
 
 function formatAmount(value: number): string {
-  return `${value.toLocaleString()} XLM`;
+  return `${formatNumber(value)} XLM`;
 }
 
 function CreateSyndicateForm({ invoiceId, wallet }: { invoiceId: string; wallet: string }) {

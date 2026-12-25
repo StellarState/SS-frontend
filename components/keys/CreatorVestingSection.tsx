@@ -1,6 +1,8 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
+import { formatNumber } from "@/lib/format";
+import { formatDate as formatSharedDate } from "@/src/i18n/formatting";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -15,13 +17,9 @@ interface CreatorVestingSectionProps {
 }
 
 function formatKeyAmount(amount: number): string {
-  return amount.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  return formatNumber(amount, { maximumFractionDigits: 2 });
 }
 
-function formatDate(date?: string | null): string | null {
-  if (!date) return null;
-  return new Date(date).toLocaleDateString();
-}
 
 export function CreatorVestingSection({ keyId }: CreatorVestingSectionProps) {
   const { address, jwt } = useAuth();
@@ -73,7 +71,9 @@ export function CreatorVestingSection({ keyId }: CreatorVestingSectionProps) {
     schedule.totalKeys > 0
       ? Math.min((schedule.vestedAmount / schedule.totalKeys) * 100, 100)
       : 0;
-  const vestingEndsAt = formatDate(schedule.vestingEndsAt);
+  const vestingEndsAt = schedule.vestingEndsAt
+    ? formatSharedDate(schedule.vestingEndsAt) || null
+    : null;
 
   return (
     <Card data-testid="creator-vesting-section">

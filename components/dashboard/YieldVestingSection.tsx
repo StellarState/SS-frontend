@@ -21,19 +21,13 @@ import {
   useYieldVesting,
 } from "@/hooks/useYieldVesting";
 import type { YieldTranche } from "@/lib/api";
+import { formatNumber } from "@/lib/format";
+import { formatDate } from "@/src/i18n/formatting";
 
 function formatAmount(amount: number) {
-  return amount.toLocaleString(undefined, {
+  return formatNumber(amount, {
     minimumFractionDigits: 0,
     maximumFractionDigits: 4,
-  });
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
   });
 }
 
@@ -76,7 +70,7 @@ function TrancheRow({ tranche, onClaim, isClaiming, now }: TrancheRowProps) {
           Tranche {tranche.tranche_index + 1} of {tranche.total_tranches}
         </p>
         <p className="text-xs text-muted-foreground">
-          Release: {formatDate(tranche.release_timestamp)}
+          Release: {formatDate(tranche.release_timestamp, { year: "numeric", month: "short", day: "numeric" })}
           {!isReleased && (
             <span className="ml-2 inline-flex items-center gap-0.5 text-amber-600 dark:text-amber-400">
               <Clock className="h-3 w-3" aria-hidden="true" />

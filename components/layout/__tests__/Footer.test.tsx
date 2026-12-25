@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Footer } from "@/components/layout/Footer";
 import { expectNoCriticalAxeViolations } from "@/test/axe";
+import "@/src/i18n";
 
 describe("Footer (#655)", () => {
   it("exposes About, Trust, Terms, Privacy and Status links on every page", () => {

@@ -18,11 +18,14 @@ interface ReferralData {
   referrals: AttributedReferral[];
 }
 
+const referralProgrammeKey = (wallet: string | null) =>
+  ["referral-programme", wallet] as const;
+
 export function useReferralProgramme(wallet: string | null) {
   const queryClient = useQueryClient();
 
   const query = useQuery<ReferralData>({
-    queryKey: ["referral-programme", wallet],
+    queryKey: referralProgrammeKey(wallet),
     enabled: true,
     queryFn: async () => {
       if (!wallet) {
@@ -43,7 +46,7 @@ export function useReferralProgramme(wallet: string | null) {
       return record.code;
     },
     onSuccess: (code) => {
-      queryClient.setQueryData<ReferralData>(["referral-programme", wallet], (prev) => ({
+      queryClient.setQueryData<ReferralData>(referralProgrammeKey(wallet), (prev) => ({
         referralCode: code,
         referrals: prev?.referrals ?? [],
       }));
@@ -59,7 +62,7 @@ export function useReferralProgramme(wallet: string | null) {
   );
 
   const load = useCallback(async () => {
-    await queryClient.invalidateQueries({ queryKey: ["referral-programme", wallet] });
+    await queryClient.invalidateQueries({ queryKey: referralProgrammeKey(wallet) });
   }, [queryClient, wallet]);
 
   const regenerateCode = useCallback(async (): Promise<string> => {
@@ -73,14 +76,14 @@ export function useReferralProgramme(wallet: string | null) {
   }, [regenerateMutation]);
 
   const addReferral = useCallback((referral: AttributedReferral) => {
-    queryClient.setQueryData<ReferralData>(["referral-programme", wallet], (prev) => ({
+    queryClient.setQueryData<ReferralData>(referralProgrammeKey(wallet), (prev) => ({
       referralCode: prev?.referralCode ?? "",
       referrals: [referral, ...(prev?.referrals ?? [])],
     }));
   }, [queryClient, wallet]);
 
   const reverseReward = useCallback((id: string, reason: string) => {
-    queryClient.setQueryData<ReferralData>(["referral-programme", wallet], (prev) => ({
+    queryClient.setQueryData<ReferralData>(referralProgrammeKey(wallet), (prev) => ({
       referralCode: prev?.referralCode ?? "",
       referrals: (prev?.referrals ?? []).map((r) =>
         r.id === id ? processRewardReversal(r, reason) : r

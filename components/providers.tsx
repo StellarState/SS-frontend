@@ -26,6 +26,7 @@ const MockApiBootstrap = dynamic(
 );
 import { SessionScopeSync } from "@/components/session/SessionScopeSync";
 import i18n from "@/src/i18n";
+import { markLocalePreferencesReady } from "@/src/i18n/formatting";
 import { initSentry, setRouteContext, setWalletNetworkContext } from "@/src/monitoring/sentry";
 import { useWallet } from "@/context/WalletContext";
 import { usePathname } from "next/navigation";
@@ -67,6 +68,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     initSentry();
+    markLocalePreferencesReady();
     // #875 — cookie (server-rendered lang) wins, then the legacy stored
     // preference, then the browser language; keep all three in sync.
     const locale = resolveLocale({
