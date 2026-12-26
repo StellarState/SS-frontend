@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { useInterimPayments } from "@/hooks/useInterimPayments";
-import type { InterimPaymentsResponse } from "@/lib/api";
+import type { InterimPaymentsResponse } from "@/lib/api/invoices";
 import { SettlementTimeline } from "../SettlementTimeline";
 
 vi.mock("@/hooks/useInterimPayments", () => ({

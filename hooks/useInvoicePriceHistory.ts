@@ -5,7 +5,7 @@ import {
   fetchInvoicePriceHistory,
   type InvoicePriceHistory,
   type PriceHistoryRangeParam,
-} from "@/lib/api";
+} from "@/lib/api/invoiceMetrics";
 import { queryKeys } from "@/lib/queryKeys";
 
 /** Issue #413: price history chart on the secondary market listing detail page. */

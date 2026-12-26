@@ -3,11 +3,11 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SellerTaxProfileSettings } from "@/components/dashboard/SellerTaxProfileSettings";
 
-vi.mock("@/lib/api", async (original) => ({
-  ...(await original<typeof import("@/lib/api")>()),
+vi.mock("@/lib/api/issuer", async (original) => ({
+  ...(await original<typeof import("@/lib/api/issuer")>()),
   fetchSellerTaxProfile: vi.fn(), saveSellerTaxProfile: vi.fn(),
 }));
-import { fetchSellerTaxProfile, saveSellerTaxProfile } from "@/lib/api";
+import { fetchSellerTaxProfile, saveSellerTaxProfile } from "@/lib/api/issuer";
 
 function renderSettings() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });

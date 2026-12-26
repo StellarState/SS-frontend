@@ -6,7 +6,7 @@ import {
   fetchInvoiceSyndicate,
   submitSyndicateCall,
   type SyndicateContractMethod,
-} from "@/lib/api";
+} from "@/lib/api/syndicate";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const syndicateQueryKey = (invoiceId: string) =>

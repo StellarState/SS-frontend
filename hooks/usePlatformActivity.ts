@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchPlatformActivity, type PlatformActivityEvent } from "@/lib/api";
+import { fetchPlatformActivity, type PlatformActivityEvent } from "@/lib/api/wallet";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const PLATFORM_ACTIVITY_QUERY_KEY = queryKeys.platform.activityAll;

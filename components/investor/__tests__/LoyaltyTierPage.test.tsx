@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { LoyaltyTierPage } from "../LoyaltyTierPage";
-import type { InvestorLoyalty, LoyaltyLedgerEntryPayload } from "@/lib/api";
+import type { InvestorLoyalty, LoyaltyLedgerEntryPayload } from "@/lib/api/dividends";
 
 const mockLoyalty = vi.fn();
 const mockLedger = vi.fn();

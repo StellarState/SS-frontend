@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { canReleaseStake, coverPercent, projectedPremium, stakeAmountError } from "@/lib/underwriting";
-import { normalizeInvoiceCover } from "@/lib/api";
+import { normalizeInvoiceCover } from "@/lib/api/invoices";
 
 describe("underwriting helpers (#587)", () => {
   it("projects the premium from amount and rate", () => {

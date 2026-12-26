@@ -5,15 +5,15 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { FundingDepth } from "@/components/marketplace/FundingDepth";
 import { FUNDING_DEPTH_POLL_INTERVAL_MS } from "@/hooks/useInvoiceFundingDepth";
 
-vi.mock("@/lib/api", async (original) => ({
-  ...(await original<typeof import("@/lib/api")>()),
+vi.mock("@/lib/api/marketplace", async (original) => ({
+  ...(await original<typeof import("@/lib/api/marketplace")>()),
   fetchInvoiceFundingDepth: vi.fn(),
 }));
 vi.mock("recharts", async (original) => {
   const actual = await original<typeof import("recharts")>();
   return { ...actual, ResponsiveContainer: ({ children }: { children: React.ReactElement }) => cloneElement(children, { width: 400, height: 240 } as object) };
 });
-import { fetchInvoiceFundingDepth } from "@/lib/api";
+import { fetchInvoiceFundingDepth } from "@/lib/api/marketplace";
 
 function renderDepth(compact = false) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

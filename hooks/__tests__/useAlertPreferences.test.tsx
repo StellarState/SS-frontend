@@ -15,7 +15,7 @@ vi.mock("@/context/WalletContext", () => ({
   useWallet: () => ({ address: mocks.address, isConnected: mocks.isConnected }),
 }));
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/notifications", () => ({
   fetchAlertPreferences: mocks.fetchAlertPreferences,
   setAlertPreferences: mocks.setAlertPreferences,
 }));

@@ -32,7 +32,7 @@ import {
   type PlatformTransaction,
   type PlatformTransactionStatus,
   type PlatformTransactionType,
-} from "@/lib/api";
+} from "@/lib/api/wallet";
 
 interface TypeStyle {
   label: string;

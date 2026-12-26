@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { AlertPreferencesSettings } from "../AlertPreferencesSettings";
-import { fetchAlertPreferences, setAlertPreferences } from "@/lib/api";
+import { fetchAlertPreferences, setAlertPreferences } from "@/lib/api/notifications";
 import { useWallet } from "@/context/WalletContext";
 
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
@@ -12,7 +12,7 @@ vi.mock("@/context/WalletContext", () => ({ useWallet: vi.fn() }));
 vi.mock("@/hooks/useActivity", () => ({
   useUpcomingMaturities: () => ({ data: [], isLoading: false, isError: false }),
 }));
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/notifications", () => ({
   fetchAlertPreferences: vi.fn(),
   setAlertPreferences: vi.fn(),
 }));

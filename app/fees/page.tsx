@@ -1,5 +1,24 @@
 import Link from "next/link";
-import { Calculator } from "lucide-react";
+import { usePageTitle } from "@/hooks/usePageTitle";
+import {
+  fetchFeeSchedule,
+  INDUSTRY_BENCHMARKS,
+  fetchPublicFeeHistory,
+  type FeeScheduleResponse,
+  type IndustryBenchmark,
+  type FeeChangeLogEntry,
+} from "@/lib/api/fees";
+import {
+  FEE_TYPE_ORDER,
+  SAMPLE_INVESTMENT,
+  computeWorkedFeeExamples,
+  formatFeeCurrency as formatCurrency,
+} from "@/lib/fees";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AlertCircle, Calculator, BarChart3, ExternalLink, Info, CheckCircle, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FeeScheduleContent } from "@/components/fees/FeeScheduleContent";
 import type { Metadata } from "next";

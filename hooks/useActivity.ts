@@ -5,12 +5,12 @@ import {
   fetchActivity,
   fetchPortfolioSummary,
   fetchRecentActivity,
-  fetchUpcomingMaturities,
   type ActivityEvent,
   type ActivityEventType,
   type PortfolioSummary,
   type UpcomingMaturity,
-} from "@/lib/api";
+} from "@/lib/api/investments";
+import { fetchUpcomingMaturities } from "@/lib/api/syndicate";
 import { queryKeys } from "@/lib/queryKeys";
 import { useSessionAccount } from "@/hooks/useSessionAccount";
 

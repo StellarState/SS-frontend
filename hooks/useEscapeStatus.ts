@@ -7,7 +7,7 @@ import {
   fetchEscapeStatus,
   submitEscapeWithdraw,
   type EscapePosition,
-} from "@/lib/api";
+} from "@/lib/api/exit";
 import { escapeErrorMessage, msUntil } from "@/lib/escape";
 import { queryKeys } from "@/lib/queryKeys";
 

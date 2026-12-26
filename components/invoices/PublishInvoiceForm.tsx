@@ -14,7 +14,7 @@ import { Separator } from "@/components/ui/separator";
 import { DocumentUpload } from "@/components/invoices/DocumentUpload";
 import { FaceValueInput } from "@/components/invoices/FaceValueInput";
 import { FeeBreakdown } from "@/components/fees/FeeBreakdown";
-import { uploadDocumentToIpfs, publishInvoice } from "@/lib/api";
+import { uploadDocumentToIpfs, publishInvoice } from "@/lib/api/invoices";
 import {
   MIN_INVOICE_FACE_VALUE,
   validateFaceValue,

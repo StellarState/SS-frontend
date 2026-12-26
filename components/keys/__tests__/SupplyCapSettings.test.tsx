@@ -4,7 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { SupplyCapSettings } from "../SupplyCapSettings";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/creatorKeys";
+import { ApiConflictError } from "@/lib/api/errors";
 
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ address: "GCREATORTEST", jwt: "jwt-token" }),
@@ -166,7 +167,7 @@ describe("SupplyCapSettings", () => {
 
     const conflict = new Error(
       "Supply cap conflicts with the current circulating supply"
-    ) as api.ApiConflictError;
+    ) as ApiConflictError;
     conflict.name = "ApiConflictError";
     conflict.isConflict = true;
     vi.spyOn(api, "updateKeySupplyCap").mockRejectedValue(conflict);

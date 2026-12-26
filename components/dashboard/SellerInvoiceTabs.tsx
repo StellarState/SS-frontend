@@ -24,7 +24,7 @@ import {
   tabForStatus,
   type InvoiceTab,
 } from "@/lib/invoiceStatus";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 const EMPTY_MESSAGES: Record<InvoiceTab, string> = {
   draft: "No drafts. Invoices you start but don't submit appear here.",

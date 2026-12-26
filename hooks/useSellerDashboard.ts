@@ -1,7 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchSellerDashboard, fetchSellerKycStatus } from "@/lib/api";
+import { fetchSellerDashboard } from "@/lib/api/issuer";
+import { fetchSellerKycStatus } from "@/lib/api/kyc";
 import { queryKeys } from "@/lib/queryKeys";
 import { useSessionAccount } from "@/hooks/useSessionAccount";
 

@@ -2,12 +2,8 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import {
-  claimAllYieldTranches,
-  claimYieldTranche,
-  fetchYieldVesting,
-  type InvoiceYieldVesting,
-} from "@/lib/api";
+import { claimAllYieldTranches, claimYieldTranche, fetchYieldVesting } from "@/lib/api/dividends";
+import type { InvoiceYieldVesting } from "@/lib/api/invoices";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const YIELD_VESTING_QUERY_KEY = queryKeys.investor.yieldVestingAll;

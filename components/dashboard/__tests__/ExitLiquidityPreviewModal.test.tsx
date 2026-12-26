@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { ExitLiquidityPreviewModal } from "../ExitLiquidityPreviewModal";
-import type { InvoiceOrderBook } from "@/lib/api";
+import type { InvoiceOrderBook } from "@/lib/api/marketplace";
 import type { InvestmentPosition } from "@/lib/portfolio";
 
 const orderBookState = vi.hoisted(() => ({

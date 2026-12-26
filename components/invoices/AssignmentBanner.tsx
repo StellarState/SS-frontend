@@ -15,10 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useInvoiceAssignment } from "@/hooks/useInvoiceAssignment";
-import type {
-  InvoiceAssignment,
-  InvoiceAssignmentParty,
-} from "@/lib/api";
+import type { InvoiceAssignment, InvoiceAssignmentParty } from "@/lib/api/restructure";
 
 export interface AssignmentBannerProps {
   invoiceId: string;

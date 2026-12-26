@@ -1,6 +1,7 @@
 "use client";
 
-import type { AdminUserRowExtended, AdminUserRole, KycStatus } from "@/lib/api";
+import type { AdminUserRowExtended, AdminUserRole } from "@/lib/api/adminUsers";
+import type { KycStatus } from "@/lib/api/kyc";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {

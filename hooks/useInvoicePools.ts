@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { fetchInvoicePool, fetchInvoicePools, investInPool } from "@/lib/api";
+import { fetchInvoicePool, fetchInvoicePools, investInPool } from "@/lib/api/pools";
 import { PORTFOLIO_QUERY_KEY } from "./usePortfolio";
 import { queryKeys } from "@/lib/queryKeys";
 

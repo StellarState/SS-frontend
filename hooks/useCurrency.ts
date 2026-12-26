@@ -19,7 +19,7 @@
  */
 
 import { useCallback, useContext, useEffect, useState } from "react";
-import { fetchXlmUsdRate as fetchBackendXlmUsdRate } from "@/lib/api";
+import { fetchXlmUsdRate as fetchBackendXlmUsdRate } from "@/lib/api/protocol";
 import { CurrencyContext, formatXlmDefault, type CurrencyContextValue } from "@/context/CurrencyContext";
 import {
   formatFiat,

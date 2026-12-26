@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AlertTriangle } from "lucide-react";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 function remaining(until?: string | null, now = Date.now()) {
   if (!until) return null;

@@ -9,7 +9,7 @@ import {
   NOTIFICATIONS_QUERY_KEY,
   UNREAD_COUNT_QUERY_KEY,
 } from "../useNotifications";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/notifications";
 import { toast } from "sonner";
 
 vi.mock("sonner", () => ({

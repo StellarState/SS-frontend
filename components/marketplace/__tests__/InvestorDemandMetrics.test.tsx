@@ -6,7 +6,7 @@ import { InvestorDemandMetrics } from "../InvestorDemandMetrics";
 import {
   DEMAND_METRICS_POLL_INTERVAL_MS,
 } from "@/hooks/useInvoiceDemandMetrics";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/invoiceMetrics";
 
 const DAY = 24 * 60 * 60 * 1000;
 

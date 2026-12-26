@@ -8,7 +8,7 @@ import {
   uploadDocument,
   type KycDocumentStatus,
   type KycDocumentType,
-} from "@/lib/api";
+} from "@/lib/api/kyc";
 import { useAuth } from "@/hooks/useAuth";
 import { queryKeys } from "@/lib/queryKeys";
 

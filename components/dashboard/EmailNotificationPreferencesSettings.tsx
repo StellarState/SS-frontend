@@ -12,7 +12,7 @@ import {
   EMAIL_NOTIFICATION_TYPES,
   useEmailNotificationPreferencesForm,
 } from "@/hooks/useEmailNotificationPreferences";
-import type { EmailNotificationType } from "@/lib/api";
+import type { EmailNotificationType } from "@/lib/api/notifications";
 
 /**
  * Email notification settings.

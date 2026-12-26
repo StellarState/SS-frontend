@@ -10,7 +10,11 @@ const mocks = vi.hoisted(() => ({
   claimVestedKeys: vi.fn(),
 }));
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/creatorKeys", () => ({
+  fetchVestingSchedule: mocks.fetchVestingSchedule,
+  claimVestedKeys: mocks.claimVestedKeys,
+}));
+vi.mock("@/lib/api/creatorKeysGovernance", () => ({
   fetchVestingSchedule: mocks.fetchVestingSchedule,
   claimVestedKeys: mocks.claimVestedKeys,
 }));

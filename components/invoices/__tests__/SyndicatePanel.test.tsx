@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { SyndicatePanel } from "../SyndicatePanel";
-import type { Syndicate } from "@/lib/api";
+import type { Syndicate } from "@/lib/api/syndicate";
 
 const mockQuery = vi.fn();
 const mockMutate = vi.fn();

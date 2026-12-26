@@ -12,7 +12,7 @@ import {
   getYieldBenchmark,
   type BenchmarkRating,
 } from "@/lib/benchmark";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 const RATING_STYLES: Record<BenchmarkRating, string> = {
   above: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100",

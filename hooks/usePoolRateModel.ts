@@ -2,7 +2,7 @@
 
 import { useContext } from "react";
 import { QueryClient, QueryClientContext, useQuery } from "@tanstack/react-query";
-import { fetchPoolRateModel } from "@/lib/api";
+import { fetchPoolRateModel } from "@/lib/api/pools";
 import type { PoolRateModel, PoolRateModelParams } from "@/lib/pools";
 import { queryKeys } from "@/lib/queryKeys";
 

@@ -20,7 +20,7 @@ import {
   useClaimYieldTrancheMutation,
   useYieldVesting,
 } from "@/hooks/useYieldVesting";
-import type { YieldTranche } from "@/lib/api";
+import type { YieldTranche } from "@/lib/api/invoices";
 import { formatNumber } from "@/lib/format";
 import { formatDate } from "@/src/i18n/formatting";
 

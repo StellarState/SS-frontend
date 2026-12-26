@@ -2,7 +2,8 @@
 
 import { AlertTriangle } from "lucide-react";
 import { useInvoiceRiskStatus } from "@/hooks/useInvoiceRiskStatus";
-import type { InvoiceRiskSeverity, InvoiceRiskType } from "@/lib/api";
+import type { InvoiceRiskSeverity } from "@/lib/api/invoiceMetrics";
+import type { InvoiceRiskType } from "@/lib/api/wallet";
 
 const RISK_LABELS: Record<InvoiceRiskType, string> = {
   funding_risk: "Funding Risk",

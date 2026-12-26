@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { IssuerReputationHeaderBadge, IssuerReputationPanel } from "../IssuerReputationPanel";
 import { getReputationTier } from "@/lib/reputation";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/issuer";
 
 function renderWith(ui: React.ReactElement) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

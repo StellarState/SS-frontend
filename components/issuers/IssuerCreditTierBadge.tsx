@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchIssuerCreditScore } from "@/lib/api";
+import { fetchIssuerCreditScore } from "@/lib/api/issuer";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const colors = {

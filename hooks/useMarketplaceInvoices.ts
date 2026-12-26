@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { fetchInvoices, resolveInvoiceCategory, type Invoice, type InvoiceCategory } from "@/lib/api";
+import { fetchInvoices } from "@/lib/api/invoices";
+import { resolveInvoiceCategory, type Invoice, type InvoiceCategory } from "@/lib/api/types";
 import { useNoteIndex } from "@/hooks/useNoteIndex";
 import { filterByTags } from "@/lib/invoiceNotes";
 import { isExpired } from "@/components/marketplace/countdown-timer";

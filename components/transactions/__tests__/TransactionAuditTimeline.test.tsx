@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { PlatformTransaction } from "@/lib/api";
+import type { PlatformTransaction } from "@/lib/api/wallet";
 import * as txHash from "@/components/ui/tx-hash";
 import { TransactionAuditTimeline } from "../TransactionAuditTimeline";
 

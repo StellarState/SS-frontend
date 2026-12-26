@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PoolDetail } from "../PoolDetail";
-import type { InvoicePool } from "@/lib/api";
+import type { InvoicePool } from "@/lib/api/pools";
 
 const mockPool = vi.fn();
 const mockInvest = vi.fn();

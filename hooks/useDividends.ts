@@ -2,11 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import {
-  claimAllDividends,
-  claimDividendCycle,
-  fetchInvestorDividends,
-} from "@/lib/api";
+import { claimAllDividends, claimDividendCycle, fetchInvestorDividends } from "@/lib/api/dividends";
 import { queryKeys } from "@/lib/queryKeys";
 import { useSessionAccount } from "@/hooks/useSessionAccount";
 

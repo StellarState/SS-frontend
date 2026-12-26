@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { StrKey } from "@stellar/stellar-sdk";
 import { OperatorsPage } from "../OperatorsPage";
-import type { PayoutOperator } from "@/lib/api";
+import type { PayoutOperator } from "@/lib/api/protocol";
 
 // Use deterministic public-address fixtures, not signing or browser crypto.
 let nextFixtureAddress = 1;
@@ -16,8 +16,8 @@ const api = vi.hoisted(() => ({
   revokeOperator: vi.fn(),
 }));
 
-vi.mock("@/lib/api", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/api")>()),
+vi.mock("@/lib/api/protocol", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/protocol")>()),
   ...api,
 }));
 vi.mock("@/hooks/useAuth", () => ({

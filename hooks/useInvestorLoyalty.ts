@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchInvestorLoyalty } from "@/lib/api";
+import { fetchInvestorLoyalty } from "@/lib/api/dividends";
 import { queryKeys } from "@/lib/queryKeys";
 
 export function useInvestorLoyalty(wallet: string | null) {

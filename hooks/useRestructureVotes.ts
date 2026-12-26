@@ -8,7 +8,7 @@ import {
   voteOnRestructureProposal,
   type RestructureProposal,
   type RestructureVoteDecision,
-} from "@/lib/api";
+} from "@/lib/api/restructure";
 import { queryKeys } from "@/lib/queryKeys";
 
 const fallbackQueryClient = new QueryClient({

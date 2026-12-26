@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchKycTierStatus, type KycTierStatus } from "@/lib/api";
+import { fetchKycTierStatus, type KycTierStatus } from "@/lib/api/kyc";
 import { useWallet } from "@/context/WalletContext";
 import {
   calculateKycTierUsage,

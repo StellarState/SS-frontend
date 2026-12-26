@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { InvoiceComparisonTable } from "@/components/marketplace/InvoiceComparisonTable";
 import { MAX_COMPARE_INVOICES } from "@/components/marketplace/InvoiceComparisonContext";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 interface InvoiceComparisonModalProps {
   open: boolean;

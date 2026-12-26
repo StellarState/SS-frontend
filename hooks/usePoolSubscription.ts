@@ -7,7 +7,7 @@ import {
   createPoolSubscription,
   fetchPoolSubscription,
   type CreatePoolSubscriptionInput,
-} from "@/lib/api";
+} from "@/lib/api/pools";
 import { useWallet } from "@/context/WalletContext";
 import { queryKeys } from "@/lib/queryKeys";
 

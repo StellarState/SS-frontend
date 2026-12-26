@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { BuyKeyPanel } from "../BuyKeyPanel";
-import type { CreatorKeyDetail } from "@/lib/api";
+import type { CreatorKeyDetail } from "@/lib/api/creatorKeys";
 
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({

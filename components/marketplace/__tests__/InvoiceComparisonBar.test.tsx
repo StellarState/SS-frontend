@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import React, { ReactNode } from "react";
 import { InvoiceComparisonBar } from "../InvoiceComparisonBar";
 import { ComparisonProvider, useComparison } from "../InvoiceComparisonContext";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 const mockInvoices: Invoice[] = [
   {

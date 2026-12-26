@@ -3,10 +3,10 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import InvoiceLeaderboardPage from "../invoice-leaderboard/page";
-import { fetchInvoiceLeaderboard, type InvoiceLeaderboardEntry } from "@/lib/api";
+import { fetchInvoiceLeaderboard, type InvoiceLeaderboardEntry } from "@/lib/api/invoiceMetrics";
 
-vi.mock("@/lib/api", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/api")>()),
+vi.mock("@/lib/api/invoiceMetrics", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/invoiceMetrics")>()),
   fetchInvoiceLeaderboard: vi.fn(),
 }));
 vi.mock("@/hooks/usePageTitle", () => ({ usePageTitle: vi.fn() }));

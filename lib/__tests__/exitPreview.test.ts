@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeExitPreview } from "@/lib/api";
+import { normalizeExitPreview } from "@/lib/api/exit";
 import { isHighExitFee } from "@/lib/exitFee";
 
 describe("normalizeExitPreview (#593)", () => {

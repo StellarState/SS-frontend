@@ -8,7 +8,12 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/context/AuthContext";
-import { confirmDividendReinvestment, fetchKeyReinvestmentSettings, previewDividendReinvestment, saveKeyReinvestmentSettings } from "@/lib/api";
+import {
+  confirmDividendReinvestment,
+  fetchKeyReinvestmentSettings,
+  previewDividendReinvestment,
+  saveKeyReinvestmentSettings,
+} from "@/lib/api/creatorKeysExtra";
 
 export function DividendReinvestmentSettings({ keyId }: { keyId: string }) {
   const { jwt } = useAuth();

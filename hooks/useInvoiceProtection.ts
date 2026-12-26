@@ -1,10 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import {
-  fetchInvoiceProtection,
-  type InvoiceProtectionInfo,
-} from "@/lib/api";
+import { fetchInvoiceProtection, type InvoiceProtectionInfo } from "@/lib/api/invoiceMetrics";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const INVOICE_PROTECTION_QUERY_KEY = queryKeys.invoice.protectionAll;

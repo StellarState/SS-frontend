@@ -17,7 +17,7 @@ import {
   respondNettingConsent,
   settleNettingAgreement,
   type ProposeNettingInput,
-} from "@/lib/api";
+} from "@/lib/api/restructure";
 import { useAuth } from "@/hooks/useAuth";
 import {
   NETTING_AGREEMENTS_QUERY_KEY,

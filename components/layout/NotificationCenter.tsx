@@ -30,7 +30,7 @@ import {
   getNotificationTitle,
   resolveNotificationRoute,
 } from "@/lib/notifications";
-import type { NotificationItem } from "@/lib/api";
+import type { NotificationItem } from "@/lib/api/notifications";
 import { Button } from "@/components/ui/button";
 
 function formatTimestamp(value: string | undefined): string | null {

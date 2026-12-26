@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import { InvestorPortfolio } from "../InvestorPortfolio";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/investments";
 import * as usePortfolioModule from "@/hooks/usePortfolio";
 
 vi.mock("@/lib/api");

@@ -1,4 +1,4 @@
-import { FEE_TIERS, type FeeType, type FeeTierEntry } from "@/lib/api";
+import { FEE_TIERS, type FeeType, type FeeTierEntry } from "@/lib/api/fees";
 import { BASE_NETWORK_FEE_XLM } from "@/lib/feeEstimate";
 
 export const MIN_TRANSACTION_AMOUNT_XLM = 100;

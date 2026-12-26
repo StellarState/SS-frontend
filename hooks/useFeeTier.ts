@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchFeeTier, type FeeTierInfo } from "@/lib/api";
+import { fetchFeeTier, type FeeTierInfo } from "@/lib/api/fees";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const FEE_TIER_QUERY_KEY = queryKeys.platform.feeTier;

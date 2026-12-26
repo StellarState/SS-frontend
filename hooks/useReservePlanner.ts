@@ -4,12 +4,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   deleteScheduledContribution,
-  fetchIssuerObligations,
   fetchScheduledContributions,
   saveScheduledContribution,
-  type ReserveObligationRecord,
   type ScheduledContributionRecord,
-} from "@/lib/api";
+} from "@/lib/api/dividends";
+import type { ReserveObligationRecord } from "@/lib/api/investments";
+import { fetchIssuerObligations } from "@/lib/api/issuer";
 import { queryKeys } from "@/lib/queryKeys";
 
 export function reservePlanQueryKey(issuerId: string | null) {

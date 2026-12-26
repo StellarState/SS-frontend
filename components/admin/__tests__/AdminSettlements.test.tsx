@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { AdminSettlements } from "../AdminSettlements";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/admin";
 import { toast } from "sonner";
 
 const ADMIN_A = "GADMINAAA123456789012345678901234567890123456789012";

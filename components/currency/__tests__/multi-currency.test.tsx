@@ -5,7 +5,7 @@ import { CurrencyToggle } from "@/components/layout/CurrencyToggle";
 import { ExchangeRateDisclaimer, Money } from "@/components/currency";
 import { CURRENCY_STORAGE_KEY } from "@/lib/currency";
 
-vi.mock("@/lib/api", () => ({ fetchFxRates: vi.fn(), fetchXlmUsdRate: vi.fn() }));
+vi.mock("@/lib/api/protocol", () => ({ fetchFxRates: vi.fn(), fetchXlmUsdRate: vi.fn() }));
 
 function renderApp(updatedAt = Date.now()) {
   const fetchRates = vi.fn().mockResolvedValue({

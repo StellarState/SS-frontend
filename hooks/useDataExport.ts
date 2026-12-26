@@ -2,11 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  pollDataExportStatus,
-  requestDataExport,
-  type DataExportStatus,
-} from "@/lib/api";
+import { pollDataExportStatus, requestDataExport, type DataExportStatus } from "@/lib/api/account";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { queryKeys } from "@/lib/queryKeys";

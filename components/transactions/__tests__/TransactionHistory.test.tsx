@@ -3,8 +3,8 @@ import { act, render, screen, fireEvent, within, waitFor } from "@testing-librar
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { TransactionHistory, sortNewestFirst } from "../TransactionHistory";
-import * as api from "@/lib/api";
-import type { PlatformTransaction } from "@/lib/api";
+import * as api from "@/lib/api/wallet";
+import type { PlatformTransaction } from "@/lib/api/wallet";
 
 let authAddress: string | null = "GWALLET";
 

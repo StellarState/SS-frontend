@@ -2,11 +2,11 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, act, waitFor } from "@testing-library/react";
 import { useCurrency } from "../useCurrency";
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/protocol", () => ({
   fetchXlmUsdRate: vi.fn(),
 }));
 
-import { fetchXlmUsdRate } from "@/lib/api";
+import { fetchXlmUsdRate } from "@/lib/api/protocol";
 
 describe("useCurrency", () => {
   beforeEach(() => {

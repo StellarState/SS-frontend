@@ -8,7 +8,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { useWithholding } from "@/hooks/useWithholding";
-import type { PayoutRecord } from "@/lib/api";
+import type { PayoutRecord } from "@/lib/api/investments";
 import { withholdingForPayout, formatStellarAmount } from "@/lib/withholding";
 
 /** Withholding section plus payout identity. The section is hidden at zero rate. */

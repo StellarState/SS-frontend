@@ -1,7 +1,7 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { fetchLoyaltyLedger } from "@/lib/api";
+import { fetchLoyaltyLedger } from "@/lib/api/dividends";
 import { queryKeys } from "@/lib/queryKeys";
 
 export function loyaltyLedgerQueryKey(wallet: string | null) {

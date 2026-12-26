@@ -1,4 +1,4 @@
-import type { InvestorLoyalty, LoyaltyTierDefinition, LoyaltyTierName } from "@/lib/api";
+import type { InvestorLoyalty, LoyaltyTierDefinition, LoyaltyTierName } from "@/lib/api/dividends";
 
 export const LOYALTY_TIER_LABELS: Record<LoyaltyTierName, string> = {
   bronze: "Bronze",

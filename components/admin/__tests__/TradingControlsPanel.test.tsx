@@ -2,7 +2,7 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { TradingControlsPanel } from "../TradingControlsPanel";
-import type { AdminKeyControl } from "@/lib/api";
+import type { AdminKeyControl } from "@/lib/api/creatorKeysExtra";
 
 const useAdminKeyControls = vi.fn();
 const proposeMutate = vi.fn();

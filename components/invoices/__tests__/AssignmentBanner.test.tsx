@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { AssignmentBanner } from "../AssignmentBanner";
-import type { InvoiceAssignment } from "@/lib/api";
+import type { InvoiceAssignment } from "@/lib/api/restructure";
 
 const mockUseInvoiceAssignment = vi.fn();
 const mockPropose = vi.fn();

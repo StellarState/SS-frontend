@@ -19,7 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import { CountdownTimer, isExpired } from "./countdown-timer";
 import { TrendingUp, Clock, Users } from "lucide-react";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 import { Money } from "@/components/currency";
 
 interface FeaturedInvoicesCarouselProps {

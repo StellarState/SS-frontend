@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { fetchInvoiceFundingProgress, type InvoiceFundingProgress } from "@/lib/api";
+import { fetchInvoiceFundingProgress, type InvoiceFundingProgress } from "@/lib/api/invoiceMetrics";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const DETAIL_POLL_INTERVAL_MS = 20_000;

@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent, within } from "@testing-library/rea
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { NotificationPreferences } from "../NotificationPreferences";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/notifications";
 import { toast } from "sonner";
 
 vi.mock("@/lib/api", async (original) => ({

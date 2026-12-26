@@ -9,7 +9,7 @@
  */
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchSellerKycStatus, type SellerKycStatus } from "@/lib/api";
+import { fetchSellerKycStatus, type SellerKycStatus } from "@/lib/api/kyc";
 import { useWallet } from "@/context/WalletContext";
 import { queryKeys } from "@/lib/queryKeys";
 

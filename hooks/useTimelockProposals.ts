@@ -6,7 +6,7 @@ import {
   cancelTimelockProposal,
   executeTimelockProposal,
   fetchTimelockProposals,
-} from "@/lib/api";
+} from "@/lib/api/creatorKeysGovernance";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const timelockProposalsQueryKey = queryKeys.admin.timelockProposals;

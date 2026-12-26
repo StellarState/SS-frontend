@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchInvoiceOrderBook } from "@/lib/api";
+import { fetchInvoiceOrderBook } from "@/lib/api/marketplace";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const ORDER_BOOK_POLL_INTERVAL_MS = 30 * 1000;

@@ -8,7 +8,7 @@ import { FundingProgressBar } from "@/components/invoices/FundingProgressBar";
 import { useSuitabilityTier } from "@/hooks/useSuitabilityTier";
 import { REQUIRED_TIER, TIER_LABELS, canInvestInGrade } from "@/lib/suitability";
 import { formatPercent } from "@/lib/format";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 import { Money } from "@/components/currency";
 

@@ -2,8 +2,9 @@
 
 import { useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { investInInvoice, transferInvoiceFractions, transferInvoicePosition } from "@/lib/api";
-import type { InvoiceDetail } from "@/lib/api";
+import { investInInvoice } from "@/lib/api/investments";
+import { transferInvoiceFractions, transferInvoicePosition } from "@/lib/api/marketplace";
+import type { InvoiceDetail } from "@/lib/api/types";
 import { toast } from "sonner";
 import { getNetwork, getExplorerUrl } from "@/lib/stellar";
 import { investErrorMessage, type InvestCurrency } from "@/lib/investCurrency";

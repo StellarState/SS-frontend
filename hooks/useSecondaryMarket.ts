@@ -11,13 +11,13 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import type { BuyFractionInput } from "@/lib/api/invoices";
 import {
   buyFraction,
   fetchResaleListings,
-  type BuyFractionInput,
-  type ResaleListing,
   type ResaleListingFilters as ApiFilters,
-} from "@/lib/api";
+} from "@/lib/api/marketplace";
+import type { ResaleListing } from "@/lib/api/wallet";
 import { queryKeys } from "@/lib/queryKeys";
 
 /** How often the grid re-checks for listings that have sold out. */

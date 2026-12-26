@@ -1,4 +1,4 @@
-import type { Syndicate } from "@/lib/api";
+import type { Syndicate } from "@/lib/api/syndicate";
 
 /** Validation error for a co-investment amount, or null when it is valid. */
 export function validateCoInvestAmount(amount: number, minCoInvest: number): string | null {

@@ -13,7 +13,8 @@ import { useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import { fetchInvoiceDetail, type Invoice, type InvoiceDetail } from "@/lib/api";
+import { fetchInvoiceDetail } from "@/lib/api/invoices";
+import type { Invoice, InvoiceDetail } from "@/lib/api/types";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const INVOICE_STATUS_POLL_INTERVAL_MS = 30_000;

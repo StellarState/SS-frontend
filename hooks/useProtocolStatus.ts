@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchProtocolStatus } from "@/lib/api";
+import { fetchProtocolStatus } from "@/lib/api/protocol";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const PROTOCOL_STATUS_QUERY_KEY = queryKeys.platform.protocolStatus;

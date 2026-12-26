@@ -19,7 +19,7 @@ import {
   XCircle,
   type LucideIcon,
 } from "lucide-react";
-import type { NotificationItem } from "@/lib/api";
+import type { NotificationItem } from "@/lib/api/notifications";
 
 export type NotificationCategory = "settlement" | "kyc" | "listing" | "invoice" | "general";
 

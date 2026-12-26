@@ -1,6 +1,6 @@
 /** Shared payout CSV builder (#601). */
 
-import type { PayoutRecord } from "@/lib/api";
+import type { PayoutRecord } from "@/lib/api/investments";
 import { formatStellarAmount, withholdingForPayout } from "@/lib/withholding";
 import type { WithholdingSettings } from "@/lib/api/withholding";
 import { downloadFile } from "@/lib/downloadFile";

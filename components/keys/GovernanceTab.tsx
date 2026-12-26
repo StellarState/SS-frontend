@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { GovernanceProposal } from "@/lib/api";
+import type { GovernanceProposal } from "@/lib/api/creatorKeys";
 import { useKeyProposals } from "@/hooks/useCreatorKeys";
 import { useAuth } from "@/hooks/useAuth";
 import { VoteModal } from "@/components/keys/VoteModal";

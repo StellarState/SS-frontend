@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, ReactNode } from "react";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 /** Maximum number of invoices that can be compared at once. */
 export const MAX_COMPARE_INVOICES = 3;

@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { toast } from "sonner";
 import { EmailNotificationPreferencesSettings } from "../EmailNotificationPreferencesSettings";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/notifications";
 
 vi.mock("sonner", () => ({
     toast: { error: vi.fn(), success: vi.fn() },

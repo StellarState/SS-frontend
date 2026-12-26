@@ -6,7 +6,7 @@ import { AlertTriangle, ArrowLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useAuth } from "@/context/AuthContext";
-import { fetchMyInvoiceReports, type InvoiceReport } from "@/lib/api";
+import { fetchMyInvoiceReports, type InvoiceReport } from "@/lib/api/syndicate";
 
 const STATUS_BADGE_COLORS: Record<
   InvoiceReport["status"],

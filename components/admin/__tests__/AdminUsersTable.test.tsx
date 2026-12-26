@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { screen, waitFor, fireEvent } from "@testing-library/react";
 import { AdminUsersTable } from "../AdminUsersTable";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/adminUsers";
 import { toast } from "sonner";
 import { makeUser, renderWithProviders } from "@/lib/testing";
 

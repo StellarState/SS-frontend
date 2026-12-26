@@ -1,7 +1,7 @@
 "use client";
 import { env } from "@/lib/env";
 import { useQuery } from "@tanstack/react-query";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 import { queryKeys } from "@/lib/queryKeys";
 
 const API_BASE = env.NEXT_PUBLIC_API_URL ?? "/api";

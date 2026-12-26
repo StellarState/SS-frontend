@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { EscapeWithdrawPage } from "../EscapeWithdrawPage";
-import type { EscapePosition, EscapeStatus } from "@/lib/api";
+import type { EscapePosition, EscapeStatus } from "@/lib/api/exit";
 
 const replace = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace, push: vi.fn() }) }));
@@ -15,8 +15,8 @@ const api = vi.hoisted(() => ({
   fetchEscapePositions: vi.fn(),
   submitEscapeWithdraw: vi.fn(),
 }));
-vi.mock("@/lib/api", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/api")>()),
+vi.mock("@/lib/api/exit", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/exit")>()),
   ...api,
 }));
 

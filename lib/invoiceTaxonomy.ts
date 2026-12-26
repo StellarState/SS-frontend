@@ -11,7 +11,7 @@
  * from rendered markup.
  */
 
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 /* ─── Taxonomy vocabulary ─────────────────────────────────────────────────── */
 

@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 
 import { AdminInvoicesReview } from "../AdminInvoicesReview";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/admin";
 import { toast } from "sonner";
 
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));

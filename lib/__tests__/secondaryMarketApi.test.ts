@@ -1,12 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-import {
-  buyFraction,
-  fetchNotifications,
-  fetchResaleListings,
-  fetchUnreadCount,
-  RESALE_INVOICE_TYPES,
-} from "@/lib/api";
+import { buyFraction, fetchResaleListings } from "@/lib/api/marketplace";
+import { fetchNotifications, fetchUnreadCount } from "@/lib/api/notifications";
+import { RESALE_INVOICE_TYPES } from "@/lib/api/wallet";
 
 function jsonResponse(body: unknown, ok = true, status = 200) {
   return {

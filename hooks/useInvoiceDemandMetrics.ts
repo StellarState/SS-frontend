@@ -1,10 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import {
-  fetchInvoiceDemandMetrics,
-  type InvoiceDemandMetrics,
-} from "@/lib/api";
+import { fetchInvoiceDemandMetrics, type InvoiceDemandMetrics } from "@/lib/api/invoiceMetrics";
 import { queryKeys } from "@/lib/queryKeys";
 
 /** Both demand metrics refresh on the same 60s cadence (#422). */

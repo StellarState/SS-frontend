@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchInvoiceRiskStatus } from "@/lib/api";
+import { fetchInvoiceRiskStatus } from "@/lib/api/invoiceMetrics";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const invoiceRiskStatusQueryKey = (invoiceId: string) =>

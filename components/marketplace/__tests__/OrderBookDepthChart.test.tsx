@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { OrderBookDepthChart } from "@/components/marketplace/OrderBookDepthChart";
 import { ORDER_BOOK_POLL_INTERVAL_MS } from "@/hooks/useInvoiceOrderBook";
 
-vi.mock("@/lib/api", () => ({ fetchInvoiceOrderBook: vi.fn() }));
+vi.mock("@/lib/api/marketplace", () => ({ fetchInvoiceOrderBook: vi.fn() }));
 vi.mock("recharts", async (orig) => {
   const actual = await orig<typeof import("recharts")>();
   return {
@@ -15,7 +15,7 @@ vi.mock("recharts", async (orig) => {
   };
 });
 
-import { fetchInvoiceOrderBook } from "@/lib/api";
+import { fetchInvoiceOrderBook } from "@/lib/api/marketplace";
 
 function renderChart() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

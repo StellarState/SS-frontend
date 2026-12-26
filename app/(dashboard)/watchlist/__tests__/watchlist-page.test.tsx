@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { screen } from "@testing-library/react";
 import WatchlistPage from "../page";
-import * as api from "@/lib/api";
+import * as invoicesApi from "@/lib/api/invoices";
+import * as syndicateApi from "@/lib/api/syndicate";
+import type { InvoiceDetail } from "@/lib/api/types";
 import { makeInvoiceDetail, renderWithProviders } from "@/lib/testing";
 
 vi.mock("sonner", () => ({
@@ -36,7 +38,7 @@ beforeEach(() => {
 
 describe("WatchlistPage (#474)", () => {
   it("renders the empty state with a marketplace CTA when nothing is watched", async () => {
-    vi.spyOn(api, "fetchWatchlistRegistry").mockResolvedValue({ items: [] });
+    vi.spyOn(syndicateApi, "fetchWatchlistRegistry").mockResolvedValue({ items: [] });
 
     renderPage();
 
@@ -47,7 +49,7 @@ describe("WatchlistPage (#474)", () => {
   });
 
   it("lists watched invoices as cards with state-change badges", async () => {
-    vi.spyOn(api, "fetchWatchlistRegistry").mockResolvedValue({
+    vi.spyOn(syndicateApi, "fetchWatchlistRegistry").mockResolvedValue({
       items: [
         {
           invoice_id: "inv-1",
@@ -57,7 +59,7 @@ describe("WatchlistPage (#474)", () => {
         },
       ],
     });
-    vi.spyOn(api, "fetchInvoiceDetail").mockResolvedValue(
+    vi.spyOn(invoicesApi, "fetchInvoiceDetail").mockResolvedValue(
       makeInvoiceDetail({ status: "funded", funded_at: new Date().toISOString() }),
     );
 
@@ -72,7 +74,7 @@ describe("WatchlistPage (#474)", () => {
   it("prompts to connect a wallet when disconnected", async () => {
     walletState.address = null;
     walletState.isConnected = false;
-    const fetchSpy = vi.spyOn(api, "fetchWatchlistRegistry");
+    const fetchSpy = vi.spyOn(syndicateApi, "fetchWatchlistRegistry");
 
     renderPage();
 

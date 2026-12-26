@@ -1,7 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ApiNotFoundError, fetchIssuerProfile } from "@/lib/api";
+import { ApiNotFoundError } from "@/lib/api/errors";
+import { fetchIssuerProfile } from "@/lib/api/issuer";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const ISSUER_PROFILE_STALE_TIME = 5 * 60 * 1000;

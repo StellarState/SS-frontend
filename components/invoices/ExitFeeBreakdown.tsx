@@ -1,7 +1,7 @@
 "use client";
 
 import { BadgeCheck } from "lucide-react";
-import type { ExitPreview } from "@/lib/api";
+import type { ExitPreview } from "@/lib/api/exit";
 
 function xlm(value: number): string {
   return `${value.toLocaleString(undefined, { maximumFractionDigits: 7 })} XLM`;

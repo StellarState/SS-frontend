@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchCreatorRevenue } from "@/lib/api";
+import { fetchCreatorRevenue } from "@/lib/api/creatorKeysGovernance";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const creatorRevenueQueryKey = (keyId: string) =>

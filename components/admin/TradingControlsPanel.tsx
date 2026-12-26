@@ -12,7 +12,7 @@ import {
   useProposePauseMutation,
 } from "@/hooks/useTradingPause";
 import { truncateAddress } from "@/lib/stellar";
-import type { AdminKeyControl } from "@/lib/api";
+import type { AdminKeyControl } from "@/lib/api/creatorKeysExtra";
 
 interface TradingControlRowProps {
   control: AdminKeyControl;

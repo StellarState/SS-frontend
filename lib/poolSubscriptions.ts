@@ -1,5 +1,5 @@
 import { addDays, addMonths, addWeeks } from "date-fns";
-import type { PoolSubscriptionInterval } from "@/lib/api";
+import type { PoolSubscriptionInterval } from "@/lib/api/pools";
 
 /**
  * Pool subscription schedule helpers (#544).

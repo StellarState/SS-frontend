@@ -10,7 +10,7 @@
 
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
-import type { InvoiceDetail } from "@/lib/api";
+import type { InvoiceDetail } from "@/lib/api/types";
 
 const SESSION_KEY_PREFIX = "early-repayment-notified-";
 

@@ -2,7 +2,7 @@
 
 import { Tag } from "lucide-react";
 import { invoiceTags } from "@/lib/invoiceTaxonomy";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 /** Beyond this the pills wrap the card header and push the amounts down. */
 const MAX_VISIBLE_TAGS = 4;

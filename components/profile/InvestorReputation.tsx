@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useInvestorReputation } from "@/hooks/useInvestorReputation";
 import { useChartPalette } from "@/hooks/useChartPalette";
-import { getReputationTier } from "@/lib/api";
+import { getReputationTier } from "@/lib/api/types";
 import { Award, ShieldCheck, Sparkles } from "lucide-react";
 import {
   Line,

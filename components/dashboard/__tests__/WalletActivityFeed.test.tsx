@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { WalletActivityFeed } from "../WalletActivityFeed";
-import type { WalletActivityEvent } from "@/lib/api";
+import type { WalletActivityEvent } from "@/lib/api/wallet";
 
 const useWalletActivity = vi.fn();
 const fetchNextPage = vi.fn();

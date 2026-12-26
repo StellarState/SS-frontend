@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useWallet } from "@/context/WalletContext";
 import { useUnderwritingPositions } from "@/hooks/useUnderwriting";
-import type { UnderwritingPositionStatus } from "@/lib/api";
+import type { UnderwritingPositionStatus } from "@/lib/api/invoices";
 
 const STATUS_LABEL: Record<UnderwritingPositionStatus, string> = {
   active: "Active",

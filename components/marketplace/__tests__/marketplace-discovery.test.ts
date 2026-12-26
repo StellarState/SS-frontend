@@ -4,7 +4,7 @@ import {
   INVOICE_CATEGORIES,
   CATEGORY_LABELS,
   type Invoice,
-} from "@/lib/api";
+} from "@/lib/api/types";
 import { searchInvoices, sortInvoices } from "@/components/marketplace/MarketplaceSearchBar";
 
 function makeInvoice(overrides: Partial<Invoice> = {}): Invoice {

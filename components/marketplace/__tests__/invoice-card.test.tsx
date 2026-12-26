@@ -3,7 +3,7 @@ import { act, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { InvoiceCard } from "../invoice-card";
 import { renderWithCardProviders } from "./render-with-card-providers";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 const TARGET = 10000;
 

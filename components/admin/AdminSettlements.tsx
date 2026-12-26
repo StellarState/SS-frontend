@@ -15,7 +15,7 @@ import {
   proposeSettlement,
   approveSettlement,
   type SettlementInvoiceRow,
-} from "@/lib/api";
+} from "@/lib/api/admin";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const ADMIN_SETTLEMENTS_QUERY_KEY = queryKeys.admin.settlements;

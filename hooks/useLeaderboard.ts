@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchLeaderboard, type LeaderboardInvestor } from "@/lib/api";
+import { fetchLeaderboard, type LeaderboardInvestor } from "@/lib/api/invoiceMetrics";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const LEADERBOARD_QUERY_KEY = queryKeys.platform.leaderboard;

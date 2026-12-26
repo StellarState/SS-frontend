@@ -4,7 +4,7 @@ import {
   STATE_CHANGE_WINDOW_MS,
   type InvoiceStatus,
 } from "../watchlist";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 const NOW = new Date("2026-06-15T12:00:00.000Z");
 

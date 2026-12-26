@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { DistributeDividendsPanel } from "../DistributeDividendsPanel";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/creatorKeys";
 
 const toastSuccess = vi.fn();
 

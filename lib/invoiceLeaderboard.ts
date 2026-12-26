@@ -1,4 +1,4 @@
-import type { InvoiceLeaderboardEntry, InvoiceLeaderboardMetric } from "@/lib/api";
+import type { InvoiceLeaderboardEntry, InvoiceLeaderboardMetric } from "@/lib/api/invoiceMetrics";
 
 export const LEADERBOARD_SIZE = 50;
 

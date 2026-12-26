@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-import { fetchInvoicePriceHistory } from "@/lib/api";
+import { fetchInvoicePriceHistory } from "@/lib/api/invoiceMetrics";
 
 function jsonResponse(body: unknown, ok = true, status = 200) {
   return {

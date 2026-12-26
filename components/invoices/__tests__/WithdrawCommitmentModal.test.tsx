@@ -12,8 +12,8 @@ const api = vi.hoisted(() => ({
   fetchExitPreview: vi.fn(),
   withdrawCommitment: vi.fn(),
 }));
-vi.mock("@/lib/api", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/api")>();
+vi.mock("@/lib/api/exit", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api/exit")>();
   return {
     ...actual,
     // Run raw payloads through the real normaliser so the tests cover it.

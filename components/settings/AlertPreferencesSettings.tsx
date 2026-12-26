@@ -14,7 +14,7 @@ import {
   DEFAULT_ALERT_PREFERENCES,
   type MaturityReminderInterval,
 } from "@/lib/alertPreferences";
-import type { AlertPreferences } from "@/lib/api";
+import type { AlertPreferences } from "@/lib/api/notifications";
 
 /**
  * Per-event alert toggles and maturity reminder intervals (#542) with a single

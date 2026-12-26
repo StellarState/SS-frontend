@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider, useInfiniteQuery } from "@tanstack/react-query";
 import React from "react";
 import MarketplacePage from "../page";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/invoiceMetrics";
 
 vi.mock("@tanstack/react-query", async () => {
   const actual = await vi.importActual("@tanstack/react-query");

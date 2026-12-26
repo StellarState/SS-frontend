@@ -2,11 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import {
-  approveKeyPause,
-  fetchAdminKeyControls,
-  proposeKeyPause,
-} from "@/lib/api";
+import { approveKeyPause, fetchAdminKeyControls, proposeKeyPause } from "@/lib/api/creatorKeysExtra";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const adminKeyControlsQueryKey = queryKeys.admin.keyControls;

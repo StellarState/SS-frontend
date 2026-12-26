@@ -7,7 +7,7 @@ import {
   autoInvestRuleQueryKey,
   useAutoInvest,
 } from "../useAutoInvest";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/autoInvest";
 import { toast } from "sonner";
 
 vi.mock("sonner", () => ({

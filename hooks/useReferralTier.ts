@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchReferralTier } from "@/lib/api";
+import { fetchReferralTier } from "@/lib/api/syndicate";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const REFERRAL_TIER_QUERY_KEY = queryKeys.investor.referralTierAll;

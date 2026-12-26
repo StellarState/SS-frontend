@@ -3,7 +3,9 @@ import { renderHook, waitFor, act } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useWatchlist } from "../useWatchlist";
-import * as api from "@/lib/api";
+import * as invoicesApi from "@/lib/api/invoices";
+import * as syndicateApi from "@/lib/api/syndicate";
+import type { InvoiceDetail } from "@/lib/api/types";
 import { toast } from "sonner";
 
 vi.mock("sonner", () => ({
@@ -36,7 +38,7 @@ function makeQueryClient() {
   });
 }
 
-function makeInvoice(overrides: Partial<api.InvoiceDetail> = {}): api.InvoiceDetail {
+function makeInvoice(overrides: Partial<InvoiceDetail> = {}): InvoiceDetail {
   return {
     id: "inv-1",
     title: "Acme receivable",
@@ -69,7 +71,7 @@ describe("useWatchlist registry sync (#474)", () => {
   it("reads the connected wallet's registry and hydrates watched invoices", async () => {
     const queryClient = makeQueryClient();
     const fetchSpy = vi
-      .spyOn(api, "fetchWatchlistRegistry")
+      .spyOn(syndicateApi, "fetchWatchlistRegistry")
       .mockResolvedValue({
         items: [
           {
@@ -78,7 +80,7 @@ describe("useWatchlist registry sync (#474)", () => {
           },
         ],
       });
-    vi.spyOn(api, "fetchInvoiceDetail").mockResolvedValue(makeInvoice());
+    vi.spyOn(invoicesApi, "fetchInvoiceDetail").mockResolvedValue(makeInvoice());
 
     const { result } = renderHook(() => useWatchlist(), {
       wrapper: createWrapper(queryClient),
@@ -94,7 +96,7 @@ describe("useWatchlist registry sync (#474)", () => {
 
   it("attaches a recent state-change badge derived from the registry transition", async () => {
     const queryClient = makeQueryClient();
-    vi.spyOn(api, "fetchWatchlistRegistry").mockResolvedValue({
+    vi.spyOn(syndicateApi, "fetchWatchlistRegistry").mockResolvedValue({
       items: [
         {
           invoice_id: "inv-1",
@@ -104,7 +106,7 @@ describe("useWatchlist registry sync (#474)", () => {
         },
       ],
     });
-    vi.spyOn(api, "fetchInvoiceDetail").mockResolvedValue(
+    vi.spyOn(invoicesApi, "fetchInvoiceDetail").mockResolvedValue(
       makeInvoice({ status: "funded" }),
     );
 
@@ -123,7 +125,7 @@ describe("useWatchlist registry sync (#474)", () => {
     walletState.isConnected = false;
 
     const queryClient = makeQueryClient();
-    const fetchSpy = vi.spyOn(api, "fetchWatchlistRegistry");
+    const fetchSpy = vi.spyOn(syndicateApi, "fetchWatchlistRegistry");
     const { result } = renderHook(() => useWatchlist(), {
       wrapper: createWrapper(queryClient),
     });
@@ -137,14 +139,14 @@ describe("useWatchlist registry sync (#474)", () => {
 describe("useWatchlist optimistic mutations (#474)", () => {
   it("adds an invoice optimistically before the registry call resolves", async () => {
     const queryClient = makeQueryClient();
-    vi.spyOn(api, "fetchWatchlistRegistry").mockResolvedValue({ items: [] });
-    vi.spyOn(api, "fetchInvoiceDetail").mockResolvedValue(makeInvoice());
+    vi.spyOn(syndicateApi, "fetchWatchlistRegistry").mockResolvedValue({ items: [] });
+    vi.spyOn(invoicesApi, "fetchInvoiceDetail").mockResolvedValue(makeInvoice());
 
     let resolveWatch!: (value: { success: boolean }) => void;
     const watchPromise = new Promise<{ success: boolean }>((resolve) => {
       resolveWatch = resolve;
     });
-    vi.spyOn(api, "watchInvoiceOnRegistry").mockReturnValue(watchPromise);
+    vi.spyOn(syndicateApi, "watchInvoiceOnRegistry").mockReturnValue(watchPromise);
 
     const { result } = renderHook(() => useWatchlist(), {
       wrapper: createWrapper(queryClient),
@@ -156,7 +158,7 @@ describe("useWatchlist optimistic mutations (#474)", () => {
     });
 
     await waitFor(() => {
-      const cached = queryClient.getQueryData<api.WatchlistRegistryResponse>([
+      const cached = queryClient.getQueryData<syndicateApi.WatchlistRegistryResponse>([
         "watchlist",
         "GADDRESSWATCHLIST",
       ]);
@@ -171,14 +173,14 @@ describe("useWatchlist optimistic mutations (#474)", () => {
 
   it("reverts the optimistic add and toasts when the registry call fails", async () => {
     const queryClient = makeQueryClient();
-    vi.spyOn(api, "fetchWatchlistRegistry").mockResolvedValue({ items: [] });
-    vi.spyOn(api, "fetchInvoiceDetail").mockResolvedValue(makeInvoice());
+    vi.spyOn(syndicateApi, "fetchWatchlistRegistry").mockResolvedValue({ items: [] });
+    vi.spyOn(invoicesApi, "fetchInvoiceDetail").mockResolvedValue(makeInvoice());
 
     let rejectWatch!: (error: Error) => void;
     const watchPromise = new Promise<{ success: boolean }>((_resolve, reject) => {
       rejectWatch = reject;
     });
-    vi.spyOn(api, "watchInvoiceOnRegistry").mockReturnValue(watchPromise);
+    vi.spyOn(syndicateApi, "watchInvoiceOnRegistry").mockReturnValue(watchPromise);
 
     const { result } = renderHook(() => useWatchlist(), {
       wrapper: createWrapper(queryClient),
@@ -202,7 +204,7 @@ describe("useWatchlist optimistic mutations (#474)", () => {
       expect(result.current.isWatched("inv-1")).toBe(false);
     });
 
-    const cached = queryClient.getQueryData<api.WatchlistRegistryResponse>([
+    const cached = queryClient.getQueryData<syndicateApi.WatchlistRegistryResponse>([
       "watchlist",
       "GADDRESSWATCHLIST",
     ]);
@@ -211,16 +213,16 @@ describe("useWatchlist optimistic mutations (#474)", () => {
 
   it("removes an invoice optimistically and reverts when the call fails", async () => {
     const queryClient = makeQueryClient();
-    vi.spyOn(api, "fetchWatchlistRegistry").mockResolvedValue({
+    vi.spyOn(syndicateApi, "fetchWatchlistRegistry").mockResolvedValue({
       items: [{ invoice_id: "inv-1", added_at: new Date().toISOString() }],
     });
-    vi.spyOn(api, "fetchInvoiceDetail").mockResolvedValue(makeInvoice());
+    vi.spyOn(invoicesApi, "fetchInvoiceDetail").mockResolvedValue(makeInvoice());
 
     let rejectUnwatch!: (error: Error) => void;
     const unwatchPromise = new Promise<{ success: boolean }>((_resolve, reject) => {
       rejectUnwatch = reject;
     });
-    vi.spyOn(api, "unwatchInvoiceOnRegistry").mockReturnValue(unwatchPromise);
+    vi.spyOn(syndicateApi, "unwatchInvoiceOnRegistry").mockReturnValue(unwatchPromise);
 
     const { result } = renderHook(() => useWatchlist(), {
       wrapper: createWrapper(queryClient),

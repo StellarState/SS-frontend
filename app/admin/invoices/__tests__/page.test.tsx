@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import AdminInvoicesPage from "../page";
 import { AdminLayoutShell } from "@/components/admin/AdminLayoutShell";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/admin";
 import * as AuthContextModule from "@/context/AuthContext";
 
 vi.mock("@/lib/api");

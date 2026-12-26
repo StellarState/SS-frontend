@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { TopInvestorsLeaderboard } from "../TopInvestorsLeaderboard";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/invoiceMetrics";
 
 function renderWithClient(ui: ReactElement) {
   const client = new QueryClient({

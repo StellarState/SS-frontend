@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { RESALE_INVOICE_TYPES } from "@/lib/api";
+import { RESALE_INVOICE_TYPES } from "@/lib/api/wallet";
 import {
   EMPTY_SECONDARY_MARKET_FILTERS,
   hasActiveFilters,

@@ -4,7 +4,9 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { WatchlistButton } from "../WatchlistButton";
-import * as api from "@/lib/api";
+import * as invoicesApi from "@/lib/api/invoices";
+import * as syndicateApi from "@/lib/api/syndicate";
+import type { InvoiceDetail } from "@/lib/api/types";
 
 vi.mock("sonner", () => ({
   toast: { error: vi.fn(), success: vi.fn(), loading: vi.fn() },
@@ -25,22 +27,22 @@ vi.mock("@/hooks/useStellarWallet", () => ({
  */
 function mockRegistry(initial: string[] = []) {
   const watched = new Set(initial);
-  vi.spyOn(api, "fetchWatchlistRegistry").mockImplementation(async () => ({
+  vi.spyOn(syndicateApi, "fetchWatchlistRegistry").mockImplementation(async () => ({
     items: [...watched].map((invoice_id) => ({
       invoice_id,
       added_at: new Date().toISOString(),
     })),
   }));
-  vi.spyOn(api, "fetchInvoiceDetail").mockImplementation(async (id) =>
+  vi.spyOn(invoicesApi, "fetchInvoiceDetail").mockImplementation(async (id) =>
     makeInvoice({ id }),
   );
-  vi.spyOn(api, "watchInvoiceOnRegistry").mockImplementation(
+  vi.spyOn(syndicateApi, "watchInvoiceOnRegistry").mockImplementation(
     async (_address, invoiceId) => {
       watched.add(invoiceId);
       return { success: true };
     },
   );
-  vi.spyOn(api, "unwatchInvoiceOnRegistry").mockImplementation(
+  vi.spyOn(syndicateApi, "unwatchInvoiceOnRegistry").mockImplementation(
     async (_address, invoiceId) => {
       watched.delete(invoiceId);
       return { success: true };
@@ -63,7 +65,7 @@ function renderButton(invoiceId = "inv-1") {
   );
 }
 
-function makeInvoice(overrides: Partial<api.InvoiceDetail> = {}): api.InvoiceDetail {
+function makeInvoice(overrides: Partial<InvoiceDetail> = {}): InvoiceDetail {
   return {
     id: "inv-1",
     title: "Acme receivable",

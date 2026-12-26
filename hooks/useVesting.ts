@@ -2,11 +2,8 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import {
-  claimVestedKeys,
-  fetchVestingSchedule,
-  type VestingSchedule,
-} from "@/lib/api";
+import { claimVestedKeys } from "@/lib/api/creatorKeys";
+import { fetchVestingSchedule, type VestingSchedule } from "@/lib/api/creatorKeysGovernance";
 import type { InvestmentPosition } from "@/lib/portfolio";
 import { PORTFOLIO_QUERY_KEY } from "@/hooks/usePortfolio";
 import { queryKeys } from "@/lib/queryKeys";

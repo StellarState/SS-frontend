@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { usePortfolio } from "@/hooks/usePortfolio";
-import { fetchInvestorPayouts } from "@/lib/api";
+import { fetchInvestorPayouts } from "@/lib/api/investments";
 import { Money, ExchangeRateDisclaimer } from "@/components/currency";
 import { PayoutHistoryTable } from "@/components/dashboard/PayoutHistoryTable";
 import { availableFractions } from "@/lib/portfolio";

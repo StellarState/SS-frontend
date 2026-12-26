@@ -34,13 +34,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { ApiForbiddenError } from "@/lib/api/errors";
 import {
-  ApiForbiddenError,
   fetchFeeChangeHistory,
   fetchFeeSchedule,
-  type FeeType,
   updateFeeSchedule,
-} from "@/lib/api";
+  type FeeType,
+} from "@/lib/api/fees";
 import {
   FEE_TYPE_LABELS,
   MAX_FEE_PERCENT,

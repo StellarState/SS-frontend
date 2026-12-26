@@ -10,7 +10,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/invoices", () => ({
   uploadDocumentToIpfs: vi.fn(),
   publishInvoice: vi.fn(),
 }));

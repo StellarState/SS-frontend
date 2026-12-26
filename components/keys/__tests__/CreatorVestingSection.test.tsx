@@ -3,7 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { CreatorVestingSection } from "../CreatorVestingSection";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/creatorKeysGovernance";
 
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({

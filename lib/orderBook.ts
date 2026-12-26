@@ -1,4 +1,4 @@
-import type { InvoiceOrderBook, OrderBookLevel } from "@/lib/api";
+import type { InvoiceOrderBook, OrderBookLevel } from "@/lib/api/marketplace";
 
 export interface DepthPoint {
   price: number;

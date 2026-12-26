@@ -2,7 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
 import { ContractRegistryStatus } from "../ContractRegistryStatus";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/account";
+import { ApiForbiddenError } from "@/lib/api/errors";
 
 function renderRegistry() {
   return render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><ContractRegistryStatus token="admin-token" /></QueryClientProvider>);
@@ -18,7 +19,7 @@ describe("ContractRegistryStatus", () => {
   });
 
   it("shows access denied on a 403", async () => {
-    vi.spyOn(api, "fetchContractRegistry").mockRejectedValue(new api.ApiForbiddenError());
+    vi.spyOn(api, "fetchContractRegistry").mockRejectedValue(new ApiForbiddenError());
     renderRegistry();
     expect(await screen.findByRole("alert")).toHaveTextContent("Access denied");
   });

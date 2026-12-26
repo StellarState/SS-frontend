@@ -5,8 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NavChip } from "../NavChip";
 import { InvoiceCard } from "../invoice-card";
 import { renderWithCardProviders } from "./render-with-card-providers";
-import * as api from "@/lib/api";
-import type { Invoice } from "@/lib/api";
+import * as api from "@/lib/api/invoiceMetrics";
+import type { Invoice } from "@/lib/api/types";
 
 function navPayload(overrides: Partial<api.InvoiceNav> = {}): api.InvoiceNav {
   return {

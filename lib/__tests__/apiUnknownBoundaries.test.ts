@@ -2,12 +2,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   AccountDeletionConflictError,
   isAccountDeletionConflictError,
-  normalizeAdminUserRowExtended,
-  normalizeAdminUsersExtendedResponse,
-  normalizeInvoiceCover,
-  normalizeNotification,
   requestAccountDeletion,
-} from "@/lib/api";
+} from "@/lib/api/account";
+import { normalizeAdminUserRowExtended, normalizeAdminUsersExtendedResponse } from "@/lib/api/adminUsers";
+import { normalizeInvoiceCover } from "@/lib/api/invoices";
+import { normalizeNotification } from "@/lib/api/notifications";
 
 afterEach(() => {
   vi.unstubAllGlobals();

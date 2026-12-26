@@ -1,4 +1,4 @@
-import type { AutoInvestRulePayload } from "@/lib/api";
+import type { AutoInvestRulePayload } from "@/lib/api/autoInvest";
 
 // Re-exported so consumers can pull the rule wire types from one place.
 export type { AutoInvestRulePayload };

@@ -6,7 +6,7 @@ import {
   latestHistoryPoint,
   shouldShowPriceHistoryChart,
 } from "@/lib/priceHistory";
-import type { InvoicePriceHistoryPoint } from "@/lib/api";
+import type { InvoicePriceHistoryPoint } from "@/lib/api/invoiceMetrics";
 
 const NOW = new Date("2026-06-30T00:00:00Z").getTime();
 const DAY = 24 * 60 * 60 * 1000;

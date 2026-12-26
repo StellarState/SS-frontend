@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchOnboardingBonus, type OnboardingBonus } from "@/lib/api";
+import { fetchOnboardingBonus, type OnboardingBonus } from "@/lib/api/account";
 import { useWallet } from "@/context/WalletContext";
 import { queryKeys } from "@/lib/queryKeys";
 

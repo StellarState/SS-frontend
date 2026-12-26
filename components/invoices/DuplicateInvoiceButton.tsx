@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { fetchInvoiceDetail } from "@/lib/api";
+import { fetchInvoiceDetail } from "@/lib/api/invoices";
 import { duplicateInvoice } from "@/lib/invoiceTemplates";
 
 export const DUPLICATE_STORAGE_KEY = "ss:duplicate-invoice:v1";

@@ -14,7 +14,8 @@ import {
   formatLeaderboardValue,
   rankEntries,
 } from "@/lib/invoiceLeaderboard";
-import { INVOICE_LEADERBOARD_METRICS, type InvoiceLeaderboardMetric } from "@/lib/api";
+import type { InvoiceLeaderboardMetric } from "@/lib/api/invoiceMetrics";
+import { INVOICE_LEADERBOARD_METRICS } from "@/lib/api/invoices";
 import { Button } from "@/components/ui/button";
 
 const CHIP_BASE = "shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors";

@@ -1,7 +1,8 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import type { AdminUserRowExtended, AdminUserRole, KycStatus } from "@/lib/api";
+import type { AdminUserRowExtended, AdminUserRole } from "@/lib/api/adminUsers";
+import type { KycStatus } from "@/lib/api/kyc";
 
 export const ROLES: AdminUserRole[] = ["user", "seller", "admin"];
 

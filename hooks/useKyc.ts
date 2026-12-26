@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { submitBusinessKyc, fetchKycStatus, uploadDocument, type KycSubmission } from "@/lib/api";
+import { submitBusinessKyc, fetchKycStatus, uploadDocument, type KycSubmission } from "@/lib/api/kyc";
 import { toast } from "sonner";
 import { queryKeys } from "@/lib/queryKeys";
 

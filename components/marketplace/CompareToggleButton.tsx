@@ -9,7 +9,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { MAX_COMPARE_INVOICES, useComparison } from "./InvoiceComparisonContext";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
 
 interface CompareToggleButtonProps {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchInvoiceNav, type InvoiceNav } from "@/lib/api";
+import { fetchInvoiceNav, type InvoiceNav } from "@/lib/api/invoiceMetrics";
 import { queryKeys } from "@/lib/queryKeys";
 
 /** NAV refresh cadence (#546). */

@@ -5,7 +5,7 @@ import {
   isExitLiquidityQuoteExpired,
   isPositionLocked,
 } from "@/lib/exitLiquidity";
-import type { InvoiceOrderBook } from "@/lib/api";
+import type { InvoiceOrderBook } from "@/lib/api/marketplace";
 
 const liquidBook: InvoiceOrderBook = {
   bids: [

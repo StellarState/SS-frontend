@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useSubmitInvoiceRatingMutation } from "@/hooks/useInvoiceRating";
-import type { InvoiceRatingSummary } from "@/lib/api";
+import type { InvoiceRatingSummary } from "@/lib/api/invoiceMetrics";
 import { cn } from "@/lib/utils";
 
 /** 5-star input with hover preview. */

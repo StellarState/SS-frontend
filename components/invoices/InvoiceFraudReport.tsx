@@ -19,9 +19,9 @@ import { useWallet } from "@/context/WalletContext";
 import {
   fetchInvoiceReportStatus,
   submitInvoiceReport,
-  type InvoiceReportReason,
   INVOICE_REPORT_REASONS,
-} from "@/lib/api";
+  type InvoiceReportReason,
+} from "@/lib/api/syndicate";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { createStableId } from "@/lib/stableKeys";

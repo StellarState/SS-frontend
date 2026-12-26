@@ -16,7 +16,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { DocumentUpload } from "@/components/invoices/DocumentUpload";
 import { CancelListingDialog } from "@/components/invoices/CancelListingDialog";
 import { RelistInvoiceForm } from "@/components/invoices/RelistInvoiceForm";
-import { fetchInvoiceDetail, updateInvoice, uploadDocumentToIpfs, type InvoiceDetail, type UpdateInvoiceInput } from "@/lib/api";
+import {
+  fetchInvoiceDetail,
+  updateInvoice,
+  uploadDocumentToIpfs,
+  type UpdateInvoiceInput,
+} from "@/lib/api/invoices";
+import type { InvoiceDetail } from "@/lib/api/types";
 
 const editSchema = z.object({
   title: z.string().min(1, "Invoice title is required"),

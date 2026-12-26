@@ -5,7 +5,7 @@ import { TierProgressCard } from "../TierProgressCard";
 import { InvoiceCard } from "@/components/marketplace/invoice-card";
 import { renderWithCardProviders } from "@/components/marketplace/__tests__/render-with-card-providers";
 import { ISSUER_TIER_CONFIGS, type IssuerTierStatus } from "@/lib/issuers";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 const mockUseIssuerTier = vi.fn();
 

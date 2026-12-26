@@ -1,7 +1,7 @@
 "use client";
 
 import { Layers, ShieldCheck } from "lucide-react";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 import {
   categoryLabel,
   normalizeCategory,

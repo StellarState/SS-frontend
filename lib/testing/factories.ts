@@ -1,10 +1,6 @@
-import type {
-  AccountProfile,
-  AdminUserRow,
-  AdminUserRowExtended,
-  Invoice,
-  InvoiceDetail,
-} from "@/lib/api";
+import type { AccountProfile } from "@/lib/api/account";
+import type { AdminUserRow, AdminUserRowExtended } from "@/lib/api/adminUsers";
+import type { Invoice, InvoiceDetail } from "@/lib/api/types";
 import type { InvestmentPosition } from "@/lib/portfolio";
 
 let sequence = 0;

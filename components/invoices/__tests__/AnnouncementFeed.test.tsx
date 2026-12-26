@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { AnnouncementFeed } from "../AnnouncementFeed";
-import type { InvoiceAnnouncement } from "@/lib/api";
+import type { InvoiceAnnouncement } from "@/lib/api/invoiceMetrics";
 
 const mockFeed = vi.fn();
 const mockContent = vi.fn();

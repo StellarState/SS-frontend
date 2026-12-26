@@ -9,7 +9,8 @@ import {
   statusChangeMessage,
   INVOICE_STATUS_POLL_INTERVAL_MS,
 } from "../useInvoiceStatusPolling";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/invoices";
+import { Invoice, InvoiceDetail } from "@/lib/api/types";
 import { toast } from "sonner";
 
 vi.mock("sonner", () => ({
@@ -22,7 +23,7 @@ function createWrapper(queryClient: QueryClient) {
   };
 }
 
-function invoiceDetail(status: api.Invoice["status"]): api.InvoiceDetail {
+function invoiceDetail(status: Invoice["status"]): InvoiceDetail {
   return {
     id: "inv-1",
     title: "Test Invoice",
@@ -68,7 +69,7 @@ describe("useInvoiceStatusPolling (issue #282)", () => {
 
   it("polls every 30s and stops at a terminal state", async () => {
     vi.useFakeTimers();
-    let current: api.Invoice["status"] = "open";
+    let current: Invoice["status"] = "open";
     const fetchMock = vi.fn(async () => invoiceDetail(current));
     vi.spyOn(api, "fetchInvoiceDetail").mockImplementation(fetchMock);
 
@@ -107,7 +108,7 @@ describe("useInvoiceStatusPolling (issue #282)", () => {
   });
 
   it("toasts on a status transition and invalidates dependent caches", async () => {
-    let current: api.Invoice["status"] = "open";
+    let current: Invoice["status"] = "open";
     const fetchMock = vi.fn(async () => invoiceDetail(current));
     vi.spyOn(api, "fetchInvoiceDetail").mockImplementation(fetchMock);
 

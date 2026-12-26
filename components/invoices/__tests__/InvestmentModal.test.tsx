@@ -6,7 +6,7 @@ import { InvestmentModal } from "../InvestmentModal";
 import * as stellarUsdc from "@/lib/stellar/usdc";
 import type { Network } from "@/lib/stellar";
 import { AccreditationProvider } from "@/context/AccreditationContext";
-import * as api from "@/lib/api";
+import * as api from "@/lib/api/kyc";
 
 // WalletContext itself is not exported, so the hook is mocked instead.
 // Defaults to a disconnected wallet so suites that don't care about wallet
@@ -21,7 +21,45 @@ vi.mock("@/context/WalletContext", async (importOriginal) => {
   return { ...actual, useWallet: () => mockUseWallet() };
 });
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/api/fees", () => ({
+  investInInvoice: vi.fn().mockResolvedValue({ success: true, invested_amount: 100 }),
+  // FeeTierDisplay (rendered inside the investment form) fetches this via
+  // useFeeTier; without a mock it hits the unmocked real import and throws
+  // during render.
+  fetchFeeTier: vi.fn().mockResolvedValue({
+    fee_percentage: 1,
+    is_lowest_tier: true,
+    tier_label: "Standard",
+    tiers: [],
+    volume_24h: 0,
+  }),
+  fetchAccreditationStatus: vi.fn().mockResolvedValue({
+    wallet: "GD5X6MPY7HXHYHZWRXKJQKQ7T2WQ2Y3H4ZQ2",
+    tier: "accredited",
+    high_value_threshold: 100_000,
+    expires_at: "2020-01-01T00:00:00.000Z",
+  }),
+}));
+vi.mock("@/lib/api/investments", () => ({
+  investInInvoice: vi.fn().mockResolvedValue({ success: true, invested_amount: 100 }),
+  // FeeTierDisplay (rendered inside the investment form) fetches this via
+  // useFeeTier; without a mock it hits the unmocked real import and throws
+  // during render.
+  fetchFeeTier: vi.fn().mockResolvedValue({
+    fee_percentage: 1,
+    is_lowest_tier: true,
+    tier_label: "Standard",
+    tiers: [],
+    volume_24h: 0,
+  }),
+  fetchAccreditationStatus: vi.fn().mockResolvedValue({
+    wallet: "GD5X6MPY7HXHYHZWRXKJQKQ7T2WQ2Y3H4ZQ2",
+    tier: "accredited",
+    high_value_threshold: 100_000,
+    expires_at: "2020-01-01T00:00:00.000Z",
+  }),
+}));
+vi.mock("@/lib/api/kyc", () => ({
   investInInvoice: vi.fn().mockResolvedValue({ success: true, invested_amount: 100 }),
   // FeeTierDisplay (rendered inside the investment form) fetches this via
   // useFeeTier; without a mock it hits the unmocked real import and throws

@@ -1,10 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import {
-  fetchInterimPayments,
-  type InterimPaymentsResponse,
-} from "@/lib/api";
+import { fetchInterimPayments, type InterimPaymentsResponse } from "@/lib/api/invoices";
 import { queryKeys } from "@/lib/queryKeys";
 
 /**

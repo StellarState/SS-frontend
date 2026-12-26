@@ -6,7 +6,7 @@ import { ArrowLeft, Calculator } from "lucide-react";
 import { ProtocolFeeCalculator } from "@/components/fees/ProtocolFeeCalculator";
 import { Button } from "@/components/ui/button";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { fetchFeeSchedule, type FeeType } from "@/lib/api";
+import { fetchFeeSchedule, type FeeType } from "@/lib/api/fees";
 import type { FeeRole } from "@/lib/protocolFeeCalculator";
 
 export default function FeeCalculatorPage() {

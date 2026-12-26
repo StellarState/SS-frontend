@@ -1,4 +1,4 @@
-import type { LimitOrder } from "@/lib/api";
+import type { LimitOrder } from "@/lib/api/marketplace";
 
 export interface ProtocolLimitOrderConfig {
   minPricePerFraction: number; // 0.1 XLM

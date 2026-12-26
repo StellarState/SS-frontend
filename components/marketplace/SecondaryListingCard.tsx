@@ -19,7 +19,7 @@ import {
   listingImpliedYield,
   type YieldPricing,
 } from "@/lib/secondaryMarket";
-import type { ResaleListing } from "@/lib/api";
+import type { ResaleListing } from "@/lib/api/wallet";
 
 function formatPrice(value: number): string {
   return value.toLocaleString(undefined, {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { ReactNode } from "react";
 import { ComparisonProvider, useComparison } from "../InvoiceComparisonContext";
-import type { Invoice } from "@/lib/api";
+import type { Invoice } from "@/lib/api/types";
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <ComparisonProvider>{children}</ComparisonProvider>

@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Money } from "@/components/currency";
 import { truncateAddress } from "@/lib/stellar";
 import { useLeaderboard } from "@/hooks/useLeaderboard";
-import type { LeaderboardInvestor } from "@/lib/api";
+import type { LeaderboardInvestor } from "@/lib/api/invoiceMetrics";
 import { QueryState, QueryStateEmpty, QueryStateError } from "@/components/common/QueryState";
 import type { ReactNode } from "react";
 

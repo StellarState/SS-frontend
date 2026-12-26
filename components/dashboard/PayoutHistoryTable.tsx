@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useInvestorPayouts } from "@/hooks/useInvestorPayouts";
 import { useWithholding } from "@/hooks/useWithholding";
-import type { PayoutRecord } from "@/lib/api";
+import type { PayoutRecord } from "@/lib/api/investments";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TxHash } from "@/components/ui/tx-hash";

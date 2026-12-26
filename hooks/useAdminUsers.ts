@@ -10,15 +10,14 @@ import {
   fetchAdminUsers,
   normalizeAdminUsersExtendedResponse,
   updateAdminUserRole,
-  updateUserKycStatus,
   suspendAdminUser,
   unsuspendAdminUser,
   flagUser,
   unflagUser,
   type AdminUserRowExtended,
   type AdminUserRole,
-  type KycStatus,
-} from "@/lib/api";
+} from "@/lib/api/adminUsers";
+import { updateUserKycStatus, type KycStatus } from "@/lib/api/kyc";
 import { toast } from "sonner";
 import { queryKeys } from "@/lib/queryKeys";
 

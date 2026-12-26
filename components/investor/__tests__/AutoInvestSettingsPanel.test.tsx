@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useAutoInvest } from "@/hooks/useAutoInvest";
-import type { AutoInvestExecutedEvent } from "@/lib/api";
+import type { AutoInvestExecutedEvent } from "@/lib/api/autoInvest";
 import type { AutoInvestRule } from "@/lib/autoInvest";
 import { AutoInvestSettingsPanel } from "../AutoInvestSettingsPanel";
 

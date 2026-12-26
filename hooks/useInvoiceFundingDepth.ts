@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchInvoiceFundingDepth } from "@/lib/api";
+import { fetchInvoiceFundingDepth } from "@/lib/api/marketplace";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const FUNDING_DEPTH_POLL_INTERVAL_MS = 30_000;

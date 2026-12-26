@@ -3,7 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { PayoutDetailsDrawer } from "../PayoutDetailsDrawer";
-import type { PayoutRecord } from "@/lib/api";
+import type { PayoutRecord } from "@/lib/api/investments";
 
 const payout: PayoutRecord = {
   invoiceId: "inv-1",
